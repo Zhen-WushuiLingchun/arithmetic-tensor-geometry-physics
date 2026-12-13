@@ -82,6 +82,29 @@ def firsts(write=False):
         assert out.read_text(encoding='utf-8')==data
 
 
+def records():
+    """Recreate the vertical risers of the plot and the integer decimation check."""
+    for p,expected in [(5,[2,16,42,60,102,264,6142,28086,68720,96806]),
+                       (7,[2,42,140,182,322,504,826,2156,11606])]:
+        found=[]
+        low=1.
+        for q in range(1,100001):
+            val=block_loss(p,.5,q)
+            if val<low-1e-12:
+                found.append(q)
+                low=val
+        assert found==expected
+    a,b,c,d,s=1,0,-19,-21,128
+    hits={}
+    for j in range(1,830):
+        for k in (3,4,5,6):
+            if (s*s-c*c-d*d)*10**k<=s*s:
+                hits.setdefault(k,14*j)
+        a,b,c,d,s=c,d,49*s-87*c-16384*a,-87*d-16384*b,128*s
+    assert hits=={3:2156,4:2156,5:11606,6:11606}
+    print("09d record steps up to 100000; exact 14-step recurrence:",hits)
+
+
 def operators():
     rng=np.random.default_rng(1073)
     count=0
@@ -161,3 +184,4 @@ if __name__=="__main__":
     firsts(arg.parse_args().write)
     operators()
     algebra()
+    records()

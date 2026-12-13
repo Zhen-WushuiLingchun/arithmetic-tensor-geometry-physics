@@ -62,3 +62,8 @@
 | 8.9–8.12 三能级码 | `Qutrit.decode`、`lost_uniform`、`reversible` 和 `hidden`（平行四边形） | 由模三可逆变换到量子态恢复、任意凸四边形的对角线相交在正文。有限割表另行枚举 |
 | 8.13–8.15 抬高一组点 | `Qutrit.gap`、`Lift.dexcess`、`one`、`cubic`，后者从闭式证明更强的下界 | 高斯投影、微分与积分交换、极坐标为纸面。复算由两半正态的卷积独立积分 |
 | 8.16–8.17 粘合 | `Qutrit.one_link`、`double_link`、`two_links` | 图上最小割上界、子集投影维数及饱和的充分条件为纸面。复算缩并后枚举每种外边界分法。见[算例审读](../reviews/grid-and-lift-claude.md) |
+| 9.1–9.4 环上的电路与读数 | `Walk.square`、`invariants`、`su`、`pair`、`Seven.measured` 核验二阶块、任意初始硬币的距离矩阵和三格吸收例 | 离散变换、方差恒等式与舍入总误差在正文。[区间记录](walk-returns.tsv)由 `checks/check_walk.py` 用整数量化逐步核查，另用复动量块对照 |
+| 9.5–9.8 局部与全局 | `Walk.compare` 核验两个方向的容差换算，奇步用 `invariants` 的迹 | 谱分解、首达的夹逼与取极限在正文。关键下界经第一编第五章引用曲线周期的子空间定理。此处未接入上游 |
+| 9.9–9.12 七格特例 | `Seven.trace_seven`、`common` 核验迹恒等式，`table` 从位置演化核验十四步整表，`precise` 直接在采样递推上查到第 154 项。`root`、`rotate`、`reverse`、`odd_gap`、`even_gap` | 从动量到矩阵递推、非采样时刻的弦长下界在正文。[初等证明复核](../reviews/walk-elementary-claude.md) |
+| 9.13–9.17 素数环 | 七格证明见上一行。其他素数未作一般形式化 | 首一除法、模数抬升、变号和 Pell 范数在正文。排除大下标的平方引用 Ljunggren。`check_walk.py` 核验至 997 的奇素数。指数依赖同一上游输入。见[专题复核](claude-deep/prime-walk-review-2026-12-14.md) |
+| 9.18–9.19 失谐 | `Walk.seven_divides`、`thirteen_once`（清分母后余 78）、`test_four_ninths` | 望远镜求和、命中稳定性、归纳族和双环推论在正文。清分母前余 91，分母 $N^3$ 模 169 取负一 |

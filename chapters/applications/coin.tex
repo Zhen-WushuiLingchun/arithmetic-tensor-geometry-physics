@@ -1,0 +1,178 @@
+\section{只在最后一步开灯}\label{sec:read-at-end}
+
+把一颗粒子放在五格的环上。它有两条通道，记为 $0,1$。每隔一拍，先让两条通道上的振幅在同一个器件里相加、相减，再把通道 $0$ 向右移一格，通道 $1$ 向左移一格。七格的环也这样做。最后用一个只覆盖起点的探测器，看看粒子是不是回来了。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\foreach \p/\x in {5/2.15,7/8.3}{
+\begin{scope}[shift={(\x,0)}]
+  \draw[Light,thick](0,0)circle(1.44);
+  \foreach \j in {1,...,\numexpr\p-1\relax}{
+    \node[person]at({90-360*\j/\p}:1.44){$\j$};
+  }
+  \node[person,fill=Sea,text=white]at(90:1.44){$0$};
+  \draw[->,Sea,very thick](83:1.48) arc[start angle=83,end angle={98-360/\p},radius=1.48];
+  \draw[->,Rust,very thick](97:1.48) arc[start angle=97,end angle={82+360/\p},radius=1.48];
+  \node[Sea]at(1.06,1.73){$0$ 通道};
+  \node[Rust]at(-1.07,1.73){$1$ 通道};
+  \node at(0,0){$\p$ 格};
+\end{scope}}
+\end{tikzpicture}
+\illust{坐标顺时针增加，最上端是制备和读出的位置。箭头只画第一步。以后每一格上的两条通道都要先重新混合。}
+\end{minipage}\end{center}
+
+\stephead{先约定一个实验}
+固定正整数 $q$，制备许多份相同的初态。每份都不受打扰地走 $q$ 步，再量一次位置。离开起点的概率记为 $L(q)$。换另一个 $q$，用另外一批粒子。本章研究的是
+\begin{equation}\label{eq:loss-time}
+    T_L(\delta)=\min\{q\ge1:L(q)\le\delta\}.
+\end{equation}
+若每一拍都在起点放置有吸收作用的探测器，就会拿掉已经到达的那部分振幅，下一拍的干涉也随之改变。那种实验的首次到达时间要另外计算。
+
+先看一张可以逐拍核对的表。把混合器调到两路平分，从 $0$ 号格的通道 $0$ 出发。
+\tighttable{\begin{tabular}{crrrr}
+\toprule
+容许的漏出概率 $\delta$ & 十分之一 & 百分之一 & 千分之一 & 万分之一\\
+\midrule
+三格 & 10 & 38 & 124 & 286\\
+五格 & 102 & 264 & 6142 & 96806\\
+七格 & 140 & 504 & 2156 & 2156\\
+\bottomrule
+\end{tabular}}
+
+容差放得宽时，五格先到。改为万分之一，七格只等了五格约四十五分之一的时间。七格的最后两个数相同，因为第 $2156$ 步的 $L$ 已经降到约 $4.60\times10^{-5}$。表里还有一件事没有写出来。若在原点把粒子的内部态任意换掉，整张表都不会变。我们将从这个现象入手。
+
+\subsection{先把器件和路径写清楚}
+
+取 $0<a<1$，记 $c=\sqrt a,\ s=\sqrt{1-a}$。在每个格子上同时做
+\[
+       C=C(a)=\begin{pmatrix}c&s\\s&-c\end{pmatrix}.
+\]
+它是实对称矩阵，$C^2=I$，两个输出的概率和等于输入的概率和。这个内部态通常叫作\term{量子硬币}。平分时 $a=1/2$，是 Hadamard 硬币。把振幅按位置排成一列二分量向量 $\psi_j=(x_j,y_j)^{\mathsf T}$。所有位置都按环长 $p$ 取余。右行通道从左邻居来，左行通道从右邻居来，故单步算符 $U$ 为
+\begin{equation}\label{eq:step}
+       (U\psi)_j=\begin{pmatrix}c x_{j-1}+s y_{j-1}\\
+                                  s x_{j+1}-c y_{j+1}\end{pmatrix}.
+\end{equation}
+混合后只是重新排列坐标，$U$ 仍是幺正的。
+
+从 $x_0=1$ 出发，走一步，右边是 $c\ket0$，左边是 $s\ket1$。这里的 ket 只写内部态。第二步中，走到左边的可以沿通道 $0$ 返回，给 $s^2$。走到右边的沿通道 $1$ 返回，给 $cs$。在奇数 $p\ge3$ 的环上，连续同向两步不会回到原点。因此原点概率是 $s^4+c^2s^2=1-a$。稍后再算几步，就有几条路径在同一通道相遇。这时必须先加振幅再平方。只追踪位置的经典随机游走表就不够了。
+
+\stephead{表中每个第一是怎么查的}
+平分时可临时摘掉每步的 $1/\sqrt2$，只用整数加减。到第 $q$ 步，将原点两格的平方和除以 $2^q$ 就是返回概率。对数万步的表还有更省位数的算法。取 $S=2^{96}$，把 $c,s$ 换成 $\lfloor Sc\rfloor/S,\lfloor Ss\rfloor/S$。根号的下整可用整数平方比较求得。每步算完也把各分量朝下舍入到 $1/S$ 的倍数。这样做如何保证没有漏掉更早的一步？
+
+新混合器的算子范数至多一，因为它的平方仍是一个标量矩阵，标量为两个截短系数的平方和。两个混合器的差也有同样形式，算子范数不超过 $\sqrt2/S$。设上一步全态的误差为 $e$。新混合器传递这份误差至多为 $e$，在精确单位向量上更换混合器又增加至多 $2/S$，最后 $2p$ 个实分量的舍入再增加至多 $\sqrt{2p}/S$。因此
+\[
+ \left|\|P\widetilde\psi(q)\|-\sqrt{L(q)}\right|
+      \le \frac{q(2+\lceil\sqrt{2p}\rceil)}{S},
+\]
+其中 $P$ 投到原点以外，波浪号表示计算值。只要下端点仍高于 $\sqrt\delta$ 就可排除这一步。上端点第一次不超过 $\sqrt\delta$ 时就停。表中所有比较都能分清，阈值从未落在一个尚待判定的区间里。文末给出逐步复算的方法。
+
+\section{一只探测器能看见多少个动量}\label{sec:walk-blocks}
+
+\subsection{把整环变成许多只二阶钟}
+
+令 $z=e^{2\pi\ii/p}$。在位置空间取
+\[
+     \ket{\widetilde k}=\frac1{\sqrt p}\sum_{j=0}^{p-1}z^{-jk}\ket j ,
+      \qquad k=0,\ldots,p-1 .
+\]
+两基向量的内积是首项为一的几何级数除以 $p$，公比不为一时和为零。右移一格可把求和指标换成 $j'=j+1$，因此多出 $z^k$，左移恰好相反。一步在第 $k$ 块上的矩阵为
+\begin{equation}\label{eq:walk-spectrum}
+ U_k=\begin{pmatrix}z^k&0\\0&z^{-k}\end{pmatrix} C,
+ \quad \det U_k=-1,\quad \tr U_k=2\ii c\sin\phi_k,\quad
+ \phi_k=\frac{2\pi k}p .
+\end{equation}
+取 $-\pi/2<\theta_k<\pi/2$ 使 $\sin\theta_k=c\sin\phi_k$。因为 $c<1$，总有 $\cos\theta_k>0$。从迹与行列式验得两根
+\[
+         e^{\ii\theta_k},\qquad -e^{-\ii\theta_k}.
+\]
+$\phi_k,\theta_k$ 都以弧度计。它们分别是平移的相位和一步演化的本征相位，通常不相等。
+
+\stephead{位置读数是振幅平均}
+原点在每个动量方向上的系数都是 $1/\sqrt p$。输入内部态为单位向量 $v$，末步再投到原点又乘 $1/\sqrt p$。所以留下的内部态是 $M_qv$，其中
+\begin{equation}\label{eq:walk-average}
+          M_q=\frac1p\sum_k U_k^q,\qquad
+          L(q)=1-\|M_qv\|^2
+          =\frac1{p^2}\sum_{j<k}\|(U_j^q-U_k^q)v\|^2 .
+\end{equation}
+最后一步是方差公式。记 $v_k=U_k^qv$。把两两距离平方展开，得到 $p\sum\|v_k\|^2-\|\sum v_k\|^2$，而每个 $v_k$ 都有单位长度。同样，$L(q)=p^{-1}\sum\|v_k-\bar v\|^2$，其中 $\bar v=M_qv$。若把中心换成任意 $w$，均方距离增加 $\|\bar v-w\|^2$，因为 $\sum(v_k-\bar v)=0$。当粒子几乎都回到原点时，所有动量块作用后的向量必须几乎相同。
+
+\subsection{为何换了内部态，位置表一项不变}
+
+对其中任意两个向量，设 $V=(U_j^q)^\dagger U_k^q$。行列式的两个符号消掉，故 $V$ 是行列式一的二阶幺正矩阵。写出二阶逆矩阵便有
+\[
+ V+V^\dagger=V+V^{-1}=(\tr V)I .
+\]
+因此
+\[
+ (U_j^q-U_k^q)^\dagger(U_j^q-U_k^q)=(2-\tr V)I .
+\]
+每个距离平方都不依赖 $v$，它们的和自然不依赖。混合初态的概率是这些概率的加权平均，结论也不变。这里只说粒子起初在同一格、末步只问是否回到该格。把探测器移到别的格子就可能看出差别。第一步右侧探测器的读数对两个输入基态分别为 $a,1-a$，平分时换用两者的同相和反相叠加，读数分别是一和零。
+
+\subsection{位置回来和所有振幅回来差多少}
+
+记 $D(q)=\|U^q-I\|_{\rm op}$。它是最坏输入的向量误差，包含整体相位的变化。位置测量通常会漏掉这样的信息。本例中零动量块能给其余块提供一个相位参照。
+
+\begin{prop}[局部损失与全体误差]\label{prop:walk-gap}
+对任何奇数 $p\ge3$ 和任何 $0<a<1$，偶数步有
+\begin{equation}\label{eq:walk-even}
+                 \frac{2D(q)^2}{p^2}\le L(q)\le D(q)^2 .
+\end{equation}
+奇数步有 $D(q)=2$，且
+\begin{equation}\label{eq:walk-odd}
+     L(q)\ge\frac2{p^2}\left(1-\frac{|\cos\phi_1|}{\cos\theta_1}\right)>0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+偶数步时 $U_0^q=C^q=I$。用 $v$ 代替均值作中心，得到上界。每个 $U_k^q$ 的两个本征值变成 $e^{\pm\ii q\theta_k}$，所以 $(U_k^q-I)v$ 的长度对每个单位 $v$ 都是 $2|\sin(q\theta_k/2)|$。不同块中这个数的最大值是 $D(q)$。若非零，取达到它的 $k$。由于 $\theta_{p-k}=-\theta_k$，另一个不同的块 $p-k$ 也达到它。现在只保留式~\eqref{eq:walk-average} 里这两块各自和第零块的距离平方，就有下界。$D(q)=0$ 时下界已经成立。
+
+奇数步时零块的负一本征值仍在，故 $D(q)=2$。为了读出局部损失，写
+\[
+     Q_k=\frac{U_k-\ii\sin\theta_k I}{\cos\theta_k}.
+\]
+在 $U_k$ 的正交归一本征基下，它的两个对角元为 $1,-1$。将两根各自升到奇数次方，再把平均和半差分别放在 $I,Q_k$ 前，得
+\[
+       U_k^q=\ii\sin(q\theta_k)I+\cos(q\theta_k)Q_k.
+\]
+因 $\tr C=0$，且用迹的循环性与 $C^2=I$ 得 $\tr(CU_k)=2\cos\phi_k$，所以
+\[
+             \tr(CU_k^q)=2\cos(q\theta_k)\cos\phi_k/\cos\theta_k.
+\]
+在式~\eqref{eq:walk-average} 中只看第零块和第一块的距离，取 $\cos(q\theta_1)$ 的绝对值上界一，得到式~\eqref{eq:walk-odd}。最后用
+$\cos^2\theta_1-\cos^2\phi_1=(1-a)\sin^2\phi_1>0$ 验证严格正性。
+\end{proof}
+
+奇数步被排除后，$T_U(\eps)=\min\{q\ge1:D(q)\le\eps\}$ 与本章读数就能互相控制。对足够小的 $\delta$，
+\begin{equation}\label{eq:walk-sandwich}
+       T_U(p\sqrt{\delta/2})\le T_L(\delta)\le T_U(\sqrt\delta).
+\end{equation}
+左侧用局部达标时算符也达标，右侧用算符达标时局部也达标。步数的大小在这里不要求随误差平滑变化。
+
+\subsection{是哪一步用到新工具}
+
+现在固定硬币参数 $a$ 为代数数。把 $U$ 的全部本征值相乘、相除，再把有限阶元素略去。这个乘法群中独立方向的个数记为 $r$。换成实数说法，令本征值为 $e^{2\pi\ii\alpha_j}$，$\alpha_j$ 用周作单位，则
+\[
+        r=\dim_{\Q}\operatorname{span}_{\Q}\{1,\alpha_1,\alpha_2,\ldots\}-1 .
+\]
+因为若某个整数次幂的乘积为单位根，相应的 $\alpha_j$ 的整数组合就是有理数。反过来把有理关系的分母清掉，便得到乘积关系。
+
+\begin{prop}[等待指数，依赖曲线周期的子空间定理]\label{prop:local-exponent}
+上述奇环上，假定第一编第五章所列的子空间定理\cite{Scope}，有
+\begin{equation}\label{eq:local-exponent}
+      \lim_{\delta\downarrow0}
+         \frac{\ln T_L(\delta)}{\ln(1/\delta)}=\frac r2 .
+\end{equation}
+\end{prop}
+\begin{proof}
+$U$ 的分量是代数数，特征多项式的根也都是代数数。其转角可写成 $\log\lambda/(2\pi\ii)$，两个积分都能在代数曲线 $xy=1$ 上用 $y\,\dd x$ 写出，因此适用第一编的量子回归命题。那里得到的算符指数是 $r$。对固定常数 $c_0>0$，
+\[
+ \frac{\ln T_U(c_0\sqrt\delta)}{\ln(1/\delta)}
+   =\frac{\ln T_U(c_0\sqrt\delta)}{\ln(1/(c_0\sqrt\delta))}
+    \left(\frac12-\frac{\ln c_0}{\ln(1/\delta)}\right).
+\]
+对式~\eqref{eq:walk-sandwich} 的两端分别用这条等式，就得所求极限。
+\end{proof}
+
+\stephead{为什么仅有精确周期的判据还不够}
+对 $r$ 个独立相位，在单位立方体里分小抽屉，可以保证在约 $\eps^{-r}$ 步内至少回来一次。它不能排除有无穷多次提早很多的回归。若有这样的回归，取相应的 $q$ 和最近的整数 $m_i$，则 $q$ 乘各个 $|q\alpha_i-m_i|$ 的积比某个负幂还小。第五章的子空间定理将这些整数元组限制在有限个有理真子空间内，沿无穷子列除以 $q$ 取极限会得到原先不存在的精确有理关系。问题的难处就在于从\emph{异常小}推回\emph{恰好为零}。有了这一步，等待的幂次才由一个有限的秩完全控制。
+
+精确回归有自己的算术判据。Hadamard 环在通常的 $p\ge2$ 约定下只有 $2,4,8$ 格有全算符的严格周期\cite{Konno}，一般周期驱动的精确回归也可以从圆分多项式研究\cite{Anand}。另有研究给出一般封闭系统的等待界及随机模型的典型行为\cite{Kotowski}。我们在这里固定一台很小的离散装置，只改变探测器的容差。五格、七格都没有严格周期。要分清它们，接下来的具体任务是算 $r$。

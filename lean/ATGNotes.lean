@@ -22,3 +22,5 @@ public import ATGNotes.EdgeCode
 public import ATGNotes.Qutrit
 public import ATGNotes.Lift
 public import ATGNotes.Border
+public import ATGNotes.Seven
+public import ATGNotes.Walk
