@@ -29,3 +29,6 @@ public import ATGNotes.Parameters
 public import ATGNotes.Moments
 public import ATGNotes.ZetaBox
 public import ATGNotes.Resolution
+public import ATGNotes.Jacobian
+public import ATGNotes.Angular
+public import ATGNotes.ZetaInterface
