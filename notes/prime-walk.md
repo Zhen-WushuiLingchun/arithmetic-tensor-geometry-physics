@@ -1,6 +1,6 @@
 # 奇素数环的局部回归与七格的解锁
 
-待独立复核。2026-12-14。对固定代数硬币，用第五章的曲线周期子空间定理作外部输入，考察等待指数。精确周期的文献见 Konno–Shimizu–Takei、Dukes。既有五格七格的算符复核见 docs/claude-deep/recurrence-exponent-2026-12-14.md。以下新增了局部读数、奇素数分类和一族扰动。暂不声称优先。
+复核见 docs/claude-deep/prime-walk-review-2026-12-14.md；已标出偶步的适用范围。2026-12-14。对固定代数硬币，用第五章的曲线周期子空间定理作外部输入，考察等待指数。精确周期的文献见 Konno–Shimizu–Takei、Dukes。既有五格七格的算符复核见 docs/claude-deep/recurrence-exponent-2026-12-14.md。以下新增了局部读数、奇素数分类和一族扰动。暂不声称优先。
 
 ## 1. 实验是末步读位置
 
@@ -8,9 +8,9 @@ $0<a<1$，$C=C(a)$ 两行为 $(\sqrt a,\sqrt{1-a})$、$(\sqrt{1-a},-\sqrt a)$。
 $$L_a(q)=1-\|p^{-1}\sum_k U_k^q v\|^2=p^{-2}\sum_{j<k}\|(U_j^q-U_k^q)v\|^2,\qquad U_k=\mathrm{diag}(z^k,z^{-k})C.$$
 $U_k$ 的行列式为负一，所有 $U_j^{-q}U_k^q\in SU(2)$。二阶行列式一的幺正矩阵 $W$ 有 $W+W^\dagger=(\mathrm{tr}W)I$，故每一项与 $v$ 无关，恰好是 $2-\mathrm{tr}(U_j^{-q}U_k^q)$。甚至原点局部损失本身对硬币初态无关。对混态由线性亦然。
 
-$\phi=2\pi k/p$，$\sin\theta=\sqrt a\sin\phi,|\theta|<\pi/2$。两根是 $e^{i\theta},-e^{-i\theta}$。写 $Q=(U_k-i\sin\theta I)/\cos\theta$，则 $Q$ 有本征值 $1,-1$ 且 Hermitian。偶步时 $U_0^q=I$，每个块 $(U_k^q-I)^\dagger(U_k^q-I)=4\sin^2(q\theta/2)I$。令 $D(q)=\|U^q-I\|$，有
-$$D(q)^2/p^2\le L_a(q)\le D(q)^2.$$
-左边取有最大范数的块与零块的一项。右边由方差是到最优中心的均方距离，取候选中心 $v$。奇步时 $U_0^q=C$，$U_k^q=i\sin(q\theta)I+\cos(q\theta)Q$，$\mathrm{tr}(CU_k^q)=2\cos(q\theta)\cos\phi/\cos\theta$。取 $k=1$，$p\ge3$，$\cos^2\theta-\cos^2\phi=(1-a)\sin^2\phi>0$。故奇步 $L_a(q)\ge 2(1-|\cos\phi|/\cos\theta)/p^2>0$，同时算符误差为二。于是足够小 $\delta$ 有 $T_U(p\sqrt\delta)\le T_L(\delta)\le T_U(\sqrt\delta)$。局部损失的首次达标指数为算符的二分之一。只在候选步末读位置，绝非中途反复吸收的首次到达分布。
+$\phi=2\pi k/p$，$\sin\theta=\sqrt a\sin\phi,|\theta|<\pi/2$。两根是 $e^{i\theta},-e^{-i\theta}$。写 $Q=(U_k-i\sin\theta I)/\cos\theta$，则 $Q$ 有本征值 $1,-1$ 且 Hermitian。偶步时 $U_0^q=I$，每个块 $(U_k^q-I)^\dagger(U_k^q-I)=4\sin^2(q\theta/2)I$。令 $D(q)=\|U^q-I\|$。当 $q$ 为偶数时，有
+$$2D(q)^2/p^2\le L_a(q)\le D(q)^2.$$
+若 $D>0$，左边取有最大范数的块 $k$ 及 $-k$ 各与零块配成的两项；$p$ 是奇数，二者不同。$D=0$ 时左界直接成立。右边由方差是到最优中心的均方距离，取候选中心 $v$。奇步时 $U_0^q=C$，$U_k^q=i\sin(q\theta)I+\cos(q\theta)Q$，$\mathrm{tr}(CU_k^q)=2\cos(q\theta)\cos\phi/\cos\theta$。取 $k=1$，$p\ge3$，$\cos^2\theta-\cos^2\phi=(1-a)\sin^2\phi>0$。故奇步 $L_a(q)\ge 2(1-|\cos\phi|/\cos\theta)/p^2>0$，同时算符误差为二。于是足够小 $\delta$ 有 $T_U(p\sqrt\delta)\le T_L(\delta)\le T_U(\sqrt\delta)$。局部损失的首次达标指数为算符的二分之一。只在候选步末读位置，绝非中途反复吸收的首次到达分布。
 
 ## 2. 奇素数分类
 
@@ -22,9 +22,9 @@ t_k^2-4=a^2(h_k-2)(h_k+4/a-2).$$
 令 $b=1+\sqrt2$，$P_j=(b^j-(1-\sqrt2)^j)/(2\sqrt2)$ 为 Pell 数。配对 $k,-k$，
 $$N_{K/\mathbb Q}(6+h_k)=\prod_{j=1}^{p-1}(b+b^{-1}z^j)
 =\frac{b^p+b^{-p}}{b+b^{-1}}=P_p.$$
-二项展开模 $p$ 给 $P_p\equiv 2^{(p-1)/2}\ne0$，且 $P_p$ 为奇数。由 Ljunggren 的 $X^2+1=2Y^4$ 仅两组正解 $(1,1),(239,13)$，若 $P_p=Y^2$，则 $b^p=X+P_p\sqrt2$ 迫使 $p=1$ 或 $7$，其中 $p=1$ 排除。文献为 Steiner 与 Tzanakis (1991) 定理 1，https://users.math.uoc.gr/~tzanakis/Papers/LjunggrenEq.pdf 。也见 Cohn 的 Perfect Pell Powers。
+二项展开模 $p$ 给 $P_p\equiv 2^{(p-1)/2}\ne0$，且 $P_p$ 为奇数。由 Ljunggren 的 $X^2+1=2Y^4$ 仅两组正解 $(1,1),(239,13)$，若 $P_p=Y^2$，则 $b^p=X+P_p\sqrt2$ 迫使 $p=1$ 或 $7$，其中 $p=1$ 排除。文献为 Steiner 与 Tzanakis (1991) 第 123 页定理 1（已对原刊首页，式 (1.1)），https://users.math.uoc.gr/~tzanakis/Papers/LjunggrenEq.pdf 。也见 Cohn 的 Perfect Pell Powers。
 
-故 $p\ne7$ 时，对每个 $k$，范数有某个素因子 $\ell\ne 2,p$ 指数为奇数，可在 $K$ 中选 $\ell$ 上的素理想使 $6+h_k$ 的阶为奇数。$h_i-2$ 的因子全在 $p$ 上，两个不同 $h_i,h_k$ 之差是两个 $p$ 次根之差及 $1-z^{-2(i+k)}$ 的积，因子也只在 $p$ 上。可在 $\mathbb Q(z)$ 做这个因式分解，再用素理想上升。于是这一素理想不出现在其余判别式。独立平方类给独立变号，每次将一根 $\mu_k$ 送到其倒数并固定别的。若乘积为单位根，先整体升幂清掉单位根，再逐个变号作商，用各根不是单位根得所有指数为零。秩为 $(p-1)/2$。
+故 $p\ne7$ 时，对每个 $k$，范数有某个素因子 $\ell\ne 2,p$ 指数为奇数，因范数的 $\ell$ 指数等于各 $\ell$ 上素理想的剩余次数与其阶乘积之和，和为奇数，至少一项为奇数。因此可在 $K$ 中选 $\ell$ 上的素理想使 $6+h_k$ 的阶为奇数。$h_i-2$ 的因子全在 $p$ 上，两个不同 $h_i,h_k$ 之差是两个 $p$ 次根之差及 $1-z^{-2(i+k)}$ 的积，因子也只在 $p$ 上。可在 $\mathbb Q(z)$ 做这个因式分解，再用素理想上升。于是这一素理想不出现在其余判别式。这些判别式在 $K$ 上的独立平方类，给出在 $K$ 上固定基域并独立变号的自同构，每次将一根 $\mu_k$ 送到其倒数并固定别的。若乘积为单位根，先整体升幂清掉单位根，再逐个变号作商，用各根不是单位根得所有指数为零。秩为 $(p-1)/2$。
 
 $p=7$ 时取 $B_k=1+z^k+z^{2k}+z^{-2k}$。在模 $\Phi_7$ 中直接相乘，
 $$B_k^2-(z^k-z^{-k})B_k-2=0,\qquad B_2=z^2 B_1,\quad B_1 B_3=2z.$$
