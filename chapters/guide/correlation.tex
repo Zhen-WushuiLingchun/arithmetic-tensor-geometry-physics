@@ -1,0 +1,199 @@
+\subsection{只测到与目标的重叠，够不够}\label{sec:correlation}
+
+固定与 $Y$ 同形的非零复数表 $X$，令
+\[
+ \ip{Y}{X}=\sum_i\overline{Y_i}X_i,\qquad
+ F=\frac{|\ip{Y}{X}|^2}{\|Y\|_{\fro}^2\|X\|_{\fro}^2}.
+\]
+把表归一化后，做投影到目标态的二值测量，得到“是”的概率正是 $F$，即纯态保真度。若 $F=0$，已无须给它上界。以下每个标签至少有两个字，且至少在两个站点共享。
+
+\begin{prop}[相关界，{\cite[定理 8.3]{ATG}}]\label{prop:correlation}
+在引用定理~\ref{in:two} 的普通复数系统上，若 $F>0$，有
+\begin{equation}\label{eq:corr}
+         w(Y)\le \Pcal(X)+\Delta(S)\log_2(1/F).
+\end{equation}
+\end{prop}
+\begin{proof}
+先说明一种随机的局域操作怎样把 $X$ 的均值投影到目标这条直线上。再用许多独立样本近似这个均值。最后才使用双误差定理。
+
+\stephead{只留下标号相等的格子}
+先看有三个接头的一个标签。独立抽取两排符号 $a_i,b_j$，每个符号以相同概率取 $\pm1$，在第三个接头的第 $k$ 个基向量上乘 $a_k b_k$。三处合起来，分量 $X_{ijk}$ 乘上 $a_i a_k b_j b_k$。取平均，
+\[
+         \EE (a_i a_k b_j b_k)=\1_{i=k}\1_{j=k}.
+\]
+若 $i=k$，第一对符号平方为一。若 $i\ne k$，两者独立且均值为零。同理计算第二对。对 $h$ 个接头给前 $h-1$ 处各抽独立的一排，在末处乘前面各排相应位置的积，就得到 $\prod_{j<h}\1_{i_j=i_h}$。
+
+\stephead{把留下的格子抹平}
+给同一个标签的所有接头施加同一个均匀随机的字母表置换。每个相等的标号组都会被送到任意另一个相等的标号组，概率相等。对所有标签独立重复。同一站点上各寄存器的操作相乘，仍是局域的一次可逆变换。把这些操作合记为 $U$，则
+\[
+           \EE\,UX=\frac{\ip{Y}{X}}{\|Y\|_{\fro}^2}\,Y .
+\]
+分母是留下的格子数，分子是这些格子里 $X$ 的分量之和。每个 $U$ 保持长度和所有普通谱点的值。
+
+\stephead{一份样本要放大多少}
+合并 $m$ 份的标签，每个字母表的大小变成 $d_\nu^m$。对 $X^m$ 用上面的操作，将所得表乘以
+$\bigl(\|Y\|_{\fro}^2/\ip{Y}{X}\bigr)^m$，得到样本 $W$。乘积的内积相乘，所以
+\[
+ \EE\, W=Y^m,\qquad
+ \|W\|_{\fro}^2=F^{-m}\|Y^m\|_{\fro}^2,\qquad H(W)=mH(X).
+\]
+一个非零标量可在一处乘上也可撤销，不会改变价格。物理上这一步还没有归一化，不把放大倍数当成实验成功率。
+
+\stephead{需要多少份样本}
+独立抽 $M$ 次，置 $Z=M^{-1}\sum_j W_j$。把偏差的内积展开，$j\ne k$ 时两个偏差独立且均值为零，交叉项消失，得
+\begin{align*}
+ \EE\|Z-Y^m\|_{\fro}^2
+ &=\frac{1}{M}\EE\|W-Y^m\|_{\fro}^2\\
+ &=\frac{F^{-m}-1}{M}\|Y^m\|_{\fro}^2 .
+\end{align*}
+取 $M=\lceil m^2 F^{-m}\rceil$。存在一次实现使相对误差至多 $1/m$，否则均方就超过上界。对这次实现，普通和可由直和限制得到，故
+\begin{equation}\label{eq:avgM}
+        \Pcal(Z)\le m\Pcal(X)+\Delta(S)\log_2M .
+\end{equation}
+
+\stephead{让 $m$ 增大}
+在式~\eqref{eq:rough-price} 中令 $G=0$，取 $Y^m=Z+L$。这正是允许任意复系数的情形。$\beta=0,\ \alpha\le\log_2(1+3/m)\to0$。如命题~\ref{prop:percopy} 的证明，$\liminf \Pcal(Z)/m\ge w(Y)$。另一方面
+\[
+ m\log_2(1/F)+2\log_2m\le\log_2M
+ \le m\log_2(1/F)+2\log_2m+1 ,
+\]
+因向上舍入至多把一个大于等于一的数加倍。用式~\eqref{eq:avgM} 除以 $m$ 再取上极限，命题得证。
+\end{proof}
+
+\lead{检验等号}
+$Y=D_S(d)$，只留下相等标号中的前 $r$ 项得 $X$，其中 $1\le r\le d$。这时 $F=r/d$，价格少了 $\Delta(S)\log_2(d/r)$。所以式~\eqref{eq:corr} 中的 $\Delta(S)$ 不能换成更小的通用常数。
+
+\subsection{交叉纠缠的误差指数}
+
+回到式~\eqref{eq:target}，各边 $d=2^n$，两条对角线的目标是 $Y$。沿两个不同分组各有一个秩至多 $2^{\rho n}$ 的分解。设它们相加得 $X=X_h+X_v\ne0$，系数可任意吸收到两项里。注意 $w(Y)=2\sqrt2\,n$，$\Delta(S)=2$。对 $0\le\rho<\sqrt2$，式~\eqref{eq:cost-cross} 与~\eqref{eq:minprice} 给出每套系统的同一上界，取上确界后仍得
+\[
+   \Pcal(X)\le n(\rho+\sqrt{4-\rho^2})+2 .
+\]
+代入式~\eqref{eq:corr}，移项后得到
+\begin{equation}\label{eq:cross-exp}
+       F\le\min(1,2^{1-nc(\rho)}),\qquad
+       c(\rho)=\frac{2\sqrt2-\rho-\sqrt{4-\rho^2}}2 .
+\end{equation}
+由 Cauchy 不等式，$(\rho,\sqrt{4-\rho^2})$ 和 $(1,1)$ 的内积不超过 $2\sqrt2$，取等号须 $\rho=\sqrt2$。所以当 $0\le\rho<\sqrt2$ 时 $c(\rho)>0$。例如 $\rho=1$，$c(1)\approx0.04819$，$n=64$ 时得到 $F\le0.236\,$（向上舍入）。即使接受误差，也不能在这个指数下维持固定的正保真度。
+
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=4.9cm,>=stealth]
+ \foreach \y/\t in {0.1/0.1,0.2/0.2,0.3/0.3,0.4/0.4}{
+   \draw[Light] (0,\y)--(1.48,\y);
+   \node[Muted,left,font=\small] at (0,\y){$\t$};}
+ \draw[->,Ink] (0,0)--(1.58,0) node[right]{$\rho$};
+ \draw[->,Ink] (0,0)--(0,.51) node[above]{$c(\rho)$};
+ \draw[wire,domain=0:1.414214,samples=80] plot(\x,{(2*sqrt(2)-\x-sqrt(4-\x*\x))/2});
+ \draw[cut] (1,0)--(1,.048188);
+ \fill[Rust](1,.048188)circle(2pt);
+ \node[right,Rust] at (1,.102){$\rho=1$};
+ \node[below]at (0,0){$0$};\node[below]at (1,0){$1$};
+ \node[below]at (1.4142,0){$\sqrt2$};
+\end{tikzpicture}
+\end{center}
+\illust{纵轴是本方法保证的衰减指数。接近临界值时，保证看见同样衰减所需的份数迅速增多。}
+
+\lead{比较一下用到了什么}
+若只有一项，在它所受限制的割上 $Y$ 是 $d^2$ 阶单位阵。取 $X$ 列空间的正交投影 $P$。由 $PX=X$，
+\[
+ |\ip{Y}{X}|^2=|\ip{PY}{X}|^2\le\|PY\|_{\fro}^2\|X\|_{\fro}^2
+             =(\rank X)\|X\|_{\fro}^2 .
+\]
+所以单路径已经有 $F\le R/d^2$。若两项各自被限制在不同的割上，分子还能分开估计，分母却是 $\|X_h+X_v\|_{\fro}^2$。它可以因抵消而非常小，直接的三角不等式就没有了用处。式~\eqref{eq:cross-exp} 对任意抵消仍有效。
+
+\subsection{把成功率算回来}
+
+有一个能在实验中记录的区别。给控制寄存器两个正交标记，制备
+\[
+ \ket\Psi=a\ket0\ket{\psi_h}+b\ket1\ket{\psi_v},
+ \qquad |a|^2+|b|^2=1 .
+\]
+两支各已归一化。把控制投影到单位向量 $v=v_0\ket0+v_1\ket1$，未归一化输出为
+$X=\overline{v_0}a\psi_h+\overline{v_1}b\psi_v$。记成功率 $p=\|X\|^2$，成功时与单位目标 $\widehat Y$ 的保真度为 $F$。两件事都发生的概率满足
+\begin{align}
+ pF&=|\ip{\widehat Y}{X}|^2 \notag\\
+   &\le |a|^2|\ip{\widehat Y}{\psi_h}|^2+
+        |b|^2|\ip{\widehat Y}{\psi_v}|^2
+    \le\frac{|a|^2R_h+|b|^2R_v}{d^2}.\label{eq:pf}
+\end{align}
+第一个不等式用 $\|v\|=1$，第二个逐分支用单路径界。$p=0$ 时只谈联合概率，条件保真度无定义。
+
+若能用临界秩 $R_h,R_v\le2^{\sqrt2 n+o(n)}$ 精确相加，$F=1$。在这个带标记、末端投影的实现中，便必有 $p\le2^{-(2-\sqrt2)n+o(n)}$。这是另一个指数。式~\eqref{eq:cross-exp} 控制成功后有多准，式~\eqref{eq:pf} 还计入了多少次实验能成功。没有论证一切量子通信协议都受同一成功率界约束。
+
+\begin{ex}[每支只有一项，联合概率界能取到吗]\label{ex:twodimers}
+不引入任何中继自由度，只在一组内部制备一对完全纠缠粒子。试取
+\begin{align*}
+ \ket{\psi_h}&=\frac1d\sum_{i,j=1}^d\ket{i,i,j,j},&
+ \ket{\psi_v}&=\frac1d\sum_{i,j=1}^d\ket{i,j,j,i},\\
+ \ket{\widehat Y}&=\frac1d\sum_{i,j=1}^d\ket{i,j,i,j}.
+\end{align*}
+四个指标一律按 $A,B,C,D$ 排列。三张表都是 $d^2$ 个不同的标准正交基向量相加，每个系数为 $1/d$，故各自归一。第一张沿 $AB|CD$ 为两个向量的积，第二张沿 $AD|BC$ 也是，故 $R_h=R_v=1$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \i in {0,1,2}{
+ \begin{scope}[xshift={4.5cm*\i}]
+   \ifnum\i=0
+      \draw[wire](-1,1)--(1,1) (-1,-1)--(1,-1);
+      \node at (0,-1.6){$\psi_h$};
+   \else\ifnum\i=1
+      \draw[wire](-1,-1)--(-1,1) (1,-1)--(1,1);
+      \node at (0,-1.6){$\psi_v$};
+   \else
+      \draw[wire](-1,-1)--(1,1);
+      \draw[white,line width=5pt](-1,1)--(1,-1);
+      \draw[hot](-1,1)--(1,-1);
+      \node at (0,-1.6){$\widehat Y$};
+   \fi\fi
+   \foreach \x/\y/\name in {-1/1/A,1/1/B,1/-1/C,-1/-1/D}
+       \node[person] at (\x,\y){\name};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\illust{任选两幅配对图叠起来，沿相连的边把相等关系传一圈，四个标号只能全部相等。}
+
+任取两张表，内积中能留下来的只有 $\ket{i,i,i,i}$ 这 $d$ 项，各贡献 $1/d^2$，故三对内积都是 $1/d$。让 $a=b=v_0=v_1=1/\sqrt2$。输出为 $X=(\psi_h+\psi_v)/2$，直接代入有
+\begin{equation}\label{eq:two-dimer}
+       p=\frac{1+1/d}{2},\qquad pF=\frac1{d^2},\qquad
+       F=\frac{2}{d(d+1)} .
+\end{equation}
+这就取到了式~\eqref{eq:pf} 的等号。若 $d=2$，单支瞄准交叉配对的概率为 $1/4$。控制测量通过的概率是 $3/4$，通过后再测目标得到 $1/3$。挑出来的一组确实更准了，两次都通过的概率仍是 $1/4$。把末步的加号改成减号，两支在目标上的投影恰好相消。读者可以直接用四个量子比特的十六个格子复核。
+\end{ex}
+
+\lead{这个例子也能检验工具的限度}
+对 $\rho=0$，几何估计给 $c(0)=\sqrt2-1$。本例实际的 $F$ 随 $d=2^n$ 以指数 $2$ 下降。两者并不矛盾。几何估计要同时覆盖所有符合两个秩界的表，本例只选了其中一对。即使有取等号的实验，也要注明取的是哪道不等式的等号。
+
+\section*{习题与解答}
+\addcontentsline{toc}{section}{习题与解答}
+
+\begin{task}
+将式~\eqref{eq:cycle-matrix} 扩成 $r\ge2$ 阶，使下界在 $\eps\to0$ 时趋于 $r-1$。为什么不能用 $r$ 个都很小的非对角元达到同一效果？
+\end{task}
+\lead{解}
+在下副对角线上放 $-1/u$，在右上角放 $-u^{r-1}$，对角线为一，其余为零。$x=(u^{r-1},u^{r-2},\ldots,1)$ 落在核里，左上 $r-1$ 阶子式为一，秩为 $r-1$。于是 $q=(r-1)b$，$\eps=\sqrt{(r-1)/r}/u$，代入式~\eqref{eq:two-cut} 即得极限。若各箭头大小都严格小于一，绕一圈乘积的模小于一。零空间方程要求非零分量乘这个积后回到自身，无法做到。
+
+\begin{task}
+只对 $D_{\{A,B,C\}}(d)$ 用一排公共随机符号，每处都乘同一排，能实现证明中的投影吗？
+\end{task}
+\lead{解}
+不能。在 $(i,i,i)$ 格乘的是 $a_i^3=a_i$，均值为零，目标自己被消去了。若只在两处乘同一排，只能检查这两处的相等，第三处仍无约束。证明中最后一排取前两排的积，两项问题同时消失。
+
+\begin{task}
+对 $\rho=1$，要由式~\eqref{eq:cross-exp} 保证 $F\le1/16$，最少要取多少份？若两支等幅且各自归一化，要由式~\eqref{eq:pf} 保证 $pF\le1/16$ 呢？
+\end{task}
+\lead{解}
+第一问需 $nc(1)\ge5$，即 $n\ge104$。第二问中 $R_h,R_v\le2^n$，所以 $pF\le 2^{-n}$，$n\ge4$ 就够。两个数相差很大，因为第二种实验允许即使成功时很准，也几乎从来不成功。
+
+\begin{task}
+例~\ref{ex:twodimers} 固定这两张配对表，允许任意复系数相加。求最大的条件保真度，并判定何时达到。
+\end{task}
+\lead{解}
+写 $X=u\psi_h+v\psi_v$，假设 $d>1$。其模方是
+\[
+  \frac{1+1/d}{2}|u+v|^2+\frac{1-1/d}{2}|u-v|^2,
+\]
+由两张表的内积展开可得。目标投影模方为 $|u+v|^2/d^2$。固定非零的 $u+v$ 时，只有 $u=v$ 能使分母最小，最大值恰为式~\eqref{eq:two-dimer} 的 $F$。若 $u+v=0$，投影为零，不能更大。这里固定了两支的向量，不能据此宣称对所有秩一分解都最优。
+
+\stagesep
+\lead{下一步}
+前面把分母与范数各记一个数，最后靠同一个行列式将它们联系起来。遇到代数数时，单是“通常的大小”就可能有几个不同的读数。遇到矢量空间时，不同方向还会按不同速率伸缩。下一章来构造能同时记下这些信息的量。

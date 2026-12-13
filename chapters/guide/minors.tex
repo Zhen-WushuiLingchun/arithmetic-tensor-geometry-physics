@@ -1,0 +1,114 @@
+\section{在同一个子式上量两次}\label{sec:minor}
+
+\subsection{先做一块能降秩的单位阵}
+
+令 $u=2^b$，$b\ge1$。取
+\begin{equation}\label{eq:cycle-matrix}
+ Z=\begin{pmatrix}1&0&-u^2\\-1/u&1&0\\0&-1/u&1\end{pmatrix},
+\quad G=\begin{pmatrix}0&0&u^2\\0&0&0\\0&0&0\end{pmatrix},
+\quad L=\begin{pmatrix}0&0&0\\1/u&0&0\\0&1/u&0\end{pmatrix}.
+\end{equation}
+相加得 $I_3$。$G$ 只有一项，整除指数 $q=2b$。$L$ 的相对大小是 $\sqrt{2/3}/u$。给定任意小的容许误差和任意大的整除指数，只要 $b$ 够大，两项要求都做得到。再算
+\[
+      Z\begin{pmatrix}u^2\\u\\1\end{pmatrix}=0,\qquad
+      \det\begin{pmatrix}1&0\\-1/u&1\end{pmatrix}=1 .
+\]
+第一式说三列线性相关，第二式保住了前两列的独立性，故 $\rank Z=2$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \node[person] (a) at (0,0) {1};
+  \node[person] (b) at (3,0) {2};
+  \node[person] (c) at (6,0) {3};
+  \draw[wire,->] (a)--node[above] {$u^{-1}$} (b);
+  \draw[wire,->] (b)--node[above] {$u^{-1}$} (c);
+  \draw[hot,->] (c) to[bend left=30] node[below] {$u^2$} (a);
+  \node[align=left,anchor=west,Ink] at (7.2,-.35) {$u^{-1}u^{-1}u^2=1$\\[-1pt]\small 绕一圈的增益};
+\end{tikzpicture}
+\end{center}
+\illust{把 $Z$ 写成 $I_3-M$。图上画出 $M$ 送一个向量分量到下一个分量的系数。}
+
+\lead{少掉的一维去哪了}
+$Mx=x$ 只有三条要求，$x_2=x_1/u,\ x_3=x_2/u,\ x_1=u^2x_3$。前两步累积的衰减由最后一次放大全部补回。若单独留 $L$，误差很小时 $I_3-L$ 可逆。若单独留 $G$，$I_3-G$ 模二仍是单位阵，行列式是奇数，也可逆。两者凑在一起却能使行列式中两个大小为一的项正好抵消。要跟踪的量因此是 $q$ 和 $b$ 的比例。
+
+\subsection{从共享标签找出单位块}
+
+设在站点集 $S$ 上，有若干个彼此独立的标签，第 $\nu$ 个给非空子集 $P_\nu$ 上的各站共享，字母表有 $d_\nu$ 个字。把对应张量记为
+\[
+           Y=\mathop{\tprod}_{\nu} D_{P_\nu}(d_\nu).
+\]
+这里按站点合并寄存器。把站点分成左右两组。每组内的寄存器合为一个指标，左为行，右为列。把标签分成只在左、只在右和跨过割的三类。令各类的字母表大小之积分别为 $a_1,a_2,r$，空积为一。
+
+若同一标签只看左组就已有两份值不等，这整行都是零，删去。右组也照做。留下的行由一组左内标签和一组跨割标签指定。列由一组右内标签和一组跨割标签指定。固定两边的内部标签后，只剩下两串跨割标签的比较，同时相等才得一。这一块便是 $I_r$。例如 $a_1=2,a_2=3,r=2$ 时，
+\[
+       Y_{\rm red}=
+        \left(\begin{array}{cc|cc|cc}
+         1&0&1&0&1&0\\0&1&0&1&0&1\\\hline
+         1&0&1&0&1&0\\0&1&0&1&0&1
+        \end{array}\right).
+\]
+一般地，$Y_{\rm red}$ 是一个全一矩阵与 $I_r$ 的 Kronecker 积。它的秩为 $r$，而模方之和是 $a_1a_2r$。将 $Z,G,L$ 按完全相同的办法排好。这里删行删列不增大 $L$ 的范数，也不增加 $Z$ 的秩。
+
+\begin{prop}[一条割上的双误差界，{\cite[定理 2.1]{ATG}}]\label{prop:twocut}
+设 $Y$ 如上，在式~\eqref{eq:twoerrors} 中有 $0\le\eps<1$。令 $R$ 为 $Z$ 在同一割上的矩阵秩。则
+\begin{equation}\label{eq:two-cut}
+ R\ \ge\ (1-\eps^2)r\,
+ \frac{q-\log_2(1+\eps/\sqrt{1-\eps^2})}{q+b}.
+\end{equation}
+\end{prop}
+\begin{proof}
+我们的任务是选出一个非零子式。若直接从 $Z$ 上选，能用分母，却用不上近似单位阵这个条件。先保留 $G$。
+
+\stephead{第一步 \quad 选出一块}
+各块的分量互不重叠。$L$ 在 $a_1a_2$ 块上的模方和至多为 $\eps^2a_1a_2r$。至少有一块的模方和不超过平均上界 $\eps^2r$。在这一块记
+\[
+        B=Z_0+G_0=I_r-L_0,\qquad s=\rank B .
+\]
+在 $B$ 的零空间中 $L_0x=x$。取零空间的 $r-s$ 个标准正交基向量，再补成全空间的标准正交基 $(e_j)$。于是
+\[
+ r-s\le\sum_{j=1}^r\|L_0e_j\|^2
+       =\tr(L_0^\dagger L_0)
+       =\|L_0\|_{\fro}^2\le\eps^2r.
+\]
+迹的等式可由 $\sum_j e_je_j^\dagger=I_r$ 验证。得到 $s\ge(1-\eps^2)r>0$。
+
+\stephead{第二步 \quad 从下面估计}
+用消元选出 $B$ 的一个 $s$ 阶非零子式，记行列式为 $D$。先设 $R\le s$。行列式对每行都是线性的，将各行分别选自 $Z_0$ 或 $G_0$，共得 $2^s$ 项。选自 $Z_0$ 的行数若大于 $R$，这些行自己就已线性相关，该项为零。若选了 $j\le R$ 行，提出 $j$ 次 $2^{-b}$、$s-j$ 次 $2^q$，余下的是整数行列式。提出来的因子为
+\[
+        2^{q(s-j)-bj}=2^{q(s-R)-bR}\,2^{(b+q)(R-j)}.
+\]
+末一因子始终为整数。所有项加完，无论抵消多么严重，$D$ 仍是 $2^{q(s-R)-bR}$ 的整数倍。由于 $D\ne0$，
+\begin{equation}\label{eq:minor-lo}
+                  |D|\ge 2^{q(s-R)-bR}.
+\end{equation}
+
+\stephead{第三步 \quad 从上面估计}
+$D$ 所用行列交出来的方阵记为 $A$。从 $I_r$ 中所取的部分至多有 $s$ 个一，即使行和列的编号不同也成立。因此
+\[
+       \|A\|_{\fro}\le\sqrt s+\eps\sqrt r .
+\]
+令 $\sigma_1,\ldots,\sigma_s$ 为 $A$ 的奇异值，即 $A^\dagger A$ 的特征值的非负平方根。由行列式和迹，
+$|D|^2=\prod_j\sigma_j^2$，$\sum_j\sigma_j^2=\|A\|_{\fro}^2$。对 $\sigma_j^2$ 用几何平均不超过算术平均，得
+\begin{equation}\label{eq:minor-hi}
+ |D|\le \left(\frac{\|A\|_{\fro}}{\sqrt s}\right)^s
+       \le (1+\eps\sqrt{r/s})^s .
+\end{equation}
+
+\stephead{第四步 \quad 合在一起}
+把式~\eqref{eq:minor-lo} 和~\eqref{eq:minor-hi} 取以二为底的对数，得
+\[
+ (b+q) R\ \ge\ s\bigl[q-\log_2(1+\eps\sqrt{r/s})\bigr].
+\]
+用 $s\ge(1-\eps^2)r$ 可把根号换成 $1/\sqrt{1-\eps^2}$，使右边变小。如果此时方括号非负，再在外面换一次 $s$。若方括号为负，结论由 $R\ge0$ 即得。最后，$R>s$ 时所求下界至多是 $(1-\eps^2)r\le s$，也成立。
+\end{proof}
+
+\lead{检验常数}
+在式~\eqref{eq:cycle-matrix} 中，$r=3,\eps\to0,\ q/(b+q)=2/3$。式~\eqref{eq:two-cut} 右边趋于 $2$，实际也恰是 $2$。把 $q/(q+b)$ 换成 $1$ 再附一个只随 $\eps$ 消失的修正，会错误地预言秩趋于三。若 $L=0$，还可以直接把 $Z=Y-G$ 模二，在单位块上得满秩。一般界在这个端点可以较松。
+
+\subsection{所有割加起来还少了什么}
+
+当 $\eps\to0,\ b/q\to0$ 时，上面的结论在每一个割上都给出 $R\ge(1-o(1))r$，其中 $o(1)$ 与割的选法无关。取对数，允许的损失是一个趋于零的加数。在直线上，不同阈值产生的割秩对数乘以相邻间距再相加，便会给出上一章的价格估计。
+
+到平面上，先选方向投影再把所有阈值的估计平均，也能得到某种数值。它对每一根线给出长度，对每个共享标签给出半周长。问题出在直和。设两种等权的割对 $U,V$ 的秩分别为 $(1,4)$、$(4,1)$。平均对数后再取二的幂，$U,V$ 各得 $2$。而 $U\oplus V$ 两个割上的秩都是 $5$，所得是 $5$，不等于 $2+2$。这种数据能实现。取三站点 $A,B,C$，割分别孤立 $A$ 和 $B$，两根线分别接 $BC$ 和 $AC$，维数均为四。
+
+所以逐割平均能算一批特殊张量，尚不能提供一个满足直和加法的谱点。第二章中两种中继分解的和恰好用到了这个加法，因而必须把双误差估计送到整套谱上去。
