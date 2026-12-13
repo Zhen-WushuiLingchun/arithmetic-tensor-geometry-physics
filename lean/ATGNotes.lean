@@ -25,3 +25,7 @@ public import ATGNotes.Border
 public import ATGNotes.Seven
 public import ATGNotes.Walk
 public import ATGNotes.Matching
+public import ATGNotes.Parameters
+public import ATGNotes.Moments
+public import ATGNotes.ZetaBox
+public import ATGNotes.Resolution
