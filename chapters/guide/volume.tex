@@ -1,0 +1,83 @@
+\subsection{从张量价格量出方向的差异}
+
+过滤的定义用到了伸缩。站点的价格从何处得到伸缩信息？我们沿原文第 B1、B3 节\cite{Adelic} 把最初两步算出来，然后回到 Hodge 结构。这里有两个先后取的极限，先把一个指标移远，之后才改变副本数。
+
+\stephead{第一步 \quad 把行指标送到远处}
+在无穷位，把矩阵的列指标放在原点，行指标移到 $(h,0)$。设行数为 $D$，行线性无关。若只用一根 $D$ 值线将行指标送回来，局部读数是 $(h+\lambda/2)\ln D$。从矩阵的读数中减去这一项，令 $h\to\infty$，记所得为 $v(M)$。由奇异值公式，置 $t=(h+\lambda/2)^{-1}$，
+\begin{align}
+ v(M)
+   &=\lim_{t\downarrow0}\frac1t
+      \ln\left(\frac{1}{D}\sum_{i=1}^D
+                          \exp(t\lambda\ln\sigma_i)\right)\notag\\
+   &=\frac{\lambda}{D}\sum_i\ln\sigma_i
+     =\frac{\lambda}{2D}\ln\det(MM^\dagger).
+                  \label{eq:logvol}
+\end{align}
+第一行分子在零处为零，所求即分子在零处的导数。若行秩为 $r<D$ 且非零，括号在零处只趋于 $r/D<1$，极限成为 $-\infty$。所以要求行独立有实际内容。
+
+原文让其他指标分处同一竖线上的几个点。沿水平方向再移动行指标 $\delta h$，价格至多增加 $\delta h\ln D$，扣除线的读数后余量单调不增。再把所有其他指标移到原点，费用由固定的竖直距离和维数控制，与 $h$ 无关。只要行独立，刚算出的有限极限仍给余量一个统一下界。因此可以定义同样的极限，称为归一化对数体积。每个固定副本数下先完成这一步。
+
+\stephead{第二步 \quad 让一张表逐渐压过另一张}
+两张矩阵 $I$ 和 $g$ 的行数相同，$g$ 为可逆方阵。给第二张乘 $e^{-s/\lambda}$，把两张表沿列拼起来，得
+\[
+       M_s=[\,I\quad e^{-s/\lambda}g\,],\qquad
+       M_sM_s^\dagger=I+e^{-2s/\lambda}gg^\dagger .
+\]
+这一步只是在同一个列站点加坐标，区别于每一个站点都分块的张量直和。记 $x_i=\lambda\ln\sigma_i(g)$。用式~\eqref{eq:logvol}，
+\[
+       v(M_s)-v(I)=\frac1D\sum_i
+            \frac{\lambda}{2}\ln(1+e^{2(x_i-s)/\lambda}) .
+\]
+对任意实数 $x$ 都有
+\[
+ 0\le\frac{\lambda}{2}\ln(1+e^{2x/\lambda})-(x)_+
+       \le\frac{\lambda}{2}\ln2,\qquad (x)_+=\max(x,0).
+\]
+这是 $\mathcal S_{\lambda/2}(0,x)$ 的两个界。副本数 $B$ 增大时，原文取 $\lambda$ 至多为 $B^{-1/2}$。允许 $g$ 也随之变化。若 $x_i$ 保持固定，极限函数为
+\[
+                  f(s)=\frac1D\sum_i(x_i-s)_+.
+\]
+看 $s$ 右边的小增量，右导数的负数正好是 $x_i>s$ 的比例。扫描 $s$ 能把这张表中伸缩率的全体分布找回来。
+
+\begin{ex}
+取 $g=\diag(e^{a/\lambda},e^{-a/\lambda})$，$a>0$。行列式为一，体积与单位阵相等。新的函数却是
+\[
+ f(s)=\tfrac12(a-s)_++\tfrac12(-a-s)_+
+   =\begin{cases}
+      -s,&s\le-a,\\
+      (a-s)/2,&-a\le s\le a,\\
+      0,&s\ge a .
+     \end{cases}
+\]
+若 $g=I$，得到的是 $(-s)_+$。两幅图离原点远处相同，在阈值零的高度却差 $a/2$。两个方向上一长一短在净体积里恰好抵消，在这项测量里都看得见。
+\end{ex}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2.05cm,y=1.42cm,>=stealth]
+ \fill[Light!60] (-1,1)--(0,0)--(1,0)--cycle;
+ \draw[->,Muted](-1.76,0)--(1.95,0)node[right]{$s$};
+ \draw[->,Muted](0,-.17)--(0,1.96)node[above]{$f(s)$};
+ \draw[hot](-1.67,1.67)--(-1,1)--(1,0)--(1.73,0);
+ \draw[wire,densely dashed](-1.67,1.67)--(0,0)--(1.73,0);
+ \draw[cut](-1,0)--(-1,1);
+ \node[below]at(-1,0){$-a$};\node[below]at(1,0){$a$};
+ \node[above right,Rust]at (0,.5){$a/2$};
+ \node[right,Rust]at(.45,1.32){反向伸缩};
+ \node[right,Sea]at(.45,.84){两轴都不动};
+\end{tikzpicture}
+\illust{纵轴给出加上第二张表后的对数体积增量。斜率的两次跳变分别给出两个伸缩率。}
+\end{minipage}\end{center}
+
+\stephead{第三步 \quad 两个方向都量}
+一般地，原文把两个已经取极限的对象记作 $A,C$，将前面的“缩放后拼起来”扩展为取比较次序中的并，写成
+\[
+ f_{AC}(s)=v(A\vee C[-s])-v(A)=\EE (X_{AC}-s)_+ .
+\]
+方括号表示整体对数尺度的平移。右边把相对伸缩率看成随机变量。原文证明在有界情形中左侧为凸的递减函数，右导数从 $-1$ 增至零，确实唯一给出这个分布。反过来比，$X_{CA}$ 与 $-X_{AC}$ 同分布。于是
+\begin{equation}\label{eq:taildistance}
+ d(A,C)^2=\EE X_{AC}^2=
+           2\int_0^\infty\!\big(f_{AC}(s)+f_{CA}(s)\big)\dd s .
+\end{equation}
+最后一个等号只用 $\int_0^\infty(x-s)_+\dd s=(x)_+^2/2$，再把 $x,-x$ 两式相加取期望。在刚才的例子里得到 $d^2=a^2$，即使净体积之差为零。这里的 $d(A,C)$ 是两个对象的距离，区别于辅助平面中摆放指标的距离。
+
+一般构造还包括用线性方程引入和消去辅助变量，把可互相比较的表示认作同一对象，证明三角不等式并作完备化。原文再按副本数和尺度重新选单位。不能把末尾极限中的二阶矩直接换成有限矩阵二阶矩的极限。例如一百个数中一个是十，其余为零，均方为一。把一百改成 $D$，十改成 $\sqrt D$，分布弱收敛到零点，极限分布的均方却是零。需要控制跑向远处的贡献。

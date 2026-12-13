@@ -1,0 +1,233 @@
+\subsection{把系数和站点一起量}
+
+让同一物理系统分处两个实验室。只按长度量，$\ket{00}$ 和 $(\ket{00}+\ket{11})/\sqrt2$ 都读一。只按几何价格量，$\ket{00}+\eta\ket{11}$ 只要 $\eta\ne0$ 便都读成 $d\ln2$，$d$ 是两个站点间的距离。一种读法忽略站点，另一种忽略非零系数的相对大小。我们需要保留两类信息。
+
+先定义一个直和运算所需的函数。对一列实数 $a_j$ 和刻度 $w\ge0$，置
+\[
+ \mathcal S_w(a_1,\ldots,a_m)=
+ \begin{cases}
+ w\ln\sum_j \exp(a_j/w),&w>0,\\
+ \max_j a_j,&w=0 .
+ \end{cases}
+\]
+记 $a_*=\max_j a_j$。先提出 $\exp(a_*/w)$，余下的和在一与 $m$ 之间，故
+$a_*\le\mathcal S_w\le a_*+w\ln m$。这既说明零刻度的定义连续，也说明在同一数值上叠 $m$ 个独立块，增量恰是 $w\ln m$。若 $p_j$ 是一组概率，令 $\mathcal H(p)=-\sum_jp_j\ln p_j$，则
+\begin{equation}\label{eq:gibbs}
+ \mathcal S_w(a_1,\ldots,a_m)
+       =\max_p\left(\sum_jp_j a_j+w\mathcal H(p)\right).
+\end{equation}
+当 $w>0$，在 $p_j>0$ 的指标上用 $\ln$ 的凹性，
+\[
+ \sum_{p_j>0}p_j\ln\frac{\exp(a_j/w)}{p_j}
+       \le \ln\sum_{p_j>0}\exp(a_j/w)\le\ln\sum_j\exp(a_j/w).
+\]
+取 $p_j=\exp(a_j/w)/\sum_i\exp(a_i/w)$ 时等号成立。$w=0$ 时把全部概率放在最大者上即可。把 $a_j$ 换成负能量，$w$ 换成温度乘 Boltzmann 常数，便是统计力学的平衡分布。这里用它合并直和的价格。
+
+\stephead{三个要求}
+几何读数仍记为 $P$，局部读数记为 $P_{v,\lambda}$，$\lambda>0$ 衡量系数大小在价格中的权重。希望同时做到三件事。第一，无论多少指标放在同一处，两种读数都在张量积下精确相加。第二，本地做一次范数不超过一的操作，局部读数不能增加，移动指标的费用仍由站点距离控制。第三，所有位置的局部读数与几何读数相减，把差加权相加不小于零。原文允许在每一处选取一族局部读数，第三件事对它们的平均值成立。
+
+\begin{inputthm}[跨位比较，{\cite[定理 A.1]{Adelic}}]\label{in:adelic}
+令 $K$ 为全虚数域，站点在辅助平面上。存在一套定义在 $K$ 上的几何读数 $P$。对任意 $\lambda>0$，每个位 $v$ 都有一个关于 $K_v$ 上局部读数 $P_v=P_{v,\lambda}$ 的概率分布，分布在平移下不变。下列为所用的性质。
+\begin{enumerate}[label=\arabic*.]
+ \item $P$ 在非零标量乘法下不变，对摆放的正比例伸缩一次齐次，局域限制不使它增加。$P$ 和 $P_v$ 在按站点的积下相加，零表取 $-\infty$。$P_v(c)=\lambda\ln|c|_v$。一个站点上算子范数不超过一的映射不增加 $P_v$。
+ \item 移动 $q$ 维的一个指标，增量都至多为移动距离乘 $\ln q$。在 $S$ 上按每站都分块的方式取直和，两种读数按 $\mathcal S_w$ 合并。刻度为
+ \[
+ \begin{array}{c|ccc}
+        &P&P_v\ (v\mid\infty)&P_v\ (v\nmid\infty)\\\hline
+  w     &\Delta(S)&\Delta(S)+\lambda/2&\Delta(S).
+ \end{array}
+ \]
+ \item 对非零的 $K$ 上张量 $T$，
+ \begin{equation}\label{eq:price-global}
+    P_v(T)\le P(T)+\lambda\ln F_v(T),\qquad
+    \sum_v n_v\big(\EE P_v(T)-P(T)\big)\ge0 .
+ \end{equation}
+ \item 若一个 $K$ 线性操作 $M$ 即使另附任意不参与操作的指标，仍使每个输入的 $P$ 最多增加 $a$，则它使 $P_v$ 最多增加 $a+\lambda\ln\|M\|_v$，也允许任意附加指标。
+\end{enumerate}
+\end{inputthm}
+
+原文以 $H$ 记这里的 $P$，以 $W$ 记 $\Delta$。前两条对分布支撑上的每个读数成立。$\EE$ 指在该位的分布中取期望，和号中每个括号要先相减。若先把几何读数单独求和，非零的常数会被加无穷多次。式~\eqref{eq:price-global} 的第一式使绝大多数位置的差非正，第二式还保证级数收敛。定理并未让读者任意凑一套局部函数再宣称它们的和非负。
+
+\lead{先在三个对象上验证}
+标量 $c\ne0$ 的几何读数为零，第二个不等式就是乘积公式的等号。所有格子都在同一点时，每个分量可以看作一个直和块。无穷位用 $w=\lambda/2$，得到
+\[
+            \frac{\lambda}{2}\ln\sum_j
+                 \exp(2\ln |x_j|_v)=\lambda\ln F_v(x).
+\]
+零分量略去。有限位的刻度为零，直接取最大值。故单点向量给回高度非负性。最后取 $D_S(q)$，它是 $q$ 个单位块的直和，几何读数为 $\Delta(S)\ln q$，无穷位多出 $\frac{\lambda}{2}\ln q$，有限位与几何读数相同。把所有站点移到一起，只消去了第一项。
+
+\begin{prop}[局部缺口的上界]\label{prop:budget}
+定义非负数 $g_v(T)=P(T)+\lambda\ln F_v(T)-P_v(T)$。有
+\begin{equation}\label{eq:height-gap}
+             \sum_v n_v\EE g_v(T)\le\lambda h(T).
+\end{equation}
+\end{prop}
+\begin{proof}
+把左边写成 $\lambda h(T)-\sum_vn_v(\EE P_v(T)-P(T))$，再用式~\eqref{eq:price-global}。
+\end{proof}
+若只关心总权重为 $\delta>0$ 的一批无穷位，至少有一处的期望缺口不超过 $\lambda h(T)/\delta$。若要同一处对 $T_1,\ldots,T_m$ 一起好，先取非负的缺口之和，便得到 $\lambda\sum_j h(T_j)/\delta$。逐个选出的好位置可能互不相同。本章末尾将会遇到这个量词。
+
+\subsection{两能级系统的整条熵曲线}\label{sec:renyi}
+
+现在不用猜 $P_v$ 的具体构造就能解一个物理例子。把矩阵 $M$ 的行、列分别放在距离 $d>0$ 的两处，令秩为 $r$。在无穷位将它读成复矩阵，有正奇异值 $\sigma_1,\ldots,\sigma_r$。以它的分量作纯态振幅，两方的 Schmidt 概率是
+\[
+       q_i=\sigma_i^2/\|M\|_{\fro}^2.
+\]
+这个式子也可直接对第二个指标求偏迹得到。约化矩阵为 $MM^\dagger/\|M\|_{\fro}^2$。对 $0<\alpha<1$，定义以自然对数计的 Rényi 熵
+\[
+      S_\alpha(q)=\frac{\ln\sum_i q_i^\alpha}{1-\alpha}.
+\]
+
+\begin{prop}[无穷位的读数]\label{prop:renyi}
+在每个无穷位，每一套满足定理规则的读数都给出
+\begin{equation}\label{eq:renyi-price}
+ P_v(M)=\lambda\ln\|M\|_{\fro}+d S_\alpha(q),
+ \qquad \alpha=\frac{\lambda}{2d+\lambda}.
+\end{equation}
+相应的缺口是 $d(\ln r-S_\alpha(q))$。$\lambda$ 从零的右侧走向无穷大，$\alpha$ 从零走向一。
+\end{prop}
+\begin{proof}
+先用可逆行列变换把 $M$ 变成 $r$ 阶单位块补零，反向也能复原，故几何读数是 $d\ln r$。这里对几何读数用 $K$ 上的消元就够了。
+
+在无穷位，奇异值分解为 $M=U\Sigma V^\dagger$。振幅表的列指标上用的是 $\overline V$，因为两侧分别作用 $U,\overline V$ 给 $U\Sigma(\overline V)^{\mathsf t}$。两边的酉变换和逆变换范数都是一，因此局部读数不变。补零可用等距嵌入，删零可用正交投影，二者都不增大范数。只需合并 $r$ 个标量直和块。记 $w=d+\lambda/2$，则
+\begin{align*}
+ P_v(M)&=w\ln\sum_i\sigma_i^{\lambda/w}\\
+       &=\lambda\ln\|M\|_{\fro}+w\ln\sum_i q_i^{\lambda/(2w)} .
+\end{align*}
+因 $\alpha=\lambda/(2w)$ 且 $w(1-\alpha)=d$，得到所求。代回缺口的定义即得第二句。
+\end{proof}
+
+\lead{注}
+由 $x^\alpha$ 严格凹，$\sum_i q_i^\alpha\le r(1/r)^\alpha$，故缺口非负，只有正的 Schmidt 概率全等时为零。$\alpha\downarrow0$ 时每个正概率的 $\alpha$ 次方趋于一，得到 $\ln r$。$\alpha\uparrow1$ 时分子分母都趋于零，对分子求导得 $\sum_iq_i^\alpha\ln q_i/\sum_iq_i^\alpha$，对分母求导得 $-1$，极限为 $-\sum_i q_i\ln q_i$。从只数有几项到关心每项多大，这整个过渡都已包含在直和刻度中。这并未把一般多站点的读数都化成两方纠缠熵。
+
+\begin{ex}[相同的秩，不同的纠缠]\label{ex:filter}
+固定素数 $p$ 和整数 $m\ge1$。取 $K=\Q(\ii)$，矩阵本身的分量都在 $\Q$，
+\[
+ M_m=\begin{pmatrix}1&0\\0&p^m\end{pmatrix},\qquad
+ \ket{\psi_m}=\frac{\ket{00}+p^m\ket{11}}{\sqrt{1+p^{2m}}}.
+\]
+用一个完全纠缠对，在一边施加滤波器 $\diag(p^{-m},1)$ 并只保留成功分支，就能得到这个态。滤波器的平方不超过单位阵，另一个结果可用 $\diag(\sqrt{1-p^{-2m}},0)$ 补足。由滤波后的模方，成功率为 $(1+p^{-2m})/2$。
+
+让能量较低的态为 $\ket1$，能量零，另一个态能量为 $E>0$。丢掉一边，剩下两级占据概率之比 $q_0/q_1=p^{-2m}=e^{-\beta E}$，即 $\beta E=2m\ln p$。这给出了一个温度的精确读法。它针对这个对角约化态，滤波本身无需借助热浴。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.55cm,y=4.2cm,>=stealth]
+ \draw[->] (0,0)--(6.52,0) node[right]{$m$};
+ \draw[->] (0,0)--(0,.88) node[above]{自然单位};
+ \foreach \i in {0,1,2,3,4,5,6}{\node[below] at (\i,0){\small $\i$};}
+ \draw[Muted,dashed] (0,.693147)--(6,.693147) node[right]{$\ln 2$};
+ \draw[wire,samples=65,domain=0:6] plot(\x,{2*ln(1+2^(-\x))-ln(1+2^(-2*\x))});
+ \draw[hot,samples=65,domain=0:6] plot(\x,{ln(2)-ln(1+2^(-2*\x))});
+ \foreach \i in {0,1,...,6}{
+ \fill[Sea] (\i,{2*ln(1+2^(-\i))-ln(1+2^(-2*\i))})circle(1.65pt);
+ \fill[Rust] (\i,{ln(2)-ln(1+2^(-2*\i))})circle(1.65pt);}
+ \node[Sea] at (3.8,.29){$S_{1/2}$};
+ \node[Rust] at (3.9,.56){$g_{v\mid2}$};
+\end{tikzpicture}
+\illust{$p=2,\ d=1,\ \lambda=2$。圆点给整数 $m$ 的值，实线只用于引导视线，$m=0$ 是比较的起点。}
+\end{minipage}\end{center}
+
+令 $d=1$。无穷处取 $w=1+\lambda/2$，$p$ 上各位取 $w=1$，从两个标量块合成便得
+\begin{align}
+ P_\infty(M_m)&=(1+\lambda/2)
+     \ln\big(1+p^{m\lambda/(1+\lambda/2)}\big),\notag\\
+ P_{v\mid p}(M_m)&=\ln(1+p^{-m\lambda}),&
+ P_{v\nmid p,\infty}(M_m)&=\ln2 .\label{eq:diagplaces}
+\end{align}
+第二式是 $p$ 上每一个位的读数。因为 $F_{v\mid p}=1$，$g_{v\mid p}=\ln2-\ln(1+p^{-m\lambda})$ 随 $m$ 严格增加。模 $p$ 的秩从 $m=1$ 起一直为一，已分不清这些矩阵。反过来，在普通复数处秩一直为二，$S_\alpha$ 却趋于零。两处用不同的办法看到了这场滤波的强度。
+\end{ex}
+
+若把 $M_m$ 整体乘一个标量，局部读数会变，缺口则因两项都加上 $\lambda\ln |c|_v$ 而不变。图中用的是整数代表。在一般实验里，换局域酉基还能保留 Schmidt 概率，未必保留各素位的缺口。必须给出选用的代数模型与基，才谈得上有限位的信息。
+
+\subsection{矩阵版的跨位不等式可以从头证明}
+
+下面把定理中一大块内容在整数矩阵上重新造出来。只用消元、奇异值和第三章的乘积公式。设 $M$ 是不全为零的整数矩阵，秩 $r$，站点距离 $d>0$。沿用 $K=\Q(\ii)$，同一素数上方各位的计算相同，将合起来的贡献记为下标 $p$。
+
+\stephead{在 $p$ 处消元}
+挑非零元素中 $p$ 进大小最大的一个，交换行列移到左上角，记为 $u$。用第一行的倍数消去第一列的其他元素。若要消掉的是 $x$，所用倍数 $x/u$ 的 $p$ 进大小至多一。正向、反向的初等矩阵分量模都至多一，算子范数都为一。同理清第一行。余块重复以上步骤。所有运算都用有理数便能做完。所得非零对角元的模写作 $p^{-e_{p,i}}$，则
+\[
+          0\le e_{p,1}\le\cdots\le e_{p,r}.
+\]
+这是因为消元后的每个元素仍不大于当前主元的模。按直和规则，
+\begin{equation}\label{eq:padicmat}
+        P_p(M)=d\ln\sum_{i=1}^r p^{-\lambda e_{p,i}/d}.
+\end{equation}
+
+\stephead{先解释这些指数为何与消元选择无关}
+把 $j$ 阶子式的最大 $p$ 进模记为 $C_{p,j}$。交换行列至多改变符号和排列。把某行加上另一行的倍数，若倍数模不超过一，新子式为旧子式加另一个旧子式的这个倍数，或者不变。强三角不等式保证最大模不增。逆向再用一次，知它不变。列操作同理。在对角表上
+\[
+       C_{p,j}=p^{-(e_{p,1}+\cdots+e_{p,j})}.
+\]
+由相邻两式相除可逐个读回 $e_{p,j}$。若 $D$ 是任一非零 $r$ 阶子式，所得整数 $D$ 至少含 $e_{p,1}+\cdots+e_{p,r}$ 个因子 $p$，从而
+\begin{equation}\label{eq:matrixminor}
+       \sum_{p,i} e_{p,i}\ln p\le\ln|D|\le\sum_{i=1}^r\ln\sigma_i .
+\end{equation}
+右边的理由是取 $r$ 阶子式相当于把 $M$ 作用在 $r$ 重外积上，再取一个矩阵元。奇异值分解中的左右酉矩阵在外积上仍是酉矩阵，内积是原向量两两内积所成的行列式。中间对角块把任意 $r$ 个不同指标的奇异值相乘，最大乘积就是所有正奇异值之积。于是该矩阵元的模不超过它。也可由 Cauchy--Binet 公式把全部 $r$ 阶子式的模方相加，所得恰好是 $\prod_i\sigma_i^2$。
+
+\begin{prop}[两站点上多出来的半个对数]\label{prop:matrixproduct}
+用式~\eqref{eq:renyi-price}、\eqref{eq:padicmat} 定义读数。任何非零整数矩阵都满足
+\begin{equation}\label{eq:matrixproduct}
+   P_\infty(M)-d\ln r+
+   \sum_p\big(P_p(M)-d\ln r\big)\ \ge\ \frac{\lambda}{2}\ln r .
+\end{equation}
+\end{prop}
+\begin{proof}
+式~\eqref{eq:gibbs} 中取均匀概率，$\mathcal S_w(a_i)\ge w\ln r+r^{-1}\sum_i a_i$。分别在无穷位和有限位用一次，得
+\begin{align*}
+ P_\infty(M)-d\ln r&\ge
+       \frac{\lambda}{2}\ln r+\frac{\lambda}{r}\sum_i\ln\sigma_i,\\
+ P_p(M)-d\ln r&\ge-\frac{\lambda}{r}\sum_i e_{p,i}\ln p .
+\end{align*}
+对不整除 $D$ 的素数，所有 $e_{p,i}$ 都为零，第二行两侧都为零。将有限多个非零贡献加起来，用式~\eqref{eq:matrixminor} 即得。若 $M$ 为单位矩阵，两行都取等号。
+\end{proof}
+
+在式~\eqref{eq:price-global} 中，和只要求非负。这里多出 $\lambda\ln\sqrt r$。一个 $r$ 阶酉矩阵的算子范数是一，Frobenius 范数却是 $\sqrt r$。如果关心一次作用能把任意单位向量最多拉长多少，把第二个范数当作第一个用，可能恰好多付这个因子。在许多副本上，多付的对数是正比于份数的，不能当作消失的修正。
+
+\stephead{物理上的一次反查}
+若 $M$ 取整数代表，正的 Schmidt 概率为 $q_i$，把以上不等式中的无穷位读数移开，得到
+\begin{equation}\label{eq:renyi-arithmetic}
+ S_\alpha(q)\ge
+   \ln r+\frac{\lambda}{2d}\ln\frac{r}{\|M\|_{\fro}^2}
+       +\sum_p\ln\frac{r}{\sum_i p^{-\lambda e_{p,i}/d}} .
+\end{equation}
+因此给出整数系数的总模方以及各阶子式共同含有的素因子，就能在不算约化矩阵特征值的情形下，给纠缠熵一个下界。取
+\[
+       M=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+       \quad d=1,\quad\lambda=2 .
+\]
+这里 $r=2,\ \|M\|_{\fro}^2=4$，行列式为 $-2$，所以只有 $p=2$ 处有非零贡献，指数为 $0,1$。前两项正好抵消，最后一项给出 $\ln(8/5)>0$。直接算 $MM^\dagger=2I$ 得确切答案 $\ln2$。在这个例子上直接算更快。下界的价值在于只知道整除性和总强度时仍能工作。若系数只知道实数近似值，不能擅自把近似的小数当成精确的整数比。
+
+\subsection{还有旁观指标时}
+
+矩阵论证依靠一对指标。若有别的指标，随便把它们放进左侧或右侧会改变允许同时操作的组。原文的一个主要步骤，是在保留这些指标的位置时，仍争取回刚才的半个对数。给定一组左指标和一组右指标，两组各自的维数之积都为 $D$。把左组每个指标向左移 $g>0$，右组每个向右移 $g$，其他不动，得 $T'$。由移动界有
+\[
+       m=P(T)+2g\ln D-P(T')\ge0 .
+\]
+$m$ 量出分离这些指标时，几何价格的增量离移动界还差多少。
+
+\begin{inputthm}[保留其他指标的比较，{\cite[第 A10 节]{Adelic}}]\label{in:bridge}
+在引用定理~\ref{in:adelic} 的约定下，$T\ne0$，令 $\Sigma_2$ 由无穷位及 $2$ 上方的位组成。则
+\begin{align}
+ &\sum_{v\in\Sigma_2} n_v\big(\EE P_v(T)-P(T)\big)
+     +\lambda\sum_{v\notin\Sigma_2}n_v\ln F_v(T)\notag\\
+ &\quad\ge \frac{\lambda}{2}\ln D-2m
+       -g\log_2 D\,\ln\cosh\left(\frac{\lambda\ln2}{g}\right).
+       \label{eq:bridge}
+\end{align}
+\end{inputthm}
+
+最后一项的绝对值至多是 $\lambda^2(\ln2)(\ln D)/(2g)$。因为 $x\ge0$ 时 $\tanh x\le x$，由导数 $1/\cosh^2 x\le1$ 及零点处的值可知，积分得 $\ln\cosh x\le x^2/2$。若是一根 $D$ 值线，起初两端就在同一水平线上，左端在左，则恰有 $m=0$。让 $g$ 大，右边便接近 $\lambda\ln\sqrt D$。若是两端独立的乘积向量，$m=2g\ln D$，盲目拉远反而会使界变差。
+
+\lead{二为何被单列}
+原证明的一步可用两个比特复算。保留两端的 $a,b\in\{0,1\}$，在中间增加一位 $c$，乘上
+\[
+              \frac{(-1)^{c(a+b)}}2 .
+\]
+在普通范数下，原来的一格变两格，模方和只剩 $2(1/2)^2=1/2$。在二进绝对值下每个系数的模却是二。若再给一个三方都知道的猜测 $t$，在中间乘 $(-1)^{ct}$ 并把 $c$ 求和，结果为
+\[
+       \tfrac12\sum_{c=0}^1(-1)^{c(a+b+t)}
+                       =\1_{t=a\mathbin{\oplus} b}.
+\]
+在保留下来的项上，两端各把手中的比特与 $t$ 作异或，便得到对方的比特。这说明局部的小装置怎样同时改变长度和传递标签。原文还需要在大盒子中匹配许多这样的比特，平均二进位上的损失，并把非二的幂的维数取极限。单个装置并不证明式~\eqref{eq:bridge}。
+
+\readingnote{到这里，读者已能逐项计算两站点的跨位读数。接下来的困难在于选出有方向的子空间。比较两张表的长度，并不能辨认它们在哪些方向上首先发生变化。}
