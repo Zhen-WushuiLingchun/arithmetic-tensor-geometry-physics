@@ -3,7 +3,7 @@
 一份从矩阵乘法起步的中文物理讲义。预备知识是线性代数、微积分和两态量子系统。
 
 - [第一编　数学工具与实验](output/pdf/book.pdf)　从七次乘法到相位回归，五章和一堂实验课。第一次阅读可在第二章后转读实验课 A。想先看一个完整的物理优化问题，读第三章末的“两个负号能买到多少保真度”。
-- [物理应用与前沿](output/pdf/studies.pdf)　现含第六至九章。可从一次测量的成功次数、纠错码丢掉的方向，或一颗粒子沿七格环走了 2156 步的读数开始。
+- [物理应用与前沿](output/pdf/studies.pdf)　现含第六至十一章。可从一次测量的成功次数、纠错码丢掉的方向，或一颗粒子沿七格环走了 2156 步的读数开始。偏爱散射的读者可直达第十章和第十一章，试用单摆的周期表计算三粒子相空间，再从前四个低能系数猜共振的位置。
 - [写作与选题设计](output/pdf/blueprint.pdf)　全书的读者路线、选例理由和研究题目。[逐节工具表](plan/tool-index.md)解释各章为什么要引入这些构造。[原提案](plan/atg_physics_lecture_plan.pdf)另存。
 - [讲义与证明的对应](docs/equation-map.md)说明纸面推导、局部形式化和引用定理各管哪一步。[原稿阅读入口](references/README.md)列固定版本。[进度](docs/status.md)与[审读记录](reviews/)记录已经交叉检查过的部分。
 
@@ -19,6 +19,11 @@ python checks/check_crossing.py
 python checks/check_collinear.py
 python checks/check_codes.py
 python checks/check_walk.py
+python checks/check_period_match.py
+python checks/check_impurity.py
+python checks/check_moments.py
+python checks/check_resolution.py
+python checks/check_angular.py
 python checks/check_lean.py
 python checks/verify_upstream.py
 ```
