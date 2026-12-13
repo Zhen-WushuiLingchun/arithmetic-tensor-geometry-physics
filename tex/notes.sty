@@ -1,0 +1,147 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tex/notes}[2026/12/14 Arithmetic tensor geometry lecture notes]
+\RequirePackage[paperwidth=185mm,paperheight=255mm,left=21mm,right=21mm,
+  top=24mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{unicode-math}
+\setmainfont{XITS-Regular.otf}[BoldFont=XITS-Bold.otf,ItalicFont=XITS-Italic.otf,
+  BoldItalicFont=XITS-BoldItalic.otf]
+\setsansfont{Latin Modern Sans}[Scale=MatchLowercase]
+\setmonofont{Latin Modern Mono}[Scale=0.88]
+\setmathfont{XITSMath-Regular.otf}
+\IfFontExistsTF{Source Han Serif SC}{
+  \setCJKmainfont{Source Han Serif SC}[BoldFont={Source Han Serif SC Bold},ItalicFont=KaiTi]
+}{
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+}{
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\setCJKmonofont{FandolFang-Regular.otf}
+\RequirePackage{booktabs,tabularx,array,longtable,enumitem,xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,patterns}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref,bookmark}
+\definecolor{Ink}{HTML}{163246}
+\definecolor{Sea}{HTML}{096D71}
+\definecolor{Rust}{HTML}{A34426}
+\definecolor{Cloud}{HTML}{EAF2F1}
+\definecolor{Pale}{HTML}{EDF2F5}
+\definecolor{Muted}{HTML}{506572}
+\definecolor{Light}{HTML}{B7CBCD}
+\hypersetup{colorlinks,linkcolor=Sea,urlcolor=Sea,citecolor=Rust,bookmarksnumbered=true,
+  pdfdisplaydoctitle=true,pdfstartview=FitH}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.22em plus .06em minus .04em}
+\linespread{1.17}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2em,itemsep=2pt,parsep=1pt,topsep=4pt}
+\setlist[enumerate]{label=\textcolor{Sea}{\arabic*.}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=6000 \clubpenalty=6000
+\ctexset{
+  chapter={name={第,章},number=\arabic{chapter},format=\raggedright\sffamily\bfseries\huge\color{Ink},
+    beforeskip=0pt,afterskip=17pt,aftername=\quad},
+  section={format=\raggedright\sffamily\bfseries\Large\color{Sea},beforeskip=14pt,afterskip=7pt},
+  subsection={format=\raggedright\sffamily\bfseries\large\color{Ink},beforeskip=11pt,afterskip=4pt}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\newcommand{\shorttitle}{张量算术几何及其在物理中的应用}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Muted}\shorttitle}
+\fancyhead[R]{\footnotesize\sffamily\color{Sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\small\color{Sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\sffamily\small\color{Sea}\thepage}}
+\newcommand{\lead}[1]{\par\noindent{\color{Sea}\bfseries\sffamily #1}\enspace\ignorespaces}
+\newcommand{\term}[1]{\textbf{\color{Ink}#1}}
+\newcommand{\aside}[1]{\par\smallskip\noindent\begin{minipage}{.995\linewidth}
+  {\color{Light}\hrule height .7pt}\vspace{4pt}\small\color{Muted}#1\par\vspace{4pt}
+  {\color{Light}\hrule height .7pt}\end{minipage}\par\smallskip}
+\newcommand{\illust}[1]{\par\nobreak\smallskip\noindent{\centering\small\sffamily\color{Muted}#1\par}\medskip}
+\newcommand{\reading}[1]{\chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\upline}[1]{\noindent{\color{Rust}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\stagesep}{\par\medskip{\color{Light}\hrule height .6pt}\medskip}
+\newtheoremstyle{note}{7pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{Ink}}{}{.7em}{}
+\theoremstyle{note}
+\newtheorem{prop}{命题}[chapter]
+\newtheorem{lemma}[prop]{引理}
+\newtheorem{inputthm}[prop]{引用定理}
+\newtheorem{task}[prop]{练习}
+\newtheorem{ex}[prop]{例}
+\renewcommand{\proofname}{证明}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{dot/.style={circle,fill=Ink,inner sep=2.2pt},person/.style={circle,draw=Ink,fill=white,
+  line width=.8pt,minimum size=6.5mm,inner sep=1.5pt,font=\sffamily\bfseries\small,text=Ink},
+  wire/.style={line width=1.35pt,Sea},hot/.style={line width=1.35pt,Rust},cut/.style={dashed,Muted,thick}}
+\newcommand{\frontart}[3]{%
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Ink] (current page.north west) rectangle ([yshift=-4mm]current page.north east);
+  \fill[Sea] (current page.north west) rectangle ([xshift=53mm,yshift=-4mm]current page.north west);
+  \fill[Rust] ([xshift=53mm]current page.north west) rectangle ([xshift=62mm,yshift=-4mm]current page.north west);
+\end{tikzpicture}%
+\par\noindent{\sffamily\bfseries\color{Sea}\small #1}\hfill {\small\color{Muted}2026 年 12 月}\par
+\vspace{16mm}
+\noindent{\sffamily\bfseries\fontsize{31}{42}\selectfont\color{Ink}张量算术几何\\[2mm]及其在物理中的应用\par}
+\vspace{5mm}
+\noindent{\Large\color{Sea}#2\par}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i in {0,...,10}{
+    \pgfmathsetmacro{\xx}{2.25-\i*.19}
+    \pgfmathsetmacro{\yy}{1.92-\i*.145}
+    \draw[Light,thin] (-2.5,2)--(-\xx,0)--(-2.5,-2) (2.5,2)--(\xx,0)--(2.5,-2);
+    \draw[Light,thin] (-2.5,2)--(0,\yy)--(2.5,2) (-2.5,-2)--(0,-\yy)--(2.5,-2);
+  }
+  \draw[wire,line width=1.75pt] (-2.5,2)--(2.5,-2);
+  \draw[white,line width=5pt] (2.5,2)--(-2.5,-2);
+  \draw[hot,line width=1.75pt] (2.5,2)--(-2.5,-2);
+  \foreach \x in {-2.5,2.5}\foreach \y in {-2,2}{\fill[Ink] (\x,\y) circle (3.1pt);}
+  \foreach \j in {0,...,6}{
+    \coordinate (q\j) at ($(6.25,0)+({90+360*\j/7}:1.94)$);
+  }
+  \draw[Sea,thick] (q0)--(q1)--(q2)--(q3)--(q4)--(q5)--(q6)--cycle;
+  \draw[Light] (q0)--(q2)--(q4)--(q6)--(q1)--(q3)--(q5)--cycle;
+  \foreach \j in {0,...,6}{\fill[Ink] (q\j) circle (2.9pt);}
+  \fill[Rust] (q0) circle (3.6pt);
+  \draw[Rust,line width=.85pt] (q0) circle (6pt);
+\end{tikzpicture}
+\end{center}
+\vfill
+\noindent{\color{Light}\rule{\textwidth}{.8pt}}\par
+\noindent\begin{minipage}{.94\textwidth}\sffamily\color{Muted}#3\end{minipage}
+\vspace{3mm}
+\end{titlepage}\hypersetup{pageanchor=true}}
