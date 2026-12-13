@@ -27,7 +27,7 @@ A 给一个总能谱的必要条件，B 同时改变两个中间通道的截止�
 
 ## 二、哪一条场恒等式给出秩
 
-外部输入为 Carpi–Kawahigashi–Longo–Weiner [arXiv:1503.01260](https://arxiv.org/abs/1503.01260) ``4–5，特别是式 (59)、(78)、(84)–(86) 与命题 5.5。对模使用通常 Jacobi 恒等式的交换子形式。这里统一用 $Y(a,z)=\sum_{n\in\mathbb Z}a_{(n)}z^{-n-1}$。$V$ 上的内积第一格反线性，反线性 PCT 算子记 $\Theta$，$\Theta^2=1$，取 $B(a,b)=\langle\Theta a,b\rangle$。它是归一化对称双线性型，各能层正交，$L_{-1}^\dagger=L_1$。
+外部输入为 Carpi–Kawahigashi–Longo–Weiner [arXiv:1503.01260](https://arxiv.org/abs/1503.01260) 第 4–5 节，特别是式 (59)、(78)、(84)–(86)、命题 4.6、5.1、5.3 与注 5.5。单性由酉性和零能层条件经命题 5.3 得出。不变型的对称性与非退化用命题 4.6，PCT 的对合性用命题 5.1，张量积的酉性用注 5.5。对模使用通常 Jacobi 恒等式的交换子形式。这里统一用 $Y(a,z)=\sum_{n\in\mathbb Z}a_{(n)}z^{-n-1}$。$V$ 上的内积第一格反线性，反线性 PCT 算子记 $\Theta$，$\Theta^2=1$，取 $B(a,b)=\langle\Theta a,b\rangle$。它是归一化对称双线性型，各能层正交，$L_{-1}^\dagger=L_1$。
 
 取 $h\in\mathbb N_{>0}$，$a,b\in V_h$。$(\Theta a)_{(j)}b$ 的权为 $2h-j-1$，故 $j>2h-1$ 时消失，$j=2h-1$ 时是 $G(a,b)\mathbf1$。用
 $$
