@@ -1,0 +1,141 @@
+\section{积分的顺序与散射常数}\label{sec:words}
+
+\subsection{在一条线上走好几步}
+
+给 $0<t<1$，只取两种微分
+\[
+         \omega_0=\frac{\dd t}{t},\qquad
+         \omega_1=\frac{\dd t}{1-t}.
+\]
+本节的下标是字母。它们在曲线的两个端点分别有极点。令 $w=a_1\cdots a_n$ 是用 $0,1$ 写成的词，规定最早的积分变量写在最左，
+\[
+       I_x(w)=\int_{0<t_1<\cdots<t_n<x}
+          \omega_{a_1}(t_1)\cdots\omega_{a_n}(t_n).
+\]
+空词取一。把最末一个变量先留在外面，就有 $I_x(wa)=\int_0^x I_t(w)\,\omega_a(t)$。若最早的字母是 $0$，第一步便发散。若末尾是 $1$，取 $x\uparrow1$ 时也可能发散。本节先用以 $1$ 开始、以 $0$ 结束的非空词，在需要时再说明如何去掉端点项。
+
+从几何级数开始，
+\[
+ I_x(1)=\int_0^x\frac{\dd t}{1-t}
+     =\sum_{m\ge1}\frac{x^m}{m},\qquad
+ I_x(10)=\int_0^x I_t(1)\frac{\dd t}{t}
+     =\sum_{m\ge1}\frac{x^m}{m^2}.
+\]
+添一个 $0$ 会给每项多除一次 $m$。添一个 $1$ 呢？把 $1/(1-t)$ 展开再乘 $t^m$，积分后得到
+\[
+            \int_0^x\frac{t^m}{1-t}\dd t
+                      =\sum_{k>m}\frac{x^k}{k}.
+\]
+这会引入一个比 $m$ 大的新整数。所有项非负，逐项积分与最后 $x\uparrow1$ 可用单调收敛。于是
+\begin{equation}\label{eq:mzv}
+ I_1(10^{n_1-1}\cdots 10^{n_r-1})
+       =\zeta(n_1,\ldots,n_r)
+       :=\sum_{0<m_1<\cdots<m_r}
+                \frac1{m_1^{n_1}\cdots m_r^{n_r}} .
+\end{equation}
+这里 $0^j$ 意味着连写 $j$ 个零。所有 $n_i\ge1$，末一项 $n_r\ge2$。固定最后的 $m_r=M$，前面的和至多是 $(1+\ln M)^{r-1}$，因为去掉顺序限制后每一重至多是调和和 $\sum_{j=1}^M1/j\le1+\ln M$。而 $\sum_M (1+\ln M)^{r-1}/M^2$ 收敛。这就补上了端点积分有限的理由。
+
+这些数称为\term{多重 zeta 值}，简称 MZV。词长 $n_1+\cdots+n_r$ 叫权，块数 $r$ 叫深度。式~\eqref{eq:mzv} 与奇 zeta 论文\cite{Odd} 同取递增求和指标。若一本参考书写 $m_1>\cdots>m_r>0$，要把括号内的次序倒过来。这里的权数由积分次数规定，尚未说不同权的数值就一定不会抵消。
+
+\subsection{同一乘法的两种拆法}
+
+\lead{按整数的大小}
+将 $\zeta(2)^2$ 写成关于 $m,n$ 的二重和。两块 $m<n$ 与 $n<m$ 各得 $\zeta(2,2)$，对角线 $m=n$ 的分母变成 $m^4$，得到
+\begin{equation}\label{eq:stuffle}
+               \zeta(2)^2=2\zeta(2,2)+\zeta(4).
+\end{equation}
+一般地，合并两个已排序的指标串，遇到同一整数就把幂指数相加。这种乘法常称为 stuffle。
+
+\lead{按积分时刻的大小}
+两个 $I_1(10)$ 相乘，对应两条时间链 $t_1<t_2$ 和 $s_1<s_2$。除去碰巧相等的零测集，排成总顺序有六种。表中用 $t$ 占据的位置记录一类。
+\tighttable{\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$t$ 占的位置&$12$&$13$&$14$&$23$&$24$&$34$\\
+\midrule
+合并后的词&$1010$&$1100$&$1100$&$1100$&$1100$&$1010$\\
+\bottomrule
+\end{tabular}}
+每一种都是原积分区域的一块。保留各自先后次序，把两串交错排在一起，称为洗牌乘法，即 shuffle。于是
+\[
+              \zeta(2)^2=2\zeta(2,2)+4\zeta(1,3).
+\]
+与式~\eqref{eq:stuffle} 对照，消去公共项，得到 $4\zeta(1,3)=\zeta(4)$。离散和有一条真正参与求和的对角线，连续时间中对角线却没有体积。两种展开的差别给出了一个非平凡关系。两种乘法都保持总权，但允许深度改变。
+
+\begin{ex}[怎样认出 $\pi$]
+对 $0<r<1$，把几何级数积分得 $\sum_{n\ge1}r^ne^{\ii nx}/n=-\log(1-re^{\ii x})$。右边的对数用实部为正的半平面上的支。取虚部，左边是 $\sum r^n\sin(nx)/n$。当 $0<x<\pi$ 且 $r\uparrow1$，
+\[
+      1-e^{\ii x}=2\sin(x/2)e^{\ii(x-\pi)/2}
+\]
+说明虚部的极限是 $(\pi-x)/2$。它们的绝对值都不超过 $\pi/2$，可在 $[0,\pi]$ 上先积分再取极限。对每个固定的 $r$，原级数绝对一致收敛，故
+\[
+ \sum_{n\ge1}\frac{1-(-1)^n}{n^2}
+       =\int_0^\pi\frac{\pi-x}{2}\dd x=\frac{\pi^2}{4}.
+\]
+左边为 $2(1-1/4)\zeta(2)$，得 $\zeta(2)=\pi^2/6$。因此若已知 $\pi$，$\zeta(2)$ 不能再算一个代数无关的数。
+\end{ex}
+
+\subsection{线性基和代数无关各做什么}
+
+\begin{inputthm}[奇值、数值基，{\cite[导言]{Odd}}]\label{in:odd}
+以下是预印本的两条结论。
+\begin{enumerate}[label=\arabic*.]
+ \item $\pi,\zeta(3),\zeta(5),\ldots$ 在 $\CZ$ 上联合代数无关。意思是取任意有限多个，都没有非零的代数系数多项式关系。
+ \item 取 $\Q$ 或 $\CZ$ 为系数域。所有指标只用 $2,3$ 写成的多重 zeta 值，加上空词对应的一，构成数值多重 zeta 代数的一组线性基。每个固定权的这部分词，也构成该权数值空间的一组基。
+\end{enumerate}
+\end{inputthm}
+
+第二句里的“数值”不能省。若只在一个按若干规则作形式运算的空间里选出基，代入真正的积分值时仍可能有不同形式给同一个数。Brown 的动机版本解决的是形式结构与生成问题的一大部分。这里用到的进一步断言是数值上也不会产生额外线性关系\cite{Odd}。
+
+\stephead{怎样事先知道需要几列}
+令 $d_w$ 为权 $w$ 的基向量数。空词只有一个，负权没有词。每个非空词末尾或为 $2$ 或为 $3$，删去末项便得
+\[
+         d_0=1,\quad d_w=0\ (w<0),\qquad
+         d_w=d_{w-2}+d_{w-3}\quad(w\ge1).
+\]
+\tighttable{\begin{tabular}{@{}crrrrrrrrrrrrr@{}}
+\toprule
+$w$ &0&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$d_w$ &1&0&1&1&1&2&2&3&4&5&7&9&12\\
+\bottomrule
+\end{tabular}}
+例如权六的基是 $\zeta(2,2,2),\zeta(3,3)$。改研究一项只含 $\pi^6,\zeta(3)^2$ 的物理系数，不必先把它们展开到这组基上。它们由式~\eqref{eq:stuffle} 的同类计算及 $\pi^2=6\zeta(2)$ 可知都属于权六。第一条结论又直接给它们的线性无关，故也能用作这个权的一组基。
+
+\begin{ex}
+若在一组振幅展开里出现
+\[
+      A(s,t)=a(s,t)\zeta(3)\zeta(7)+b(s,t)\zeta(5)^2,
+\]
+固定在使 $a,b$ 取代数数的运动学点。若 $A=0$，由第一条结论，$a=b=0$。若 $a,b$ 只是任意实数，取 $a=\zeta(5)^2,\ b=-\zeta(3)\zeta(7)$ 就是反例。若讨论的是形式多项式恒等式，先逐个动量单项式比较系数。若另有限制 $s+t+u=0$，得先消去一个变量。一个固定角度可能把两个不同的运动学多项式压成同一条曲线，常数的独立性不能解除这个几何限制。
+\end{ex}
+
+\subsection{让两种操作不再交换}
+
+标量积分还不能描述沿途依次作用的矩阵。考虑
+\[
+    U'(t)=\left(\frac{A}{t}+\frac{B}{1-t}\right)U(t),
+       \qquad U(\delta)=I,\quad \delta<t<1-\delta ,
+\]
+其中 $0<\delta<1/2$。先把 $A,B$ 当作非交换字母，按总次数计算。对积分方程 $U(t)=I+\int_\delta^t C(u)U(u)\dd u$ 连续代入，每项都是一个有序积分。最晚作用的矩阵放在最左边，正好与式~\eqref{eq:mzv} 的时间书写方向相反。
+
+两个一次积分都是 $L=\ln((1-\delta)/\delta)$。在终点 $U_\delta=U(1-\delta)$，两次同一字母的系数各为 $L^2/2$，由正方形分成相等两半得到。先 $B$ 后 $A$ 的系数是
+\[
+       I_\delta=\int_{\delta<t_1<t_2<1-\delta}
+             \frac{\dd t_1}{1-t_1}\frac{\dd t_2}{t_2}
+                 \longrightarrow \zeta(2).
+\]
+另一顺序补齐整个正方形，系数为 $L^2-I_\delta$。所以
+\[
+ U_\delta=1+L(A+B)+\tfrac{L^2}{2}(A^2+B^2)
+        + I_\delta AB+(L^2-I_\delta)BA+\cdots .
+\]
+在出发端除去纯 $A$ 的演化，在到达端除去纯 $B$ 的演化，得到
+$\Phi_\delta=e^{-LB}U_\delta e^{-LA}$。右乘先消去 $LA$ 和 $A^2$ 项，还把 $BA$ 系数减去 $L^2$。左乘再消去 $LB$ 和 $B^2$ 项。保留至二阶再令 $\delta\downarrow0$，得
+\begin{equation}\label{eq:assoc2}
+           \Phi=1+\zeta(2)[A,B]+
+                  \text{三次和更高次项},
+           \qquad [A,B]=AB-BA .
+\end{equation}
+这里仅对零次到二次的系数证明了极限。若取 $A=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ 和 $B=\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$，则 $[A,B]=\diag(1,-1)$。若两者可交换，$U_\delta=e^{L(A+B)}$，端点相消后完全等于单位矩阵。
+
+这就是后面 KZ 方程的最初计算。若把第二种微分写成 $\dd t/(t-1)$，字母 $B$ 必须同时改号，才是同一个方程\cite{Assoc}。把 $A,B$ 再乘形式参数 $h$，上式控制的是 $h^2$ 的系数。它没有保证某个固定 $h$ 上的全级数和为超越数。不同阶相加能消去很多东西，$e^{2\pi\ii}=1$ 就是最简单的提醒。

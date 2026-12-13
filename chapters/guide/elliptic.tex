@@ -1,0 +1,140 @@
+\subsection{单摆为何要有四个积分}\label{sec:elliptic}
+
+让长 $\ell$ 的无摩擦单摆从静止的最大偏角 $\phi_0\in(0,\pi)$ 释放，重力加速度为 $g_0$。用 $\sqrt{\ell/g_0}$ 作时间单位。能量守恒给
+\[
+ \tfrac12\dot\phi^2+1-\cos\phi=1-\cos\phi_0,\qquad
+ |\dot\phi|=2\sqrt{m-\sin^2(\phi/2)},\quad
+ m=\sin^2(\phi_0/2).
+\]
+一个周期的四分之一由 $0$ 到 $\phi_0$ 的时间给出。令 $\sin(\phi/2)=\sqrt m\sin u$，则
+\[
+ \frac{\dd\phi}{2\sqrt{m-\sin^2(\phi/2)}}
+             =\frac{\dd u}{\sqrt{1-m\sin^2u}}.
+\]
+分子中的 $\sqrt m\cos u$ 和分母中的同一因子相消，端点处取极限。定义
+\begin{equation}\label{eq:elliptic-def}
+ K(m)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-m\sin^2u}},\qquad
+ E(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2u}\,\dd u .
+\end{equation}
+所以实际周期为 $4\sqrt{\ell/g_0}\,K(m)$。在小角度极限，$K(0)=\pi/2$。本书的 $m$ 是参数，有些书以 $k=\sqrt m$ 为自变量\cite{DLMF}。
+
+\stephead{改变一次初始能量}
+若只测一个最大偏角下的周期，一个 $K$ 就够了。还想知道周期对能量有多敏感，便要算导数。$0<m<1$ 内任意小闭区间上，根号内都有统一的正下界，可以在积分号下求导。令 $D=1-m\sin^2u$，直接得
+\[
+       E'(m)=-\tfrac12\int_0^{\pi/2}\frac{\sin^2u}{\sqrt D}\dd u
+             =\frac{E(m)-K(m)}{2m}.
+\]
+为算 $K'$，先用一个两端都为零的函数
+\[
+ \frac{\dd}{\dd u}\frac{\sin u\cos u}{\sqrt D}
+     =\frac{1-2\sin^2u+m\sin^4u}{D^{3/2}} .
+\]
+由 $D^2-(1-m)=m(1-2\sin^2u+m\sin^4u)$，两端积分相减得
+$(1-m)\int_0^{\pi/2}D^{-3/2}\dd u=E(m)$。因 $m\sin^2u=1-D$，
+\begin{equation}\label{eq:elliptic-deriv}
+ K'(m)=\tfrac12\int_0^{\pi/2}\frac{\sin^2u}{D^{3/2}}\dd u
+       =\frac{E(m)}{2m(1-m)}-\frac{K(m)}{2m}.
+\end{equation}
+这样，一次灵敏度测量便在原来一列外引入了另一列。反过来可由 $K,K'$ 求 $E=(1-m)(2mK'+K)$。
+
+\stephead{还有哪一条路径}
+令 $x=\sin^2u$，则 $\dd x=2\sqrt{x(1-x)}\dd u$。两项积分同在一条代数曲线上，
+\[
+            C_m:\qquad y^2=x(1-x)(1-mx).
+\]
+$y$ 有两个符号，在 $0,1,1/m$ 处汇合，添上无穷远点后还有第四个分支点。$m$ 不为零或一，所以它们互不重合。取
+\[
+          \omega=\frac{\dd x}{y},\qquad
+          \eta=(1-mx)\frac{\dd x}{y}.
+\]
+从 $0$ 到 $1$ 取正的 $y$，回程换符号。方向和分母同时换号，回程的积分与去程相等，故第一圈的两个积分是 $4K,4E$。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.18cm,y=1cm,>=stealth]
+ \draw[Muted,->](-.65,0)--(9.1,0)node[right]{$x$};
+ \draw[wire,->](0,0)..controls(.85,1.45)and(2.15,1.45)..(3,0);
+ \draw[wire,dashed,->](3,0)..controls(2.15,-1.45)and(.85,-1.45)..(0,0);
+ \draw[hot,->](3,0)..controls(3.85,1.45)and(5.15,1.45)..(6,0);
+ \draw[hot,dashed,->](6,0)..controls(5.15,-1.45)and(3.85,-1.45)..(3,0);
+ \foreach \x/\l in {0/0,3/1,6/{1/m}}{
+     \node[dot] at (\x,0){};
+     \node[below=2pt,fill=white,inner sep=1pt] at (\x,0){$\l$};}
+ \node[Sea] at (1.5,1.45){第一圈};\node[Rust] at (4.5,1.45){第二圈};
+ \node[Muted] at (7.6,.50){通向 $\infty$};
+\end{tikzpicture}
+\illust{横轴只画投影的实区间。实线、虚线分别表示两张曲面上的去程与回程。两圈都经过分支点 $1$。}
+\end{minipage}\end{center}
+
+第二圈从 $1$ 到 $1/m$，取 $y=-\ii\sqrt{x(x-1)(1-mx)}$，回程换符号。令 $n=1-m$，$x=(1-n\sin^2u)^{-1}$，记 $D_c=1-n\sin^2u$。逐项代入，
+\[
+ x-1=\frac{n\sin^2u}{D_c},\quad
+ 1-mx=\frac{n\cos^2u}{D_c},\quad
+ \dd x=\frac{2n\sin u\cos u}{D_c^2}\dd u .
+\]
+所以 $\dd x/y=2\ii\,\dd u/\sqrt{D_c}$。记 $K_c=K(1-m),E_c=E(1-m)$。对 $\eta$ 还要减去 $mx\,\dd x/y$，刚才证明的积分式给
+$m\int_0^{\pi/2}D_c^{-3/2}\dd u=E_c$。合并来回两程，得到
+\begin{equation}\label{eq:legendre-matrix}
+             \Pi_m=4
+                \begin{pmatrix}K&E\\
+                            \ii K_c&\ii(K_c-E_c)\end{pmatrix}.
+\end{equation}
+
+\stephead{为什么这的确是两套基}
+将复球面剖成以四个分支点为部分顶点的三角网格。提到双层曲面后，边和面都加倍，顶点除四个分支点外也都加倍。于是 Euler 示性数由球面的二变成 $2\cdot2-4=0$。这是连通、定向、闭的曲面，零维和二维同调维数各为一，所以一维同调维数为二。两层在分支点处有局部坐标 $\sqrt{x-x_0}$，故 $\dd x/y$ 在有限分支点处光滑。无穷远处用 $t=1/\sqrt x$，有
+\[
+         \omega=-\frac{2}{\sqrt m}(1+O(t^2))\dd t
+\]
+（选定 $t$ 的符号），展开只含偶次幂。$\eta$ 多出 $1-m/t^2$，有二阶极点却没有 $\dd t/t$ 项，留数为零。
+
+在光滑射影曲线上，可用留数处处为零的亚纯微分模掉恰当微分来表示一阶 de Rham 上同调，积分比较给出与一维圈的对偶，这是标准的曲线比较定理\cite{DR}。没有留数保证绕单个极点的小圈不额外贡献。要证明两圈和两微分都独立，只须看式~\eqref{eq:legendre-matrix} 的行列式。它除以 $-16\ii$ 是
+\[
+       \mathcal L(m)=KE_c+EK_c-KK_c
+                     =EK_c-K(K_c-E_c).
+\]
+用式~\eqref{eq:elliptic-deriv} 和 $E'$ 的式子即可求出 $\mathcal L$。为看清相消，把 $2m(1-m)\mathcal L'$ 分成四个导数项，得
+\begin{align*}
+ &(E-(1-m)K)(E_c-K_c)+(1-m)(E-K)K_c\\
+ &\qquad +(E-K)(mK_c-E_c)+mK(K_c-E_c)=0 .
+\end{align*}
+把第一项和末项中含 $K$ 的部分合并，得到 $(E-K)(E_c-K_c)$。中间两项之和是它的相反数，故 $\mathcal L$ 为常数。
+
+当 $m\downarrow0$，$K\to\pi/2$，$E_c\to\int_0^{\pi/2}\cos u\,\dd u=1$。可分别用一致有界的被积函数和支配收敛取极限。又 $0\le K-E\le mK$，$K_c\le\pi/(2\sqrt m)$，所以 $(K-E)K_c\to0$。得到 Legendre 关系
+\begin{equation}\label{eq:legendre}
+ KE_c+EK_c-KK_c=\frac{\pi}{2},\qquad
+                   \det\Pi_m=-8\pi\ii .
+\end{equation}
+这给出所需的非零行列式。当 $m$ 为代数数，以上两列确实来自代数微分。第一列无极点，第二列是第二类微分。这正是周期与准周期会成对出现的原因。
+
+\subsection{关系式里已经有了圆周率，为何还能独立}
+
+把复椭圆曲线看作 $\C/\Lambda$，乘整数总能把格子 $\Lambda$ 映入自身。若还有非整数的复数乘法保持格子，即称有复乘，简称 CM。以下两条经典结果要作为输入。其一，CM 曲线的 $j$ 不变量是代数整数\cite{CMInt}。其二，数域上没有几何复乘的椭圆曲线，其二进表示的代数群在一阶上同调上是整个 $\mathrm{GL}_2$，这是 Serre 开像定理的推论\cite[第 1 节]{Mono}。
+
+在本例 $j$ 可直接从三次多项式计算。改 $X=mx,\ Y=my$ 得 $Y^2=X(X-1)(X-m)$，再令 $X=u+(1+m)/3$ 去掉平方项。写成 $Y^2=u^3+Au+B$，
+\[
+      A=-\frac{1-m+m^2}{3},\qquad
+      B=\frac{(1+m)(2m-1)(2-m)}{27}.
+\]
+三次多项式判别式 $-4A^3-27B^2$ 是三个根的两两差的平方之积，即 $m^2(1-m)^2$。代入短 Weierstrass 形式的定义
+\[
+  j=1728\,\frac{4A^3}{4A^3+27B^2}
+    =256\,\frac{(1-m+m^2)^3}{m^2(1-m)^2}.
+\]
+例如 $m=1/3$ 给 $j=21952/9$。有理数若是代数整数必为整数，因为把既约分数代入首一整系数多项式并清分母，其分母必须整除最高次分子。故此例不可能有 CM。这个检验只有一个方向。
+
+\begin{prop}[单摆积分的四个独立数]\label{prop:ellind}
+若 $m\in(0,1)$ 是代数数，相应曲线没有几何复乘，则由引用定理~\ref{in:orbit} 和上述开像结论，
+\[
+               K(m),\quad E(m),\quad K(1-m),\quad E(1-m)
+\]
+在 $\CZ$ 上代数无关。把四个数都除以 $\pi$ 仍然如此。
+\end{prop}
+\begin{proof}
+一阶上同调属于相容呈现的起点。给定任一可逆二阶复矩阵 $B_0$，取 $g=B_0\Pi_m^{-1}$。它属于 $\mathrm{GL}_2(\C)$，故一个代数系数多项式若在 $\Pi_m$ 为零，就在每个可逆二阶矩阵为零。给任意矩阵 $A_0$ 加 $tI$，行列式是关于 $t$ 的首一二次多项式，只有至多两个例外值。这个关系沿 $A_0+tI$ 恒为零，取 $t=0$ 就知对所有矩阵为零，所以多项式本身为零。由式~\eqref{eq:legendre-matrix} 的可逆代数线性换元，四个积分也代数无关。
+
+记四个除过 $\pi$ 的数为 $a,b,c,d$。式~\eqref{eq:legendre} 给出 $ad+bc-ac=1/(2\pi)$。于是由四个比值可用有理运算恢复 $\pi$，再恢复原来四个数。反过来原来四个数也能给出 $\pi$ 和这四个比值。生成的域相同，超越次数都是四。
+\end{proof}
+
+\lead{注}
+式~\eqref{eq:legendre} 的右边不是代数系数常数，它把第五个数 $\pi$ 写成了这四个数的多项式。把 $\pi$ 也列入独立数就错了。再试 $m=1/2$，这时 $K_c=K,\ E_c=E$。平移后的三次方程没有常数项，$(u,Y)\mapsto(-u,\ii Y)$ 是一个阶四的额外自同构，属于复乘的情形，故定理的排除条件有实际作用。
+
+对 $m=1/3$，可在两组互补振幅测周期与导数。由式~\eqref{eq:elliptic-deriv}，两组各把 $E$ 换成 $K'$ 都是可逆代数线性换元。若对第二组仍按原参数 $m$ 求导，还要乘一个负号。因此两次周期与两次响应，在除以小角度周期后仍给出四个代数无关的无量纲数。有限精度实验不能验证这样的无关性，它约束的是理想模型中可能成立的精确恒等式。
