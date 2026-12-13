@@ -42,7 +42,7 @@ $$\begin{pmatrix}1&-a\\-1/a&1\end{pmatrix}$$
 
 当 $L\le R<D-m(m+1)/2$，任一 $F\to1$ 的实验都必有 $p\to0$。否则取有正通过率下界的子列，利用两支归一化态、制备振幅、测量方向的紧性及秩约束闭性可得精确实验，矛盾。此处是单次相干投影。固定维数任意逼近和随份数增长的强逆不能相互替代。
 
-方形压缩用经典的广义 Schur 分解（Golub–Van Loan, *Matrix Computations*, 3rd ed., Thm 7.7.1）。[Bulgaru, Rank Costs of the Tensor Swap and Its Secant Loci, v2](https://hexagonmath.org/2612.00814v2) 处理方形的精确残余秩（Lemma 3.2）及其他切片的边界问题。检索 crossing / swap、rectangular、partial transpose rank one、border 和 QZ 等关键词，尚未定位同时给出以上长方形门槛与保真度界的文献。这不是新颖性的证据。前驱 [独立复核 `1.5(d)](../docs/claude-deep/one-free-arm-review-2026-12-14.md) 给 $n\ge2m$ 时已达到 $mr$ 的构造。这里的递归和权重配对还处理了 $m<n<2m$ 的所有余数。
+方形压缩用经典的广义 Schur 分解（Golub–Van Loan, *Matrix Computations*, 3rd ed., Thm 7.7.1）。[Bulgaru, Rank Costs of the Tensor Swap and Its Secant Loci, v2](https://hexagonmath.org/2612.00814v2) 处理方形的精确残余秩及长方形的不动空间上界（Lemma 3.2）及其他切片的边界问题。检索 crossing / swap、rectangular、partial transpose rank one、border 和 QZ 等关键词，尚未定位同时给出以上长方形门槛与保真度界的文献。这不是新颖性的证据。前驱 [独立复核 `1.5(d)](../docs/claude-deep/one-free-arm-review-2026-12-14.md) 给 $n\ge2m$ 时已达到 $mr$ 的构造。这里的递归和权重配对还处理了 $m<n<2m$ 的所有余数。
 
 ## 复算
 
