@@ -211,3 +211,7 @@ $$
 - $t=1$ 的确切值就在 Tate 域内，也恰好在普通点假设之外。$t=16$ 的分母为一，不能由第 4 节得到强断言。在不同位 $t_j$ 坏约化互相重叠时，没有使用“每个点分别独立”推联合独立。$p>7$ 是本证明为使用统一秩三格而取的充分条件，没有作必要性声称。
 - 本题关键的待审步骤为式 (3) 用线丛截面的推广、秩三局部系在整底上的延拓、不同取值间惯性的隔离、$G$ 与 $G_V$ 的行作用和系数域的固定。尤其不要把几何绕行直接当作固定点的算术元素，也不要以 Hodge 分裂推 Galois 分裂。
 - 除文中的文献外，参照 [Bloch–Kerr–Vanhove](https://arxiv.org/abs/1601.08181) 的局部镜像对称和调节子处理。检索 sunset / sunrise、elliptic dilogarithm、arithmetic monodromy、algebraic independence、OpenAI 与 Hexagon 的组合，未据此判定优先权。M 的第 7.3 条、Serre 开像定理、比较同构、纯性、光滑适当基变换及约化群的结构定理均为外部输入。这里没有证明一般混合动机的周期猜想。
+
+### 本地形式化记录
+
+[SunsetOrbit.lean](../lean/ATGNotes/SunsetOrbit.lean) 中 `wronskian` 与 `two_columns` 验证式 (6) 的矩阵步骤，输入为齐次 Wronskian。`second_increment`、`rescale`、`commutator` 和 `nonzero` 验证幺幂块的二次差、有限幂对应的非消失以及式 (7)。`transitive` 构造把一个非零向量送到另一非零向量的可逆矩阵。`punctured` 证明去掉任一点的仿射平面仍检测所有多项式。`from_one_translation` 以一个指定平移属于允许集合、集合对全部可逆矩阵封闭、周期关系在允许集合上成立等为显式前提，对任意埋入复数的系数域导出代数无关。它没有构造 $V$ 或其算术单值群，没有证明 $\mathcal B$ 确实由允许的运动固定，也没有证明上游轨道定理。

@@ -92,7 +92,7 @@
 | 13.10–13.17 局域性与极点 | `Boson.top_unit` 证明剥去符号的最高极点矩阵 $I+D^*D$ 可逆，`Temperatures.shift`、`Boson.discard` 验证能级移动和秩不等式中的标量步骤 | 场的公理与不变型为输入，最高极点的提取、两次因式分解、一般交叉秩界由正文证明，见[专题复核](claude-deep/chiral-shell-review-2026-12-14.md) |
 | 13.18–13.19 振子 | `Boson.stress`、`two_cuts`、`minors` 验证差分恒等式、交换两块及子式 | 复算脚本直接在占据数基上生成模式矩阵。检查电荷零和 2/3、输入层 0 至 4 的不同平移 |
 | 13.20–13.26 温度 | `Temperatures.sum_rate`、`equal_rate`、`linear`、`tilt`、`sup_pair`、`orthogonal`、`shifted` 从全部有限样本的区域条件与 Gibbs 上确界推出两式。`uncovered` 核验习题末步的有理数下界 | 型计数、平移后某通道为空的处理、变分式及温度极限为纸面。脚本用交错级数夹住两个低能和，复算截断表与完整热迹 |
-| 13.27–13.30 两种增长结论 | `EnergyGrowth.count_seed`、`bracket`、`log_step`、`recurrence`、`growth` 从单通道递推和种子态给出全范围常数 | 超可加极限与熵的变分对偶、导数态非零、张量积计数为纸面。脚本用多项式卷积独立核对十二份的态数 |
-| 14.1–14.5 模流的两种实现 | `Modular.matrix_units`、`fixed`、`echo` 验证相位作用、对角向量不变与单侧模平方 | Witten 式 (4.28)–(4.33) 及 del Campo 等式 (4)–(5)。矩阵表示、伴随的极分解及热容的微分见正文 |
+| 13.27–13.30 两种增长结论 | `EnergyGrowth.count_seed`、`bracket`、`log_step`、`recurrence`、`growth` 从单通道递推和种子态给出全范围常数 | 超可加极限与熵的变分对偶、导数态非零、张量积计数为纸面。脚本用多项式卷积独立核对十二份的态数。末题中 `ThermalTrace.high_temperature` 由 Tannery 定理证明换序后的实级数有极限 π²/6 |
+| 14.1–14.5 模流的两种实现 | `Modular.matrix_units`、`fixed`、`echo` 验证相位作用、对角向量不变与单侧模平方，`ThermalTrace.variance` 处理任意有限谱的二阶和式 | Witten 式 (4.28)–(4.33) 及 del Campo 等式 (4)–(5)。矩阵表示、伴随的极分解及热容的微分见正文 |
 | 14.6–14.11 两类二态系统 | `Modular.never_locked`、`window`、`no_wrap`、`echo_window`、`echo_scale` 验证非共度、每根相干项与总角度条件等价、概率窗口 | 任意矩阵的上界用去掉标量后的对易子。指数是命题 5.12 的直接应用。`checks/check_modular.py` 用有理区间排除二十万步内的早到者，再用纯化矩阵复算小例 |
 | 14.12–14.17 乘积因子 | `Modular.inner_test` 在 $w^2=1-c$ 下验证 $c/2\le1-w\le c$，配合 `echo` | 乘积态的模流参照 Masuda 例 4.2，判据见 Connes 原文第 157 页推论 1.3.9。因子性、有限格逼近、判据的两方向和求和估计在正文证明 |

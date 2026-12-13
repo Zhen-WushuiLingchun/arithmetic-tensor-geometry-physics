@@ -38,3 +38,5 @@ public import ATGNotes.EnergyGrowth
 public import ATGNotes.Temperatures
 public import ATGNotes.Boson
 public import ATGNotes.Modular
+public import ATGNotes.ThermalTrace
+public import ATGNotes.SunsetOrbit
