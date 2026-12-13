@@ -35,6 +35,12 @@ ATGNotes.Cycle	51	ray_ne_zero	9c9b6fb4d39de89b603f8f15470f5d97b873770e4ac8afdcad
 ATGNotes.Cycle	56	eigen	9c9b6fb4d39de89b603f8f15470f5d97b873770e4ac8afdcad67ffc5845cb07d	propext, Classical.choice, Quot.sound
 ATGNotes.Cycle	66	kernel	9c9b6fb4d39de89b603f8f15470f5d97b873770e4ac8afdcad67ffc5845cb07d	propext, Classical.choice, Quot.sound
 ATGNotes.Cycle	87	rank_cycle	9c9b6fb4d39de89b603f8f15470f5d97b873770e4ac8afdcad67ffc5845cb07d	propext, Classical.choice, Quot.sound
+ATGNotes.EdgeCode	22	grad_apply	ce8611f027c617299a247fb8db9859857ba8b9786aac41ee47d4b4e508b4bb61	propext, Quot.sound
+ATGNotes.EdgeCode	42	piece_bound	ce8611f027c617299a247fb8db9859857ba8b9786aac41ee47d4b4e508b4bb61	propext, Classical.choice, Quot.sound
+ATGNotes.EdgeCode	45	count	ce8611f027c617299a247fb8db9859857ba8b9786aac41ee47d4b4e508b4bb61	propext, Classical.choice, Quot.sound
+ATGNotes.EdgeCode	71	split_injective	ce8611f027c617299a247fb8db9859857ba8b9786aac41ee47d4b4e508b4bb61	propext, Classical.choice, Quot.sound
+ATGNotes.EdgeCode	80	cut	ce8611f027c617299a247fb8db9859857ba8b9786aac41ee47d4b4e508b4bb61	propext, Classical.choice, Quot.sound
+ATGNotes.EdgeCode	100	shared_boundary	ce8611f027c617299a247fb8db9859857ba8b9786aac41ee47d4b4e508b4bb61	propext, Quot.sound
 ATGNotes.Exterior	17	sign_twice	d246261b0a9f5df0fe868a1e035e2b5fdb277198be333f839ce97916ab14a7a0	propext, Classical.choice, Quot.sound
 ATGNotes.Exterior	23	sign_insert	d246261b0a9f5df0fe868a1e035e2b5fdb277198be333f839ce97916ab14a7a0	propext, Classical.choice, Quot.sound
 ATGNotes.Exterior	31	sign_erase_self	d246261b0a9f5df0fe868a1e035e2b5fdb277198be333f839ce97916ab14a7a0	propext, Classical.choice, Quot.sound
@@ -54,6 +60,18 @@ ATGNotes.Geometry	16	behrend	c6fb9aa55c34e523e228796573f8887f175a6028ba6ab4e4c83
 ATGNotes.Geometry	43	triangle_difference	c6fb9aa55c34e523e228796573f8887f175a6028ba6ab4e4c83955b9b5dbf6a8	propext, Classical.choice, Quot.sound
 ATGNotes.Geometry	57	parity_cuts	c6fb9aa55c34e523e228796573f8887f175a6028ba6ab4e4c83955b9b5dbf6a8	propext, Classical.choice, Quot.sound
 ATGNotes.Geometry	79	cost_min	c6fb9aa55c34e523e228796573f8887f175a6028ba6ab4e4c83955b9b5dbf6a8	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	23	wpos	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	24	wsq	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	26	dw	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	34	ds	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	42	cancel	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	49	draw	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	58	dexcess	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	62	one	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	70	atan_lower	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	80	slope_bounds	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	103	from_slope	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
+ATGNotes.Lift	115	cubic	877b680366d40110588eaf5a81e5e29ed13a96ebef5ae4c076e45ff872cfd149	propext, Classical.choice, Quot.sound
 ATGNotes.LocalPlaces	16	table	c654e2221b8a616e79afadbab962683ada70f8b3b27f8fe409df7e9a0c4265ac	propext, Classical.choice, Quot.sound
 ATGNotes.LocalPlaces	46	other_places	c654e2221b8a616e79afadbab962683ada70f8b3b27f8fe409df7e9a0c4265ac	propext, Classical.choice, Quot.sound
 ATGNotes.LocalPlaces	57	pell_norm	c654e2221b8a616e79afadbab962683ada70f8b3b27f8fe409df7e9a0c4265ac	propext, Quot.sound
@@ -89,6 +107,14 @@ ATGNotes.Periods	90	shuffle_five	d640563dd6d23bf587c6eedaad6af64acdd6071b0f09d11
 ATGNotes.Periods	103	dimension_prefix	d640563dd6d23bf587c6eedaad6af64acdd6071b0f09d1167e64aaeed11b27a9	[]
 ATGNotes.Periods	113	probability_test	d640563dd6d23bf587c6eedaad6af64acdd6071b0f09d1167e64aaeed11b27a9	propext, Classical.choice, Quot.sound
 ATGNotes.Periods	119	steps	d640563dd6d23bf587c6eedaad6af64acdd6071b0f09d1167e64aaeed11b27a9	propext
+ATGNotes.Qutrit	20	decode	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	propext, Classical.choice, Quot.sound
+ATGNotes.Qutrit	27	lost_uniform	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	propext, Classical.choice, Quot.sound
+ATGNotes.Qutrit	31	reversible	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	propext, Classical.choice, Quot.sound
+ATGNotes.Qutrit	40	double_link	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	propext, Classical.choice, Quot.sound
+ATGNotes.Qutrit	51	one_link	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	[]
+ATGNotes.Qutrit	54	two_links	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	propext, Classical.choice, Quot.sound
+ATGNotes.Qutrit	60	hidden	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	propext, Classical.choice, Quot.sound
+ATGNotes.Qutrit	65	gap	7a8574bfa7e96f36a314f26d8de032b892ba2c81d33d02200f7a0bfee8b1f658	propext, Classical.choice, Quot.sound
 ATGNotes.Relay	16	line_bound	25653b2765ac2c32595ea27aa7bd8c9893ae2d8cc93f8616bb57088add008a10	propext, Classical.choice, Quot.sound
 ATGNotes.Relay	23	quadratic_saving	25653b2765ac2c32595ea27aa7bd8c9893ae2d8cc93f8616bb57088add008a10	propext, Classical.choice, Quot.sound
 ATGNotes.Relay	42	angles	25653b2765ac2c32595ea27aa7bd8c9893ae2d8cc93f8616bb57088add008a10	propext, Classical.choice, Quot.sound
@@ -109,22 +135,23 @@ ATGNotes.Reward	34	mode	3fce430116bfe44232d317bacced328704606844d60be79091bb43ec
 ATGNotes.Reward	58	optimal_sector	3fce430116bfe44232d317bacced328704606844d60be79091bb43ec6c74bd50	propext, Classical.choice, Quot.sound
 ATGNotes.Reward	66	penalty	3fce430116bfe44232d317bacced328704606844d60be79091bb43ec6c74bd50	propext, Classical.choice, Quot.sound
 ATGNotes.Reward	74	six_at_two	3fce430116bfe44232d317bacced328704606844d60be79091bb43ec6c74bd50	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	29	erase_last	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	30	sort21	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	31	sort30	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	32	sort20	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	33	sort10	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	35	up_two	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	42	up_one	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	47	no_shift	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	54	down_one	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	58	down_two	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	65	amplitudes	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	72	two_orders	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	79	cutoffs	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	83	exact_modes	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	88	collapse	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
-ATGNotes.Shell	101	signed_inverse	3248f91b587efb321482e5e55b31455e0c05e2cf021ac24ba7ac53ad0f1874b4	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	29	erase_last	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	30	sort21	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	31	sort30	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	32	sort20	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	33	sort10	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	35	up_two	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	42	up_one	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	47	no_shift	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	54	down_one	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	58	down_two	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	65	amplitudes	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	72	two_orders	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	79	cutoffs	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	83	exact_modes	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	88	collapse	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	101	signed_inverse	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Shell	106	shell_four	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
 ATGNotes.Stairs	19	reciprocal	55022f5c6039e0be0fdd2380b98b14f90ce897974a1dcd4a1bdecd68d1d54267	propext, Classical.choice, Quot.sound
 ATGNotes.Stairs	31	groups	55022f5c6039e0be0fdd2380b98b14f90ce897974a1dcd4a1bdecd68d1d54267	propext, Classical.choice, Quot.sound
 ATGNotes.Stairs	45	threshold	55022f5c6039e0be0fdd2380b98b14f90ce897974a1dcd4a1bdecd68d1d54267	propext, Classical.choice, Quot.sound

@@ -18,3 +18,6 @@ public import ATGNotes.Stairs
 public import ATGNotes.Activation
 public import ATGNotes.Shell
 public import ATGNotes.Reward
+public import ATGNotes.EdgeCode
+public import ATGNotes.Qutrit
+public import ATGNotes.Lift

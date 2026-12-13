@@ -1,0 +1,83 @@
+\section{丢掉一只三能级寄存器}\label{sec:three-secret}
+
+先从三只寄存器里藏一个未知态做起。设一只寄存器可取 $0,1,2$，所有标号运算都模三。按未知态的基标号 $s$ 作编码
+\begin{equation}\label{eq:qutrit-code}
+       \ket s\ \longmapsto\
+       \frac1{\sqrt3}\sum_{t=0}^2
+         \ket{t}_B\ket{s+t}_C\ket{s+2t}_D .
+\end{equation}
+$s$ 的三个取值给出三个相互正交的单位向量，因为前两格同时相等就迫使 $t$ 和 $s$ 也都相等。于是右边延拓为保持内积的线性映射，可以用引入辅助寄存器的幺正电路实现。这个编码是三份量子秘密共享的一个写法\cite{Cleve}。把常用的 $(x,x+s,x+2s)$ 的末格乘二，再写 $x=t$，就得到式~\eqref{eq:qutrit-code}。
+
+\subsection{只看基标号能解出，并不能保证叠加也能解出}
+
+若 $D$ 被擦除，$B,C$ 的标号 $b,c$ 给出 $s=c-b$。这还差一步。若某次恢复后系统变为
+$\sum_s\alpha_s\ket s\ket{\text{记录 }s}$，只看第一只寄存器，多种相位就可能已经丢了。恢复要把其他寄存器变成与 $s$ 无关的共同状态。
+
+让幸存者在两只寄存器上做如下变换。第二输出格刻意放入已经丢掉的那个标号。
+\begin{equation}\label{eq:decoder}
+\begin{array}{c|c|c|c}
+ \text{丢掉}&\text{幸存}&\text{第一输出}&\text{第二输出}\\ \hline
+ B&(c,d)&2c-d&d-c\\
+ C&(b,d)&d-2b&d-b\\
+ D&(b,c)&c-b&c+b
+\end{array}
+\end{equation}
+例如 $C$ 被擦去时，$d-2b=s$，$d-b=s+t=c$。三行的线性变换行列式分别为 $1,-1,-2$，模三都非零。因此都只是在九个基向量间作置换。擦除位置已知，幸存者可以选择正确的那一行。
+
+把丢掉的寄存器暂时交给环境。固定 $s$，它的标号 $r$ 分别为 $t,s+t,s+2t$，在 $t=0,1,2$ 时都走遍三种可能。于是对任意归一化输入，解码后整个系统成为
+\begin{equation}\label{eq:recover}
+ \left(\sum_{s=0}^2\alpha_s\ket s\right)
+          \otimes\frac1{\sqrt3}\sum_{r=0}^2\ket r\ket r_{\rm env} .
+\end{equation}
+环境拿到的是 $I_3/3$，不含任何输入信息。幸存者得到的第一只寄存器则完整保留了相位。若原输入和其他系统已经纠缠，把标量 $\alpha_s$ 换成那一系统的三个向量，同一个计算也成立。允许丢失任意一份，同时禁止两份都丢失，才没有制造第二份未知态。
+
+\subsection{把输入改用一只参考寄存器检验}
+
+让参考站 $A$ 与输入先处于最大纠缠，再给输入编码。得到
+\[
+    \ket Q=\frac13\sum_{s,t\in\FF_3}\ket{s,t,s+t,s+2t}_{ABCD}.
+\]
+为了保留参考，单独取 $A,C$ 两只寄存器，对它们求约化态会看到什么？$A,C$ 的九种标号各出现一次，剩下的 $B,D$ 也各出现一次，所以约去后只留对角，$\rho_{AC}=I_9/9$。不止这一对。四个标号对 $(s,t)$ 的列为
+\[
+       \begin{pmatrix}1&0&1&1\\0&1&1&2\end{pmatrix}.
+\]
+这四列彼此都不成比例，任取两列就给 $\FF_3^2$ 的一组基。每一对与它的补对据此都遍历全部标号，任意两站的约化态都为 $I_9/9$。这种把任意一半指标当输入、另一半当输出都可归一化成幺正矩阵的表，叫作\term{完美张量}。
+
+另做一张四站表
+\[
+        \ket P=\frac13\sum_{s,t\in\FF_3}\ket{s,t,s,t}_{ABCD}.
+\]
+这里 $A,C$ 是一对，$B,D$ 是另一对。把 $A$ 当参考，相应编码直接把输入交给 $C$，给 $B,D$ 一对固定的最大纠缠。若丢掉 $C$，剩下两人手里根本没有输入信息。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+ \foreach \x/\name in {0/0,6.5/1}{
+ \begin{scope}[xshift=\x cm]
+  \coordinate(A)at(-1.35,1.1);\coordinate(B)at(1.35,1.1);
+  \coordinate(C)at(1.35,-1.1);\coordinate(D)at(-1.35,-1.1);
+  \draw[Light](A)--(B)--(C)--(D)--cycle;
+  \ifnum\name=0
+    \foreach \p in {A,B,C,D}{\draw[wire](\p)--(0,0);}
+    \node[fill=Sea,draw=white,inner sep=4pt,text=white] at (0,0){$Q$};
+    \node at (0,-1.83){任意两份可恢复};
+  \else
+    \draw[wire](A)--(C);
+    \draw[white,line width=5pt](B)--(D);\draw[hot](B)--(D);
+    \node at (0,-1.83){丢掉 $C$ 就丢掉输入};
+  \fi
+  \foreach \p in {A,B,C,D}{\node[person]at(\p){\p};}
+  \draw[cut](-2.14,.52)--(2.14,.52);
+ \end{scope}}
+\end{tikzpicture}
+\illust{参考站 $A$ 不参加解码。虚线把 $AB$ 与 $CD$ 分开，两张态在这道割上都是九维最大纠缠。}
+\end{minipage}\end{center}
+
+用 $L=\log_2 3$，三能级每个均匀标号的熵称为一个 trit。前面的约化态给出整张割表，互补的两侧只列一次。
+\begin{equation}\label{eq:qutrit-cuts}
+\begin{array}{c|c|c|c|c}
+ \text{熵，单位为 }L & \text{任取单站}&AB|CD&AD|BC&AC|BD\\ \hline
+ Q&1&2&2&2\\
+ P&1&2&2&0
+\end{array}
+\end{equation}
+最后一格也可换成互信息。定义 $I(A:C)=S(A)+S(C)-S(AC)$，它比较把两个系统分开读和合在一起读所得到的熵。第一张态中等于零，第二张中为 $2L$。能否把 $C$ 擦去，恰好取决于这张表中唯一不同的地方。我们已给了实际的恢复电路，所以在这里无须借用更一般的纠错定理。

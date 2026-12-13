@@ -1,0 +1,176 @@
+\section{哪一道割在平面上看不见}\label{sec:lift-height}
+
+\subsection{换遍平面凸四边形也没有用}
+
+把 $A,B,C,D$ 按这个次序放在一个凸四边形上。用任意直线分开四站，绝不可能让 $A,C$ 严格在一边而 $B,D$ 严格在另一边。否则两条对角线分处两个半平面，不能相交。式~\eqref{eq:qutrit-cuts} 中唯一不同的那一栏就永远用不到。由式~\eqref{eq:code-integral}，所有这种放法给 $Q,P$ 两态的价格都一样。由于 $P$ 只包含两根线，这个共同的值已经知道，
+\[
+         H(Q)=H(P)=(|AC|+|BD|)\log_2 3 .
+\]
+边长一的正方形给 $2\sqrt2\log_2 3$。若只在平面内把正方形拉成长方形，或把四边形拧歪，仍不能知道丢掉 $C$ 能不能解码。
+
+要特意测这一割，最直接的办法是把 $A,C$ 的定价坐标放到同一点，把 $B,D$ 放到相距一的另一个点。此时价格就是该割的对数秩。还有一个更细的问题。若只准稍稍改变原来的位置，读数要精确到几位，才能用这种改变看出差别？
+
+\subsection{只改变一个高度}
+
+把正方形的两条对角线长都取二。令
+\[
+      A=(1,0,h),\quad C=(-1,0,h),\quad
+      B=(0,1,0),\quad D=(0,-1,0).
+\]
+先取 $h\ge0$。这一次真要用定义在整个三维空间里的相容谱系统，式~\eqref{eq:code-integral} 在三维仍成立。两根线各长二，$H(P)=4L$ 不变。记多出的价格为 $L G(h)$。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.94cm,y=.93cm,>=stealth]
+ \coordinate(A)at(4.8,2.25);\coordinate(C)at(.2,2.25);
+ \coordinate(B)at(3.54,.73);\coordinate(D)at(1.46,-.73);
+ \foreach \y in {0,2.25}{\draw[Light] (.2,\y)--(4.8,\y);}
+ \draw[cut] (.2,0)--(C) (4.8,0)--(A);
+ \draw[Light](.2,0)--(B)--(4.8,0)--(D)--cycle;
+ \draw[wire](A)--(C);\draw[hot](B)--(D);
+ \draw[<->,Ink] (5.33,0)--(5.33,2.25)node[midway,right]{$h$};
+ \foreach \p in {A,B,C,D}{\node[person]at(\p){\p};}
+ \begin{scope}[shift={(6.65,0)}]
+  \draw[->,Muted](0,.28)--(5.23,.28)node[right]{$t$};
+  \draw[hot](.17,.80)--(1.67,.80);
+  \draw[wire](2.73,.80)--(4.92,.80);
+  \foreach \x/\n in {.17/B,1.67/D,2.73/C,4.92/A}{
+    \draw[Light](\x,.28)--(\x,.8);\node[dot]at(\x,.8){};
+    \node[above]at(\x,.98){$\n$};}
+  \draw[<->,Ink](1.67,1.75)--(2.73,1.75);
+  \node[above]at(2.2,1.82){能隔开两对的缝};
+  \draw[cut] (1.67,.88)--(1.67,1.75) (2.73,.88)--(2.73,1.75);
+  \node[Muted]at(2.5,-.40){一条恰好能分开的投影轴};
+ \end{scope}
+\end{tikzpicture}
+\illust{左边只改证明里用来定价的位置。右边每对标号的投影各占一个区间。若两段重叠，此方向仍察觉不到区别。}
+\end{minipage}\end{center}
+
+沿标准高斯向量 $(X,Y,Z)$ 投影，$A,C$ 落在 $hZ\pm X$，$B,D$ 落在 $\pm Y$。两个区间的中心相距 $h|Z|$，半长各是 $|X|,|Y|$。能把两个区间截然分开的阈值长为 $(h|Z|-|X|-|Y|)_+$。这一段上割熵相差 $2L$，式~\eqref{eq:code-integral} 给
+\begin{equation}\label{eq:lift}
+       G(h)=\sqrt{2\pi}\,\EE(h|Z|-|X|-|Y|)_+ .
+\end{equation}
+
+\stephead{先估一个小高度}
+固定 $Z$，置 $s=h|Z|$。在 $x=|X|,y=|Y|$ 所在的第一象限，只有 $x+y<s$ 的小三角形有用。若暂把联合概率密度当成常数一，它的贡献是
+\[
+      \int_0^s\int_0^{s-x}(s-x-y)\,\dd y\,\dd x
+         =\int_0^s\frac{(s-x)^2}2\,\dd x=\frac{s^3}{6}.
+\]
+两条线都要碰巧投得很短，带来两个小量，留下的缝本身又是一个小量。这说明为什么离开平面后没有线性响应。
+
+真正的密度为 $(2/\pi)e^{-(x^2+y^2)/2}$。因 $x^2+y^2\le s^2$，把它夹在 $(2/\pi)(1-s^2/2)$ 与 $2/\pi$ 之间。对 $Z$ 再取平均。半正态密度为 $\sqrt{2/\pi}e^{-z^2/2}$，将 $z^2/2$ 换成 $u$，$z^3\dd z$ 与 $z^5\dd z$ 各变成 $2u\dd u,4u^2\dd u$。分部积分给
+$\EE |Z|^3=2\sqrt{2/\pi}$ 和 $\EE |Z|^5=8\sqrt{2/\pi}$。所以
+\begin{equation}\label{eq:cubic}
+      (1-2h^2)\frac{4h^3}{3\pi}
+        \le G(h)\le\frac{4h^3}{3\pi}.
+\end{equation}
+下界只在 $0<h<1/\sqrt2$ 时比零强。允许高度为负，就把 $h$ 换成 $|h|$。开头的读数差从 $|h|^3$ 起才看得出来。例如 $h=0.05$ 时，差约为 $0.0000530$ 个 trit。只量到千分之一 trit 的读数，即使没有任何模型误差也无法可靠地区分。
+
+\subsection{把整个高度范围算完}
+
+给想检查近似误差的读者，我们再把期望化到初等函数。对 $h>0$，式~\eqref{eq:lift} 的差商在绝对值上被 $\sqrt{2\pi}|Z|$ 控制，折点恰好落在抽样值上的概率为零，所以可将导数移进平均。给定 $t=|X|+|Y|$，作一次尾积分，
+\[
+ \EE_Z |Z|\,\1_{\{h|Z|>t\}}
+       =\sqrt{\frac2\pi}\int_{t/h}^\infty z e^{-z^2/2}\,\dd z
+       =\sqrt{\frac2\pi}e^{-t^2/(2h^2)} .
+\]
+代回去，
+\[
+ G'(h)=\frac4\pi\int_{x,y\ge0}
+      \exp\left[-\tfrac12\left(x^2+y^2+\frac{(x+y)^2}{h^2}\right)\right]\dd x\,\dd y .
+\]
+转动坐标 $u=(x+y)/\sqrt2,\ v=(x-y)/\sqrt2$，面积元不变，区域变成 $u\ge0,|v|\le u$。再令 $U=u\sqrt{1+2/h^2}$，写 $w=\sqrt{h^2+2}$，有 $\dd u=(h/w)\dd U$。这时指数只含 $U^2+v^2$。区域是半张角为 $\arctan(h/w)$ 的扇形，而径向积分 $\int_0^\infty e^{-r^2/2}r\,\dd r=1$。由此得到
+\[
+        G'(h)=\frac8\pi\,\frac h w\,\arctan\frac h w .
+\]
+最后一步可以倒过来验算。$w'=h/w$，$(h/w)'=2/w^3$，所以
+\[
+     w\,\frac{\dd}{\dd h}\arctan\frac h w
+            =\frac2{w^2+h^2}=\frac1{1+h^2}.
+\]
+这正好被 $\arctan h$ 的导数消掉。再用 $G(0)=0$，得
+\begin{equation}\label{eq:lift-closed}
+         G(h)=\frac8\pi\left(w\arctan\frac h w-\arctan h\right).
+\end{equation}
+$h=1$ 给 $4\sqrt3/3-2\simeq0.3094$。真正的正四面体在 $h=\sqrt2$，这时相邻两点的距离 $\sqrt{2+h^2}$ 才等于两条对角线的长度。
+
+\aside{三次项描述同一张表在一组不同几何定价中的变化。坐标可由分析者指定。这里没有把纠缠熵当成空间中的势能，也没有假定把仪器升高会让量子态自行演化。当能自由选择价格时，直接把关心的两组点各自合并仍是最灵敏的办法。}
+
+\section{粘合两块完美张量以后}\label{sec:glue}
+
+把两块 $Q$ 的一条腿接起来，意思是令这两个标号相等并对共同值求和。一次投影到最大纠缠态可以实现这个缩并，差一个公共因子。先只看留下的态。给定边界分组，把图中的两个内部结点也各归到某一边。横跨分界的每条腿能传三个值。若共有 $m$ 条，只要先固定这 $m$ 个标号，余下的求和就在两侧独立进行，所以 Schmidt 秩至多 $3^m$。对内部结点的归属取最少，叫作图的\term{最小割}。现在不猜它什么时候取等，直接验算。
+
+\subsection{只接一条，所有割都取等}
+
+让两块的第一腿都取 $z$。两端各余三个外标号，整张表的非零位置为
+\[
+   (t,z+t,z+2t\mid u,z+u,z+2u),\quad t,u,z\in\FF_3.
+\]
+一共有 $27$ 项且互异，因左边任意两格决定 $t,z$，右边任意一格再确定 $u$。给边界选一个区域，在左、右分别保留 $i,j$ 格。投影的维数为
+\[
+       r(i,j)=\min(1,i)+\min(1,j)+\1_{\{\max(i,j)\ge2\}} .
+\]
+每一侧只取一格时，该格总含有本侧独有的变量，系数非零，两侧取到的格子彼此独立。一侧取两格，就还能解出 $z$。另一侧再取两格时，$z$ 已经算过，不能加两次。由两侧投影的秩，割熵除以 $L$ 为 $r(i,j)+r(3-i,3-j)-3$。
+
+另一方面，两个内部结点都放在区域外、都放在区域内、或一内一外，分别给出四个割数。因此以下两个量可按 $i,j=0,1,2,3$ 逐项比对，
+\begin{equation}\label{eq:one-link}
+\begin{aligned}
+ r(i,j)+r(3-i,3-j)-3
+   &=\min\{i+j,6-i-j,4-i+j,4+i-j\}\\
+   &\longleftrightarrow
+   \begin{pmatrix}
+     0&1&2&1\\
+     1&2&3&2\\
+     2&3&2&1\\
+     1&2&1&0
+    \end{pmatrix}_{ij}.
+\end{aligned}
+\end{equation}
+例如把左三格都拿走，公共腿只需传一个 $z$，表中 $i=3,j=0$ 确为一。取左两格和右一格，则两边各能解出三个变量，熵为三。表中只出现 $16$ 个数，却已经包括六个外端全部 $64$ 种分法，因为同一侧到底拿走哪几只对秩没有影响。
+
+\subsection{接两条，图上明明有路却没有纠缠}
+
+现在把一块 $Q$ 的后两格与下一块的前两格依次相接。把 $Q$ 从左读到右，就是一个可逆的标号置换
+\[
+       M\begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}
+                         \begin{pmatrix}u\\v\end{pmatrix}\quad(\bmod 3).
+\]
+两块相接是普通的矩阵复合，恰有
+\begin{equation}\label{eq:two-links}
+        M^2=\begin{pmatrix}2&3\\3&5\end{pmatrix}
+                         \equiv\begin{pmatrix}2&0\\0&2\end{pmatrix}
+                          =-I\quad(\bmod 3).
+\end{equation}
+所以外边四格的实际态是 $\sum_{u,v}\ket{u,v,-u,-v}/3$。将末两格各翻一次号，就得到前面的 $P$。若把外端第一、三格分到一边，另一边拿第二、四格，每个内部结点都有一条外腿不得不跨割。把两结点放在同一侧即可做到只切两条。图上最小割为二，态的割熵却为零。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.82cm,y=.82cm]
+ \foreach \k in {0,1}{
+ \begin{scope}[xshift=6.3cm*\k]
+ \ifnum\k=0
+  \draw[wire] (0,0)--(3.3,0) (-1.35,0)--(0,0) (3.3,0)--(4.65,0);
+  \node[above,Sea] at(1.65,.06){$z$};
+ \else
+  \draw[wire](0,0)to[bend left=25](3.3,0) (0,0)to[bend right=25](3.3,0);
+  \draw[cut](-1.76,.82)--(5.06,.82);
+ \fi
+ \foreach \x/\y in {-1.13/1.37,-1.13/-1.37,4.43/1.37,4.43/-1.37}{
+  \pgfmathtruncatemacro{\s}{ifthenelse(\x<0,0,1)}
+  \draw[wire](3.3*\s,0)--(\x,\y);\node[dot]at(\x,\y){};
+ }
+ \foreach \x in {0,3.3}{\node[person]at(\x,0){$Q$};}
+ \ifnum\k=0
+  \node[dot]at(-1.35,0){};\node[dot]at(4.65,0){};
+  \node at(1.65,-2.01){共用一个标号};
+ \else
+  \node[Rust]at(1.65,1.4){$u,\ -u$};\node[Rust]at(1.65,-1.34){$v,\ -v$};
+  \node at(1.65,-2.01){共用两个标号};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\illust{右边虚线切过两条外腿。上侧只含 $u$，下侧只含 $v$，两侧没有共享标号。内部的两条线彼此独立，弯曲只为便于辨认。}
+\end{minipage}\end{center}
+
+这套算例解释了研究全息码时为何要逐项核对几何条件。若从割面向两边展开，沿途每一块都能把朝向割面的腿等距地送往外面，那么割面上各根最大纠缠线的 Schmidt 系数在两边都得以保留，最小割上界就会取等号。在右图，从虚线的两根断腿向下面展开时，两块各还需要用到同一对内部腿。不能把这两条腿同时当成两块的独立输出。在这道割上，等距展开已经失败。HaPPY 码中的结论有相应的网络和区域假设\cite{HaPPY}。仅说每块完美还不够。
+
+开网格中，局部加法使公共边失去一个方向标号，总价格没变。这里两次置换的复合把一个割上的两个共享标号全消掉，另一批割的几何价格却仍会全部相同。要判断一种具体信息能否恢复，必须先指出它横跨的是哪一道割。

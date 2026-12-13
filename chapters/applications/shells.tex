@@ -2,7 +2,7 @@
 
 \subsection{让一次序多走几级，另一次序少走几级}
 
-写 $D(U)=\#\{I:h(I)\le U\}$，$U<0$ 时为零。先用 $0<h,h'\le H$ 的场作第一根线的标号。起点 $\beta$ 和终点 $\alpha$ 则可取能量不超过 $E$ 的任意占据态。固定 $m,h,h'$，从式~\eqref{eq:wick-delta} 取
+写 $D_{\le}(U)=\#\{I:h(I)\le U\}$，$U<0$ 时为零。先用 $0<h,h'\le H$ 的场作第一根线的标号。起点 $\beta$ 和终点 $\alpha$ 则可取能量不超过 $E$ 的任意占据态。固定 $m,h,h'$，从式~\eqref{eq:wick-delta} 取
 \[
                   [z^{-s-1}w^s],\qquad s\in\Z .
 \]
@@ -27,24 +27,24 @@ $(-1)^j\binom Lj z^{L-j} w^j$，尚需从两个场中取出的幂次就是
  \underbrace{u_j (A_{I,j})_{\alpha\gamma}}_{\text{只看 }I,\alpha}
  \ \underbrace{(B_{J,j})_{\gamma\beta}}_{\text{只看 }J,\beta} .
 \]
-第二种次序换成 $u_j(B_{J,j})_{\alpha\gamma}$ 与 $(A_{I,j})_{\gamma\beta}$，再乘 $-(-1)^{m^2}$。这就是式~\eqref{eq:small-cross} 的大字母版本。按各自的割，至多要 $(L+1)D(E+H\pm s)$ 个秩标号。
+第二种次序换成 $u_j(B_{J,j})_{\alpha\gamma}$ 与 $(A_{I,j})_{\gamma\beta}$，再乘 $-(-1)^{m^2}$。这就是式~\eqref{eq:small-cross} 的大字母版本。按各自的割，至多要 $(L+1)D_{\le}(E+H\pm s)$ 个秩标号。
 
 把这个块以外的位置补零，再对 $m,h,h'$ 相加。由于 $m\le 2H$，两种能量各只有至多 $\lfloor 2H\rfloor$ 种，$L+1\le2H$，用 $(2H+1)^4$ 作所有这些因子的共同上界就够了。最后在 $I$ 一侧用 $C^{-1}$，每道割上都只是行或列的线性变换，不会增加秩。于是得到
 
 \begin{prop}[整数交叉的一个有限界]\label{prop:integral-cross}
-取 $H,E\ge1$，可以把维数为 $D(H)-1$ 与 $D(E)$ 的两根交叉单位线精确地分成两项。对每个整数 $s$，两项按各自分组的秩上界为
+取 $H,E\ge1$，可以把维数为 $D_{\le}(H)-1$ 与 $D_{\le}(E)$ 的两根交叉单位线精确地分成两项。对每个整数 $s$，两项按各自分组的秩上界为
 \begin{equation}\label{eq:fermi-bound}
-              R_\pm\le(2H+1)^4D(E+H\pm s).
+              R_\pm\le(2H+1)^4D_{\le}(E+H\pm s).
 \end{equation}
 连秩分解的因子也可取整数。第一根线少一个标号，是因为造场时没有用空集。
 \end{prop}
 
 \subsection{固定进出能量能再省多少}
 
-举一个数值例子。设两根线各传 $64$ 比特，想用刚才的办法。$(2H+1)^4$ 虽然在取指数时无关紧要，在固定尺寸时却不能略去。一个改进是只选同一层的标号\cite{Pokutta}。记 $p(H)=\#\{I:h(I)=H\}$，以下 $H>0,E\ge0$ 均为整数。仍取任意整数 $s$。我们逐步说明为什么能把两道上界分别降至
+举一个数值例子。设两根线各传 $64$ 比特，想用刚才的办法。$(2H+1)^4$ 虽然在取指数时无关紧要，在固定尺寸时却不能略去。一个改进是只选同一层的标号\cite{Pokutta}。记 $D_{=}(H)=\#\{I:h(I)=H\}$，以下 $H>0,E\ge0$ 均为整数。仍取任意整数 $s$。我们逐步说明为什么能把两道上界分别降至
 \begin{equation}\label{eq:exact-shell}
-       D(E+H+s),\qquad D(E+H-s)
-       \quad\text{而两根线的维数取 }p(H),p(E).
+       D_{\le}(E+H+s),\qquad D_{\le}(E+H-s)
+       \quad\text{而两根线的维数取 }D_{=}(H),p(E).
 \end{equation}
 
 \stephead{只在一侧先固定}
@@ -58,11 +58,22 @@ $(-1)^j\binom Lj z^{L-j} w^j$，尚需从两个场中取出的幂次就是
 \stephead{再在另一侧固定}
 $C$ 在所有非空整数能层 $1,\ldots,H$ 上仍有整数逆，因为每个偶数大小的块都保留了完整的下三角消元过程。刚才得到的是这张 $C$ 的若干完整列。先左乘整张逆，得到单位阵的相应列，最后才把行也选到能量 $H$。式~\eqref{eq:exact-shell} 得证。若一开始把两边都删到 $H$，前一节的 $-5$ 就会出现。
 
+\begin{ex}[先选列，为什么行不能跟着一起删]
+取 $H=4$。正整数能量至多为四的非空集合，依次是
+$\{0,1\},\{0,2\},\{0,3\},\{1,2\}$，能量分别为 $2,3,4,4$。先保留末两列。按式~\eqref{eq:wick-delta} 算表，再左乘完整逆的末两行，得到
+\[
+ \begin{pmatrix}3&3&1&0\\1&1&0&1\end{pmatrix}
+ \begin{pmatrix}3&1\\-9&-3\\19&6\\6&3\end{pmatrix}
+ =\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+比如第一格是 $3\cdot3-3\cdot9+19=1$。若事先把右边长表的头两行也删去，剩下的二阶行列式为 $19\cdot3-6^2=21$，在模三时甚至不可逆。在 $H=3$ 的例子中只删掉一行就会剩下 $-5$。两个例子中，删掉的都是整数消元要借用的低能行。
+\end{ex}
+
 \lead{复算 $64$ 比特}
-把能量加倍，选模式 $i$ 就在总数上加奇数 $2i+1$。从 $b_0=1$，其余 $b_j=0$ 开始。每来一个正奇数 $q$，从最高截止\emph{倒着}更新 $b_j\leftarrow b_j+b_{j-q}$，$j$ 直到 $q$ 为止。前一项对应不选，后一项对应选。倒着走保证后者尚未被本轮更新，所以不会把同一个模式选两次。最后 $p(H)=b_{2H}$，$D(H)=\sum_{j\le2H}b_j$。算得
+把能量加倍，选模式 $i$ 就在总数上加奇数 $2i+1$。从 $b_0=1$，其余 $b_j=0$ 开始。每来一个正奇数 $q$，从最高截止\emph{倒着}更新 $b_j\leftarrow b_j+b_{j-q}$，$j$ 直到 $q$ 为止。前一项对应不选，后一项对应选。倒着走保证后者尚未被本轮更新，所以不会把同一个模式选两次。最后 $D_{=}(H)=b_{2H}$，$D_{\le}(H)=\sum_{j\le2H}b_j$。算得
 \[
   \begin{array}{c|r|r|c}
-    H&p(H)&D(H)&\log_2 D(H)/\sqrt H\\ \hline
+    H&D_{=}(H)&D_{\le}(H)&\log_2 D_{\le}(H)/\sqrt H\\ \hline
     2&1&4&1.414\\
     4&2&9&1.585\\
     8&5&33&1.783\\
@@ -71,14 +82,14 @@ $C$ 在所有非空整数能层 $1,\ldots,H$ 上仍有整数逆，因为每个�
     256&8\,304\,924\,928&302\,382\,627\,362&2.384
   \end{array}
 \]
-第一个使 $p(H)\ge 2^{64}$ 的整数是 $803$。取 $H=E=803$，$s=0$，各留前 $2^{64}$ 个标号，每道秩至多 $D(1606)$，其对数约 $100.459$ 比特。若把 $2^{64}$ 对标号直接合并，单路要 $128$ 比特。这里比较的是两张分解表的秩和单路的秩，生成表的时间、储存整数的位数以及通过率都要另算。
+第一个使 $D_{=}(H)\ge 2^{64}$ 的整数是 $803$。取 $H=E=803$，$s=0$，各留前 $2^{64}$ 个标号，每道秩至多 $D_{\le}(1606)$，其对数约 $100.459$ 比特。若把 $2^{64}$ 对标号直接合并，单路要 $128$ 比特。这里比较的是两张分解表的秩和单路的秩，生成表的时间、储存整数的位数以及通过率都要另算。
 
 \section{为什么是平方相加}\label{sec:fermi-entropy}
 
-选择有限模式可以逐一数出 $D(H)$，但还看不清两根线不等长时应怎样分配。我们要证明
+选择有限模式可以逐一数出 $D_{\le}(H)$，但还看不清两根线不等长时应怎样分配。我们要证明
 \begin{equation}\label{eq:fermi-entropy}
-    \log_2D(H)\sim c\sqrt H,\qquad
-    c=\frac{2\sqrt A}{\ln2},\qquad
+    \log_2D_{\le}(H)\sim c_{\rm F}\sqrt H,\qquad
+    c_{\rm F}=\frac{2\sqrt A}{\ln2},\qquad
     A=\int_0^\infty\ln(1+e^{-x})\,\dd x .
 \end{equation}
 这里 $f\sim g$ 表示比值趋于一。上式左边是允许的全部微观态数的对数。要把它算出来，先让能量有一点涨落，最后再把它压回规定的窗口。
@@ -118,7 +129,7 @@ $C\lambda e^{-B/2}/(1-e^{-\lambda/2})$。当 $0<\lambda\le1$ 时，分母至少�
 
 对任何 $\lambda>0$，能量不超过 $H$ 的每张表至少给 $e^{-\lambda H}$，所以
 \[
-    \ln D(H)\le \lambda H+\ln\mathcal Z(\lambda).
+    \ln D_{\le}(H)\le \lambda H+\ln\mathcal Z(\lambda).
 \]
 把 $\ln\mathcal Z$ 的首项 $A/\lambda$ 代入，让两项一样大，取 $\lambda=\sqrt{A/H}$，得到上界 $(2\sqrt A+o(1))\sqrt H$。
 
@@ -129,7 +140,7 @@ $C\lambda e^{-B/2}/(1-e^{-\lambda/2})$。当 $0<\lambda\le1$ 时，分母至少�
 \]
 窗口内每一态的概率又不超过 $e^{-\lambda(1-2\eps)H}/\mathcal Z$。用总概率除以单态概率上界，
 \[
- D(H)\ge(1-o(1))\mathcal Z(\lambda)e^{\lambda(1-2\eps)H}.
+ D_{\le}(H)\ge(1-o(1))\mathcal Z(\lambda)e^{\lambda(1-2\eps)H}.
 \]
 取自然对数再除以 $\sqrt H$，下极限至少
 $\sqrt A(\sqrt{1-\eps}+(1-2\eps)/\sqrt{1-\eps})$。先取完 $H$ 的极限，再令 $\eps\downarrow0$，即与上界相合。最后除以 $\ln2$ 得式~\eqref{eq:fermi-entropy}。
@@ -138,12 +149,12 @@ $\sqrt A(\sqrt{1-\eps}+(1-2\eps)/\sqrt{1-\eps})$。先取完 $H$ 的极限，再
 
 两根单位线要容纳 $nt$ 和 $nu$ 比特。刚才证明，一根线要增加一倍比特，能量预算需增到四倍。因此取
 \[
- H=(nt/c)^2,\qquad E=(nu/c)^2,\qquad
- s=\lfloor \xi n^2/c^2\rfloor,\qquad |\xi|<t^2+u^2 .
+ H=(nt/c_{\rm F})^2,\qquad E=(nu/c_{\rm F})^2,\qquad
+ s=\lfloor \xi n^2/c_{\rm F}^2\rfloor,\qquad |\xi|<t^2+u^2 .
 \]
-两根线的实际标号数为 $D(H)-1,D(E)$，取对数分别是 $nt+o(n),nu+o(n)$。在式~\eqref{eq:fermi-bound} 中，多项式因子取对数只给 $O(\ln n)$。而两个中间能量是
+两根线的实际标号数为 $D_{\le}(H)-1,D_{\le}(E)$，取对数分别是 $nt+o(n),nu+o(n)$。在式~\eqref{eq:fermi-bound} 中，多项式因子取对数只给 $O(\ln n)$。而两个中间能量是
 \[
-        E+H\pm s=\frac{n^2}{c^2}(t^2+u^2\pm\xi)+O(1).
+        E+H\pm s=\frac{n^2}{c_{\rm F}^2}(t^2+u^2\pm\xi)+O(1).
 \]
 它们都趋于正无穷，再用一次态数估计就得到
 \begin{equation}\label{eq:fermi-shift}

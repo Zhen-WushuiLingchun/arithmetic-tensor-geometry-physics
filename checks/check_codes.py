@@ -32,16 +32,6 @@ def rank2(rows):
     return len(pivots)
 
 
-def components(vertices,edges,mask):
-    # Does not use a rank or generator matrix
-    labels = list(range(vertices))
-    for a,b in select(edges,mask):
-        if labels[a] != labels[b]:
-            old,new = labels[a],labels[b]
-            labels = [new if x==old else x for x in labels]
-    return len(set(labels))
-
-
 def torus():
     n = 3
     tag = lambda x,y: x%n+n*(y%n)
@@ -67,7 +57,17 @@ def torus():
     grads = {sum((1<<i)*((v&e).bit_count()%2) for i,e in enumerate(cols))
              for v in range(512)}
     assert grads=={v for v in flat if all((v&c).bit_count()%2==0 for c in cycles)}
-    # Exhaustive masks tested with an incremental union-find independent of elimination
+    # Trace out the complement of a horizontal winding, using the amplitudes
+    # directly, to test both a sector and the coherent sum of two sectors.
+    row = cycles[0]
+    for support, expected in [(grads,4), ([v for v in flat if not (v&cycles[1]).bit_count()%2],8)]:
+        partial = {}
+        for v in support:
+            partial.setdefault(v&~row,[]).append(v&row)
+        rho = Counter((i,j) for states in partial.values() for i,j in product(states, repeat=2))
+        assert len(rho)==expected and all(i==j and c*expected==len(support)
+                                          for (i,j),c in rho.items())
+    # Exhaustive masks tested with incremental connected components independent of elimination
     comps=[0]*(full+1)
     rank = [rank2(select(cols,S)) for S in range(full+1)]
     def branch(i,m,parts):
@@ -84,7 +84,7 @@ def torus():
     hist = Counter(rank[s]+rank[full^s]-8 for s in range(full+1))
     # A noncontractible cycle is one connected row, not a plaquette boundary
     assert rank[cycles[0]]+rank[full^cycles[0]]-8 == 2
-    print("08a  3x3 torus, 4 sectors x 256 words, all",full+1,"cuts",sorted(hist.items()))
+    print("08a  3x3 torus, 4 sectors x 256 words, row entropy 2 -> 3, all",full+1,"cuts",sorted(hist.items()))
 
 
 def plane(x,y):
@@ -184,7 +184,7 @@ def lift():
         direct=8/mp.pi*(u*mp.atan(h/u)-mp.atan(h))
         assert abs(val-direct)<mp.mpf("1e-28")
         approx=4*h**3/(3*mp.pi)
-        assert (1-2*h*h)*approx <= val <= approx
+        assert (1-3*h*h/5)*approx <= val <= approx
         print("08d ",float(h),float(val),float(val/h**3))
 
 

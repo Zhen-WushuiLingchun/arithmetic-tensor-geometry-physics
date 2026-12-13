@@ -102,4 +102,13 @@ theorem signed_inverse :
     (!![1, 2; -2, -5] : Matrix (Fin 2) (Fin 2) ℤ) *
           !![5, 2; -2, -1] = 1 := by decide
 
+/-- The integer left inverse at H = 4 uses two lower levels. -/
+theorem shell_four :
+    (!![3,3,1,0; 1,1,0,1] : Matrix (Fin 2) (Fin 4) ℤ) *
+      !![3,1; -9,-3; 19,6; 6,3] = 1 ∧
+      (!![19,6; 6,3] : Matrix (Fin 2) (Fin 2) ℤ).det = 21 := by
+  constructor
+  · decide
+  · norm_num [Matrix.det_fin_two]
+
 end ATGNotes.Shell
