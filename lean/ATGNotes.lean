@@ -40,3 +40,6 @@ public import ATGNotes.Boson
 public import ATGNotes.Modular
 public import ATGNotes.ThermalTrace
 public import ATGNotes.SunsetOrbit
+public import ATGNotes.Boundaries
+public import ATGNotes.Sunrise
+public import ATGNotes.Franel
