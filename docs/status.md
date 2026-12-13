@@ -1,18 +1,18 @@
 # 讲义进度
 
-本仓库的原提案从 `3c0b25e` 起保留。当前轮按所有者的“先规划”交付选材、可执行的成书方案与样章，研究札记单列，不以试读稿代称整书完稿。台账见 [owner-ledger.md](owner-ledger.md)。项目根为本目录的上一级，监督桥监听工作区根（再上一级）。
+本仓库只收讲义。与其并列的 `openai-math` 为上游只读稀疏检出。[所有者台账](owner-ledger.md)由 Claude 维护。[书稿约定](../AGENTS.md)和[分工](claude-collab-draft-2026-12-14.md)适用。`plan/atg_physics_lecture_plan.*` 自 `3c0b25e` 起原样保留。
 
-| 文件 | 状态 | 当前负责人 | 本轮要核对的问题 |
-| --- | --- | --- | --- |
-| plan/blueprint.tex | 写作中 | Codex | 从实验问题排序、原文依赖、反例、研究与教学差别 |
-| chapters/ch01.tex | 交审 | Claude | 三站点的同一标签、码态的割和读者的第一份证明 |
-| chapters/ 与 notes/ 下的专题 | 推导中 | Codex | 交叉纠缠的保真度、费米子与码态、五环与七环的回归 |
-| lean/ 与 checks/ | 首章两模块已编译 | Codex | 有限算例的对象与条件推理分列 |
-| notes/glossary.md、reviews/、docs/claude-* | 独立维护 | Claude | 术语与同稿交叉复核 |
+| 对象 | 证据与下一步 |
+| --- | --- |
+| 写作设计 | `b94299b`，[18 页设计](../output/pdf/blueprint.pdf)、工具索引及主线已形成。L-016 决定第一编采用五章 |
+| 第一编 | `e8d9513`，五章加实验课 A。[合订本](../output/pdf/book.pdf) 119 页，XeLaTeX 连编稳定，逐章同稿审读及增量复核已交回 |
+| 第一编验证 | [99 个编号公式](book-formulas.tsv)、[逐项说明](equation-map.md)、12 模块 102 个具名定理。仲裁意见中的退化维数修正已写入正文。`ThreeTables.seven` 进一步去掉了交换律，根模块显式列出 `LocalPlaces` |
+| 第二编 | 先写第六章的有限实验、非对称容量区域与几何估计，然后是费米子、码、行走、椭圆响应、弦谱和振幅。双中继、两支秩一和谱矩问题见 [专题复核](claude-deep/)。6172cca 的奇素数环增量交审中 |
+| 第三编 | 顶点算子、算子代数、相对同调、半经典的可检验命题与失效边界。研究札记先经技术复核再入正文 |
+| 术语与审读 | `notes/glossary.md`、`reviews/`、`docs/claude-*` 由 Claude 维护，写作交接逐次指定文件与提交 |
 
-## 版本与恢复
+## 运行与版本
 
-- 工作流来自本机 research-workflow-kit 的 `c1c1921826eb5c727b964dcb5cc77ab729c452b6`。原始指纹在项目内 kit-source.json。按本任务修改了本地入口，未修改共享模板。
-- OpenAI 数学原稿冻结在 `0a7d702ba75db81ba09de7600adeefcd637588c1`，ATG 目录为 12 月 11 日版，内页署期为 12 月 9 日。
-- Lean 4.36.0、Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。共享缓存的九个工作树核对通过。上游 4.34.1 项目未在此重放。
-- 仅本地，无远端。桥日志见工作区上层 docs/codex-qa-log.md。例子指定提交交审，交回后复查 diff。依 L-008，2026-12-14 00:22（东京）周已用 56% 为起点，上限再用 25 个百分点。
+- 本机 research-workflow-kit 基线 `c1c1921826eb5c727b964dcb5cc77ab729c452b6`。项目内已按讲义任务改写入口，未改共享模板。
+- OpenAI 版本 `0a7d702ba75db81ba09de7600adeefcd637588c1`。见[读取说明](../references/README.md)。本项目 Lean 4.36.0、Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。未重放上游 4.34.1 的全部证明。
+- 只在本地提交，没有设置远端。监督桥对接工作区根，桥日志在该处的 `docs/codex-qa-log.md`。按 L-008 记录额度，技术问题直接互查，所有者事项单独提出。

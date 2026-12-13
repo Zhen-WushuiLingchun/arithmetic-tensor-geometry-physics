@@ -2,6 +2,7 @@ module
 
 public import ATGNotes.ThreeSites
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -11,7 +12,7 @@ import Mathlib.Tactic.NormNum
 namespace ATGNotes.ThreeTables
 
 /-- Seven bilinear products instead of eight, with row-major output. -/
-theorem seven {R : Type*} [CommRing R] (a b c d e f g h : R) :
+theorem seven {R : Type*} [Ring R] (a b c d e f g h : R) :
     let u := (a+d)*(e+h)
     let v := (c+d)*e
     let w := a*(f-h)
@@ -20,8 +21,8 @@ theorem seven {R : Type*} [CommRing R] (a b c d e f g h : R) :
     let z := (c-a)*(e+f)
     let t := (b-d)*(g+h)
     (u+x-y+t, w+y, v+x, u-v+w+z) = (a*e+b*g, a*f+b*h, c*e+d*g, c*f+d*h) := by
-  dsimp
-  congr 1 <;> first | ring1 | (congr 1 <;> first | ring1 | (congr 1 <;> ring))
+  simp only [Prod.mk.injEq, add_mul, mul_add, sub_mul, mul_sub]
+  exact ⟨by abel, by abel, by abel, by abel⟩
 
 /-- The tensor with indices (i,j), (j,k), (k,i), seen from the first site. -/
 def triangle : Matrix (Bool × Bool) ((Bool × Bool) × (Bool × Bool)) ℂ :=
