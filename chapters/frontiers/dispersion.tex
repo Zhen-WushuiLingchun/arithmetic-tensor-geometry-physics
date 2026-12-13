@@ -1,0 +1,106 @@
+\section{把割拼回去需要哪些资料}\label{sec:reconstruction}
+
+常系数线性组合已经失败。换一种问法，如果手里有\emph{整个能区}上的割，准许再作一次积分，能不能求完整的图？在这个收敛的二维例子里可以。结果是通常的色散关系\cite[式 (10.8)、(10.10)、(10.14)]{Sunrise}。该文取 $z=-t$，这里的 $S(t)$ 等于该文 $16S^{(0)}(2,-t)$。例如在 $t=1$ 处，原来的 $\pi^2/64$ 要乘十六。
+
+\begin{prop}[日出图的色散关系]\label{prop:dispersion}
+记 $f(s)=8\pi\Phi_3(s)$，在割平面 $t\notin[9,\infty)$ 上，
+\begin{equation}\label{eq:dispersion}
+           S(t)=\int_9^\infty \frac{f(s)}{s-t}\dd s .
+\end{equation}
+若 $t>9$，以 $S_\pm(t)$ 表示从上、下半平面取的极限，则
+\begin{equation}\label{eq:jump}
+     S_+(t)-S_-(t)=2\pi\ii f(t),\qquad
+     \operatorname{Im} S_+(t)=8\pi^2\Phi_3(t).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+先取 $t<9$。式~\eqref{eq:sunrise-simplex} 除以 $XYZ$ 后只需要求
+\[
+          s=\frac1X+\frac1Y+\frac1Z
+      \quad\text{在测度}\quad \frac{\dd X\,\dd Y}{XYZ}
+      \quad\text{下的分布。}
+\]
+先把一、二两粒子放在一起。写 $X=rc,\ Y=r(1-c),\ Z=1-r$，其中 $r,c\in(0,1)$。行列式绝对值为 $r$，故
+\[
+ \frac{\dd X\,\dd Y}{XYZ}=
+     \frac{\dd r}{r(1-r)}\,\frac{\dd c}{c(1-c)},\qquad
+ u=\frac1{c(1-c)},\qquad s=\frac ur+\frac1{1-r}.
+\]
+现在要数两次根。
+
+第一次，$u\ge4$。每个 $u>4$ 对应两个 $c$，且 $|\dd u/\dd c|=u^2|1-2c|=u\sqrt{u(u-4)}$。合计给 $2\dd u/\sqrt{u(u-4)}$。
+
+第二次，固定 $u$。函数 $s(r)$ 在 $r=\sqrt u/(1+\sqrt u)$ 处达到最小值 $(\sqrt u+1)^2$，在两端趋于无穷。两个根满足
+\[
+               sr^2-(s+u-1)r+u=0 .
+\]
+对 $r$ 的偏导 $2sr-(s+u-1)$ 在根上等于正负根号下的判别式，即 $\pm\sqrt{(s-u-1)^2-4u}$。对 $s$ 的偏导是 $-r(1-r)$，所以隐式求导后 $\dd r/[r(1-r)]$ 的两个贡献合为 $2\dd s/\sqrt{\lambda(s,u,1)}$。这里两次换元都按测度取绝对值，下降的一支也给正号。
+
+非负被积函数允许交换次序。$u\ge4$ 与 $s\ge(\sqrt u+1)^2$ 合起来正是 $s\ge9$ 且 $4\le u\le(\sqrt s-1)^2$。故所需密度为
+\[
+      4\int_4^{(\sqrt s-1)^2}
+                 \frac{\dd u}{\sqrt{u(u-4)\lambda(s,u,1)}}
+        =8\pi\Phi_3(s).
+\]
+最后一步用了式~\eqref{eq:sunrise-cut}。这就从参数积分中重新导出了相空间。在 $t=0$ 处积分收敛，故 $\int_9^\infty f(s)\dd s/s<\infty$。$t$ 取割面内任一紧集时，$s/|s-t|$ 一致有界，右端在其上解析，式~\eqref{eq:dispersion} 因而延拓到整个割平面。
+
+最后取割上 $t>9$ 和 $\epsilon>0$。上方的虚部为
+\[
+  \operatorname{Im} S(t+\ii\epsilon)
+         =\int_9^\infty
+             \frac{\epsilon f(s)}{(s-t)^2+\epsilon^2}\dd s .
+\]
+取 $0<\delta<t-9$。在对称区间 $|s-t|<\delta$ 内，常数 $f(t)$ 给 $2 f(t)\arctan(\delta/\epsilon)$，极限是 $\pi f(t)$。由于 $f$ 在这里可微，差 $f(s)-f(t)$ 至多为常数乘 $|s-t|$，误差由常数乘 $\epsilon\ln(1+\delta^2/\epsilon^2)$ 控制，趋于零。区间外用 $f(s)/s$ 控制并取极限，贡献也是零。
+
+实部的核是 $(s-t)/[(s-t)^2+\epsilon^2]$。对称区间内的常数项按奇性消失，差项有一致常数界，区间外再用前面的可积控制，故实部也有极限。下方的结果与上方共轭，相减即得式~\eqref{eq:jump}。
+\end{proof}
+
+\begin{ex}[在同一点做三次检查]
+令 $t=16$。用第十章的相空间得 $\operatorname{Im} S_+(16)\simeq3.69659607$。从 $t=1$ 的初值出发，沿上半平面用式~\eqref{eq:sunrise-force} 逐段延拓，得
+\[
+   \begin{aligned}
+   S_+(16)&\simeq 0.99440780+3.69659607\,\ii,\\
+   S'_+(16)&\simeq-0.19745860-0.17465400\,\ii.
+   \end{aligned}
+\]
+第三次可以直接作色散积分。为避开 $s=t$，取从九向右下方略偏的射线。沿途 $f$ 用 $8K(m)/D$ 从正实轴延拓。也可以只在实轴上做，先挖去一个对称小区间内的常数项再积分，虚部单独加回去。小数只检验符号与因子，等式已由两次换元和端点估计给出。
+\end{ex}
+
+\stephead{数值积分的射线能转多远}
+这里给一个足够用的范围。对 $s=9+r e^{-\ii\alpha}$，$r>0$，让 $\alpha$ 从零增至 $0.6$ 弧度。取 $\operatorname{Re} w>0$ 的 $w=\sqrt{s}$，则 $-\alpha/2\le\arg w\le0$，$w+1,w+3$ 的辐角也在其中。由 $w-1=(s-1)/(w+1)$ 知 $-\alpha\le\arg(w-1)\le0$。故 $1-m=16w/[(w-1)^3(w+3)]$ 的连续辐角在 $[-\alpha/2,7\alpha/2]$ 内，离负实轴还有正角度。$K$ 的根号中是
+$\cos^2\theta+(1-m)\sin^2\theta$，取连续的主支即可。对辐角差不超过 $2.1$ 的两个向量，向角平分线投影可知和的模至少为两模之和乘 $\cos(1.05)$。从而在大圆弧上 $K=O(|1-m|^{-1/2})=O(|s|^{3/4})$，$f(s)=O(|s|^{-1/4})$。乘上核再乘弧长，贡献仍趋于零。于是 $t$ 在上半平面时可先将积分射线向下转，再让 $t$ 贴近割线。计算时取 $\alpha=0.58$。
+
+\subsection{换一个地方找回负六}
+
+还可以从色散式独立检查边界源。这样做的好处是，刚才在参数平面分散到六处的数，现在集中在一个高能端点。取 $t<9$，记 $C(s,t)=1/(s-t)$。直接求导得
+\[
+ (\mathcal D_t-\mathcal D_s)C=
+ \frac{2(P(t)-P(s))+(s-t)(P'(t)+P'(s))-(s-t)^3}{(s-t)^3}=0 .
+\]
+用 $P(s)=P(t)+P'(t)(s-t)+\half P''(t)(s-t)^2+(s-t)^3$ 展开，常数、一次、二次、三次项分别抵消。将 $\mathcal D_t$ 移入式~\eqref{eq:dispersion}，在有限区间上对 $s$ 分部积分两次，余下的体积分含有 $\mathcal D_s f=0$。于是
+\begin{equation}\label{eq:disp-flux}
+       \mathcal D_t S=
+         \left[P(s)\big(f\,\partial_s C-f' C\big)\right]_{9+}^{\infty}.
+\end{equation}
+这里移入导数仍可用 $f(s)/s$ 控制。在 $9+$ 处，$m=0$，$K$ 的幂级数给出有限函数和有限导数，又有 $P(9)=0$，所以贡献为零。
+
+在上端，别把两项分开取极限。写 $g(s)=s f(s)$，合并为
+\[
+   -P(s)\left(\frac{g'}{s(s-t)}
+                      +\frac{t g}{s^2(s-t)^2}\right).
+\]
+代入 $g=8sK(m)/D$，用本章的 $v,l$，但取 $w=\sqrt s$，得
+\[
+   s g'=\frac{8s}D\big((1-sl)K+s v K'\big),\quad
+   1-sl=-\frac3{(w-1)(w+3)},\quad
+   \frac{s v}{1-m}=\frac{3(w+1)^2}{2(w-1)(w+3)} .
+\]
+现在 $s/D\to1$，$1-m=16w/D^2$ 与 $w^{-3}$ 同阶。由积分定义 $K\le\pi/(2\sqrt{1-m})$，故 $(1-sl)K\to0$，也给 $g/s\to0$。而 $E(m)$ 的被积函数有界，趋于 $\cos\theta$，故 $E(m)\to1$。第一编式~(\fromfirst{eq:elliptic-deriv}{5.5}) 给
+\[
+ (1-m)K'=\frac{E-(1-m)K}{2m}\longrightarrow\frac12 .
+\]
+因此 $s g'\to 8\cdot(3/2)\cdot(1/2)=6$。式~\eqref{eq:disp-flux} 的上端只剩 $-6$。两种边界的算法吻合。
+
+\stephead{一项读数和一整条谱}
+在某一能量测割，只固定了完整图的虚部。把各个能量的割全测出来，再加上本题已经证明的不需减除的色散表示，实部也可以恢复。若积分在高能发散，一个加在答案上的实多项式也不会改变割。那时还须给出减除条件来确定它的系数。这个例子里，我们知道完整谱足够，依据是式~\eqref{eq:dispersion} 的直接推导。

@@ -83,6 +83,13 @@ def lattice():
         agm = 1/mp.agm(mp.sqrt((w-3)*(w+1)**3),mp.sqrt(D2))
         assert abs(R-agm) < mp.mpf('1.e-40')
         assert abs(G-float(w*R)) < 4.e-14
+        # Kogan-Gumbs (14), (21) and (36), E_triangle=w²-3, k²=1-m.
+        # Here mpmath.ellipk uses the parameter k².
+        quoted21 = mp.ellipk(1-m)/(mp.pi*mp.sqrt(D2))
+        triangle14 = np.mean(1/(float(w)**2-3-(X-3)))
+        assert abs(triangle14-float(2*quoted21)) < 4.e-14
+        assert abs(2*G-float(2*w*triangle14)) < 1.e-14
+        assert abs(triangle14/float(quoted21)-2) < 5.e-13
         assert abs(np.mean(-1/(float(w)**2-X)**2)-
                    float(mp.diff(lambda s: 1/mp.agm(mp.sqrt((mp.sqrt(s)-3)*(mp.sqrt(s)+1)**3),
                                   mp.sqrt((mp.sqrt(s)-1)**3*(mp.sqrt(s)+3))),w*w)))<4.e-14

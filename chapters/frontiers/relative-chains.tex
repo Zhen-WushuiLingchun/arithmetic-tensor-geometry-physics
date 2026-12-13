@@ -1,0 +1,111 @@
+\section{一条线在什么条件下可以填平}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \foreach \i in {0,1,2}{
+    \begin{scope}[shift={(\i*4.45,0)}]
+    \coordinate (a) at (-1.5,0);\coordinate (b) at (1.5,0);\coordinate(c) at (0,2);
+    \ifnum\i=1\fill[Cloud](a)--(b)--(c)--cycle;\node[Sea] at (0,.65){$f$};\fi
+    \ifnum\i<2
+    \draw[wire,->](a)--(b)node[midway,below]{$e_1$};
+    \draw[wire,->](b)--(c)node[midway,right]{$e_2$};
+    \draw[wire,->](c)--(a)node[midway,left]{$e_3$};
+    \node[above]at(c){$v_3$};
+    \node[left]at(a){$v_1$};\node[right]at(b){$v_2$};
+    \node[dot]at(c){};
+    \else
+    \draw[wire,->](a)..controls(-.7,1.9)and(.6,2.1)..(b);
+    \draw[hot,thick](-1.5,.38)--(-1.5,-.38) (1.5,.38)--(1.5,-.38);
+    \node[above]at(0,1.45){$z$};
+    \node[below]at(-1.5,-.38){$p$};\node[below]at(1.5,-.38){$q$};
+    \fi
+    \node[dot]at(a){};\node[dot]at(b){};
+    \end{scope}
+  }
+\end{tikzpicture}
+\illust{左边只有三条边，中间多了一个面。右边弧线的两端都落在指定集合 $A=\{p,q\}$ 上。}
+\end{minipage}\end{center}
+
+沿一条有方向的边走，终点记为 $+1$，起点记为 $-1$。各条边上可写任意整数，负数表示反向。这样的形式和叫作一条\term{链}。点、边、面分别张成 $C_0,C_1,C_2$。取边界的线性运算记作 $\partial$，下标写输入的维数。图中的边按逆时针方向走。比如 $\partial_1 e_1=v_2-v_1$，所以
+\begin{equation}\label{eq:triangle-chain}
+ \partial_1\begin{pmatrix}a\\b\\c\end{pmatrix}
+   =\begin{pmatrix}c-a\\a-b\\b-c\end{pmatrix},
+ \qquad \partial_2 f=\begin{pmatrix}1\\1\\1\end{pmatrix},
+ \qquad \partial_1\partial_2 f=0.
+\end{equation}
+最后一个等式也适用于有更多面的网格。沿每个面的边界走，各点进入和离开的次数相等，再按面的系数相加即可。对高维有向单形 $[v_0,\ldots,v_j]$，规定删去第 $r$ 个顶点那一面带 $(-1)^r$ 号。若删去 $r<s$ 两点，先删 $r$ 得 $(-1)^{r+s-1}$，先删 $s$ 得 $(-1)^{s+r}$。逐对相消也给 $\partial_{j-1}\partial_j=0$。
+
+\stephead{闭合和能填平是两个条件}
+闭合只管 $\partial_j z=0$。有一条高一维的链 $b$ 使 $z=\partial_{j+1}b$，才叫能填平。我们把相差一个边界的闭链当成同一个，得到\term{同调群}
+\begin{equation}\label{eq:homology}
+      H_j(X;R)=
+        \frac{\ker(\partial_j:C_j\to C_{j-1})}
+             {\im(\partial_{j+1}:C_{j+1}\to C_j)} .
+\end{equation}
+$X$ 是准许使用的空间，$R$ 是填写系数的地方。这里只需整数、分数和模 $d$ 的整数。分母是分子的子群，商的意义是只记住差别能否被填平。三条边闭合要求 $a=b=c$。左图没有面，故 $H_1$ 就是 $R$。中图准许填上 $af$，故 $H_1=0$。
+
+用导线上的场检验这个结论。给三条有向边各指派一个实数 $u_i$，表示沿边的积分。若它们来自三点的电势差，绕行一周的和必须为零。反之，给 $v_1$ 指派电势零，给 $v_2,v_3$ 依次指派 $u_1,u_1+u_2$，当且仅当总和为零时，最后一段也算对了。薄膜上的无旋度延拓通过 Stokes 公式强迫这个和为零。导线上本来可以有的一个自由度就这样消失了。
+
+\subsection{一个回路绕两次才是边界}
+
+把一张圆盘的边缘上相对的点粘在一起。先把两端相对的一条直径的端点标成同一个点。沿边缘的上半圈从一个端点走到另一个端点，得到一个圈 $e$。接着走下半圈，经过相对点的粘合，走的又是同一个方向的 $e$。这给出实射影平面的一种分块\cite[例 2.42]{Hatcher}。整个面 $f$ 的边界为 $2e$，而 $e$ 的首尾相合。于是链群和矩阵只有
+\begin{equation}\label{eq:double-edge}
+             R \xrightarrow{\ [2]\ } R \xrightarrow{\ [0]\ } R .
+\end{equation}
+
+取整数时，$H_1=\Z/2\Z$。单独一个 $e$ 填不平，两个 $e$ 可以。像这样非零、乘上某个非零整数变成零的类，叫作\term{挠元}。取有理数时，$f/2$ 也能用，$H_1$ 就变成零。再往高一维看，整数上 $2b=0$ 只允许 $b=0$，所以 $H_2=0$。把原矩阵先模二，$[2]$ 成了零，整张面都闭合了，$H_2=\FF_2$。若先取整数核，再将核里的元素模二，只能得到零。两步不能随意颠倒。
+
+\begin{ex}[从四个能级里取出一个量子比特]\label{ex:double-code}
+第八章的面检查只关心边上标签的和。把标签换成 $\Z/d\Z$，沿某条边走两次，它就贡献两次。在一个 $d$ 能级寄存器上取
+\[
+    X\ket j=\ket{j+1},\qquad Z\ket j=\exp(2\pi\ii j/d)\ket j .
+\]
+首尾相合，顶点处无净流出。面给出唯一的限制 $Z^2=1$，这里指在保留子空间上等于恒等算符。故 $\ket j$ 被保留的充要条件是 $2j=0\pmod d$。$d=3$ 只有 $\ket0$，$d=4$ 则有 $\ket0,\ket2$。$X^2$ 交换后两者，$Z$ 在这对基上分别给 $+1,-1$，而且 $ZX^2=-X^2Z$。我们有了一对逻辑 Pauli 算符。
+
+这里测的是边上的赋值能否通过面检查，严格地说用的是转置矩阵的核，再除去顶点的作用，称为一阶\term{上同调}。在这个一行一列的例子里矩阵与其转置相同，顶点作用又为零，故答案由 $2j=0$ 给出。一般的网格必须区分回路与测回路的赋值。这里只用一个寄存器，局部扰动就能改写逻辑态，谈不上保护。把挠元用到更多自由度的例子见文献~\cite[第 4.1.1 节]{Rotors}。
+\end{ex}
+
+这个小例说明为什么第四章反复追问手中究竟有哪一张表。整数矩阵换基时若已除过二，单凭所得的有理空间，不能把那一个比特恢复出来。更不能从实维数为零推出有限系数上的答案也为零。
+
+\subsection{允许端点留在指定集合里}
+
+给定一个子空间 $A\subset X$。可以先用网格想，在 $A$ 内的点、边、面均已列在 $X$ 的清单中。把整个落在 $A$ 中的链当作零，得到
+\[
+    C_j(X,A)=C_j(X)/C_j(A).
+\]
+边界运算仍有意义，因为子空间内的链取完边界仍在子空间中。用这组商代入式~\eqref{eq:homology} 就是\term{相对同调} $H_j(X,A)$。一条相对闭链 $z$ 可以有端点，只要 $\partial z$ 落在 $A$ 上。两条相对闭链代表同一类，指它们之差能写成 $a+\partial b$，其中 $a$ 在 $A$ 上，$b$ 在 $X$ 中。
+
+右图的弧线若就是整个 $X$，$A$ 只有两个端点，则 $z$ 在 $X$ 中没有闭合，在相对意义下却闭合了。它不能被填平，因为没有面，$A$ 中也没有边。为什么要引进这个说法？它让我们能精确回答一个反过来的问题。给出一个相对类，什么时候可以找一条真正的闭路代表它？
+
+\begin{prop}[端点的去留]\label{prop:relative}
+下列各箭头的像等于紧接着的箭头的核。这样的排列叫作\term{正合列}的一段。
+\begin{equation}\label{eq:relative-sequence}
+\begin{aligned}
+  H_2(X,A)&\xrightarrow{\delta} H_1(A)
+  \xrightarrow{i} H_1(X) \xrightarrow{j} H_1(X,A)\\[-1mm]
+  &\xrightarrow{\delta} H_0(A)\xrightarrow{i}H_0(X).
+\end{aligned}
+\end{equation}
+$i$ 把小空间中的链放进大空间，$j$ 准许忽略 $A$ 内的链，$\delta$ 把相对类 $[z]$ 送到 $[\partial z]$。特别地，能找闭路的充要条件是 $\delta[z]=0$。
+\end{prop}
+
+\begin{proof}
+先看最后一种箭头。换代表 $z\mapsto z+a+\partial b$，边界只多出 $\partial a$，这是 $A$ 内的边界，在 $H_{j-1}(A)$ 中为零。故 $\delta$ 定义良好。另两种箭头把边界送到边界，也定义良好。
+
+在 $H_1(A)$ 处，一个闭链 $a$ 到 $X$ 中能填平，恰好表示存在 $b$ 使 $\partial b=a$。于是 $b$ 自己是相对闭链，其边界类为 $[a]$。反过来，任何这样的边界到了 $X$ 中都能填平。相同的论证把维数降一，给出 $H_0(A)$ 处的结论，零维链按约定总是闭的。
+
+在 $H_1(X)$ 处，若闭链 $z$ 在相对群里为零，则 $z=a+\partial b$。取边界得到 $\partial a=0$，故 $[z]$ 是 $[a]$ 送来的。反过来，$A$ 中的闭链在取相对群时都归零。
+
+在 $H_1(X,A)$ 处，若 $[\partial z]=0$，可在 $A$ 中找一条链 $a$ 使 $\partial a=\partial z$。于是 $z-a$ 是真正的闭链，且与原来代表同一个相对类。反过来，真正的闭链送来之后，取边界必得零。
+\end{proof}
+
+这给右图一个简单的检验。端点差 $q-p$ 在两点组成的 $A$ 中填不平，弧线无法改成闭路。若把 $A$ 扩大到包括另一条从 $p$ 走向 $q$ 的边，减掉那条边就行了。
+
+\stephead{积分也要成对记账}
+对分片光滑的链用 Stokes 公式。取 $X$ 上的 $j$ 次微分形式 $\omega$ 和 $A$ 上的 $j-1$ 次形式 $\eta$，要求 $\dd\omega=0$ 且限制到 $A$ 上有 $i^*\omega=\dd\eta$。对相对闭链定义
+\begin{equation}\label{eq:relative-pairing}
+         I(z)=\int_z\omega-\int_{\partial z}\eta .
+\end{equation}
+加上 $\partial b$，第一项多出 $\int_b\dd\omega=0$，第二项不动。加上 $a$，两项分别多出 $\int_a i^*\omega$ 和 $\int_a\dd\eta$，正好抵消。可见 $I$ 只依赖相对类。若 $\omega=\dd\alpha$ 且 $\eta=i^*\alpha-\dd\lambda$，两项相减只剩 $\int_{\partial\partial z}\lambda=0$。在一维，取 $\omega=\dd f$、$\eta=f|_A$，读到的就是微积分基本定理。
+
+现在要留心的是，只给出 $\omega=\dd\alpha$，却仍令 $\eta=0$，所得积分可能不消失。接下来要算的 $-6$ 就出在这里。

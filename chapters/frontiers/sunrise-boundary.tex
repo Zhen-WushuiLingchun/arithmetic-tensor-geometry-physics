@@ -1,0 +1,202 @@
+\section{齐次方程为什么会多出一个常数}\label{sec:flux}
+
+\subsection{先从没有边界的情形猜出方程}
+
+第十章给出两个不同的周期。既然 $K$ 满足二阶方程，先换自变量，看看这个方程在实验室坐标里是什么样。记
+\[
+  P(t)=t(t-1)(t-9),\qquad
+  \mathcal D_t Y=\frac{\dd}{\dd t}\!\left(P(t)\frac{\dd Y}{\dd t}\right)
+                     +(t-3)Y .
+\]
+这个算符见文献~\cite[式 (4.13)]{BVSun}。为说明为什么如此选择，取 $w=\sqrt t>3$，并写
+\[
+ v=\frac{\dd m}{\dd t}
+     =\frac{24(w+1)^2}{w(w-1)^4(w+3)^2},
+ \qquad l=\frac{1}{D}\frac{\dd D}{\dd t}
+     =\frac{w+2}{w(w-1)(w+3)}.
+\]
+手算时只需用 $\dd/\dd t=(2w)^{-1}\dd/\dd w$。对任意两次可微的 $Y_0(m)$，先算 $(Y_0/D)'=(vY_0'-lY_0)/D$。再乘 $P$、求导，得
+\[
+ \begin{split}
+  D\mathcal D_t(Y_0/D)
+  ={}&Pv^2 Y_0''+\big((Pv)'-2Pvl\big)Y_0'\\
+       &+\big(Pl^2-(Pl)'+t-3\big)Y_0 .
+ \end{split}
+\]
+$Y_0$ 上的撇指按 $m$ 微分，括号上的撇指按 $t$ 微分。三个系数怎样配在一起？用
+\[
+ Pv=\frac{24w(w+1)^3(w-3)}{(w-1)^3(w+3)},\qquad
+ Pl=w(w+1)(w-3)(w+2)
+\]
+逐项除以 $c=36(w+1)^2/[w(w-1)(w+3)]$，可将结果写为
+\begin{equation}\label{eq:pullback}
+ \frac D c \mathcal D_t(Y_0/D)
+   =m(1-m)Y_0''+(1-2m)Y_0'-\tfrac14 Y_0.
+\end{equation}
+例如第一项是 $Pv\cdot v/c=16w(w+1)^3(w-3)/[(w-1)^6(w+3)^2]$。第二项可先取 $Pv$ 的对数导数，
+\[
+ \frac{(Pv)'}{Pv}=
+ \frac1{2w}\left(\frac1w+\frac3{w+1}+\frac1{w-3}
+                       -\frac3{w-1}-\frac1{w+3}\right).
+\]
+减去 $2l$ 后再乘 $Pv/c$，分子分母合并得 $(32w-D^2)/D^2=1-2m$。第三项用 $(Pl)'=(4w^3-14w-6)/(2w)$ 代入即可。于是第一编式~(\fromfirst{eq:PF}{5.16}) 既给 $Y_0=K(m)$ 的解，也给 $Y_0=K(1-m)$ 的解。后者的一阶导数多一个负号，正好抵消 $1-2m$ 变号。两个读数满足
+\[
+            \mathcal D_t\Phi_3(t)=0,\qquad
+            \mathcal D_t R(t-1)=0 .
+\]
+它们不是常数倍。$t$ 从右趋向九时，前一个有有限极限，后一个因 $K(1-m)$ 而发散。
+
+\subsection{对被积函数做一次分部积分}
+
+完整的图怎么办？我们要重推已知的日出图方程\cite[式 (5.1)]{BVSun}。任意质量的做法可见文献~\cite[式 (31)–(35)]{SunBoundary}。等质量时可以把分部积分写得很短，而且能看清每一条边的贡献。
+
+仍用 $h=t-1$，记 $H=h(h+1)(h-8)$，$F=1/(p-h)$。因 $\partial_h=\partial_t$，算符变为
+\[
+              \mathcal L F=\partial_h(H\partial_h F)+(h-2)F.
+\]
+对 $x,y$ 用对数导数 $D_x=x\partial_x,\ D_y=y\partial_y$，写 $\nabla=(D_x,D_y)^{\mathsf T}$，$\operatorname{div}B=D_xB_1+D_y B_2$。在正实平面它们就是 $\partial_u,\partial_v$，在相位环面上是 $\partial_k/\ii,\partial_l/\ii$。下文的点积只作分量相乘相加，不取复共轭。
+
+\begin{lemma}[能把源推到边上的恒等式]\label{lem:divergence}
+设 $xy\ne0,p\ne h$。记
+\begin{equation}\label{eq:flux-components}
+\begin{aligned}
+ V_1&=\frac{(x-1)(2xy+x+y^2+2y)}{2xy},\\
+ A_1&=-\frac{(x-1)(x+1)\big(x^2+x(y+1)^2+y^2\big)}{x^2y},
+\end{aligned}
+\end{equation}
+$V_2,A_2$ 由上式交换 $x,y$ 得到。则
+\begin{equation}\label{eq:divergence}
+                \mathcal L F=\operatorname{div} B,\qquad
+                B=\frac{A-hV}{(p-h)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+先看为什么找这种形式。$F$ 对 $h$ 求两次导数，分母最高是三次，故可试二次分母的散度。左边乘 $(p-h)^3$ 得
+\begin{align*}
+ 2H+H'(p-h)+(h-2)(p-h)^2
+   &=(p-2)h^2+(p^2-10p-8)h\\
+   &\hspace{2em}{}-2p^2-8p.
+\end{align*}
+最高次只剩 $h^2$，可以试一次分子。右边乘同一个因子，按乘法法则等于
+\[
+ (p-h)(\operatorname{div} A-h\operatorname{div}V)
+                     -2(A-hV)\cdot\nabla p .
+\]
+比较二次、一次、常数三项，任务变为
+\begin{equation}\label{eq:flux-three}
+ \begin{aligned}
+  \operatorname{div}V&=p-2,\\
+  \operatorname{div}A&=2(V\cdot\nabla p-p^2+6p+4),\\
+  p\,\operatorname{div}A-2A\cdot\nabla p&=-2p^2-8p .
+ \end{aligned}
+\end{equation}
+
+\stephead{第一行决定试哪个二次型}
+记 $U=p-2$。$U$ 的六项有指数 $(1,0),(0,1),(1,-1)$ 和它们的负数。对 $x^r y^s$，$D_x,D_y$ 只乘上 $r,s$。要找在这六点都取一的二次型，两个平方项的系数都得是一，再用 $(1,-1)$ 得混合项的系数也是一。故取
+\[
+ M=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\qquad
+ L=\operatorname{div} M\nabla=D_x^2+D_xD_y+D_y^2.
+\]
+$Lp=U$，可以取 $V=M\nabla p$。
+
+\stephead{第二行找出 $A$}
+把 $r^2+rs+s^2=j$ 的各单项式相加记为 $T_j$，因此 $U=T_1$。这里只用到
+\[
+ T_3=x^2/y+y^2/x+x/y^2+y/x^2+xy+1/(xy),\qquad
+ T_4=U(x^2,y^2).
+\]
+乘 $U^2$ 时，每一项与它的倒数相乘给一，与自己相乘给平方，剩下两类各出现两次。具体地，$x$ 乘另外四项 $y,1/y,x/y,y/x$，得到 $xy,x/y,x^2/y,y$。轮换六个指数得到
+\[
+                       U^2=6+2U+2T_3+T_4.
+\]
+利用 $L(p^2)=2pLp+2V\cdot\nabla p$ 和 $LT_j=jT_j$，便有
+\[
+          V\cdot\nabla p=-6-U+T_3+T_4=p^2-7p-2-T_3 .
+\]
+所以第二行只要求 $\operatorname{div}A=-2U-2T_3$。每一项除以它的特征值，取梯度再左乘 $M$，选
+\[
+                    A=M\nabla\big(-2U-\tfrac23 T_3\big).
+\]
+按 $D_x$、$D_y$ 分别乘上指数，合并分母，得到式~\eqref{eq:flux-components}。
+
+\stephead{最后一行必须另验}
+前两行解出来不保证第三行会对。这次乘 $UT_3$。用 $x$ 乘 $T_3$ 所列的六项，依次得到
+$x^3/y,y^2,x^2/y^2,y/x,x^2y,1/y$。依次轮换 $x,y/x,1/y$ 并同时取倒数，得到 $UT_3=2U+2T_4+T_7$。同样对乘积用 $L$，
+\[
+   (M\nabla T_3)\cdot\nabla p
+       =\tfrac12(L-4)(UT_3)=-3U+\tfrac32T_7.
+\]
+代入 $A$ 得 $A\cdot\nabla p=12+4U-2T_3-2T_4-T_7=6p-pT_3$。与 $\operatorname{div} A$ 合在一起，左边就成为 $p(-2U-2T_3)-2(6p-pT_3)=-2p^2-8p$。
+\end{proof}
+
+\subsection{每一块为什么给负一}
+
+在相位环面上，$h>8$ 时分母的绝对值至少为 $h-8$，可以在积分号内求导。沿 $k$ 积分 $D_x B_1$，两个端点给同一个 $B_1$，相减为零。沿 $l$ 也一样。式~\eqref{eq:honey-r} 里的被积函数为 $-F$，所以再一次得到 $\mathcal D_t R=0$。这次没有用椭圆积分。
+
+在正实平面上，用 $u,v,0$ 的大小次序分成六块。为何只需算其中一块？因为 $p+1$ 是三个数 $e^u,e^v,1$ 的和乘以它们倒数的和。交换这三个数，或同时除以其中一个数，都不改变乘积。比如交换第一和第三个再恢复第三个为一，给 $(u,v)\mapsto(-u,v-u)$。它和交换 $u,v$ 的变换的行列式绝对值都是一，生成全部排列。于是\emph{左边} $\mathcal L F$ 在六块上的积分相等，这一点不需要先知道 $B$ 怎样变换。
+
+在 $0\le v\le u$ 上，$p\ge e^u$。当 $h$ 固定在 $(-\infty,8)$ 的紧子集内，充分大的 $u$ 满足 $p-h\ge p/2$。$F$ 及前两阶 $h$ 导数的绝对值都不超过常数倍的 $e^{-u}$，而 $\int_0^\infty u e^{-u}\dd u=1$。有界部分的分母又远离零。这就证明了积分号内求导的合法性。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \begin{scope}[shift={(0,0)}]
+    \fill[Cloud](0,0)--(2.1,0)--(2.1,2.1)--cycle;
+    \draw[->,Muted](-2.35,0)--(2.55,0)node[right]{$u$};
+    \draw[->,Muted](0,-2.28)--(0,2.44)node[above]{$v$};
+    \draw[cut](-2.25,-2.25)--(2.25,2.25);
+    \draw[wire](-2.1,-2.1)--(0,-2.1)--(2.1,0)--(2.1,2.1)--(0,2.1)--(-2.1,0)--cycle;
+    \draw[hot](2.1,0)--(2.1,2.1);
+    \node[Sea]at(1.51,.52){$-1$};
+  \end{scope}
+  \begin{scope}[shift={(4.22,-1.55)}]
+    \fill[Cloud](0,0)--(3.35,0)--(3.35,3.35)--cycle;
+    \draw[wire](0,0)--(3.35,0)node[midway,below]{$B_2=0$};
+    \draw[wire](0,0)--(3.35,3.35)node[midway,sloped,above]{$B_1=B_2$};
+    \draw[hot](3.35,0)--(3.35,3.35);
+    \foreach \y in {.19,.45,1.7,2.9,3.16}{\draw[->,Rust](3.35,\y)--++(.58,0);}
+    \node[Rust,right]at(3.97,1.7){$u=L$};
+    \node[below]at(3.35,0){$L$};\node[left]at(0,0){$0$};
+  \end{scope}
+\end{tikzpicture}
+\illust{以 $\max(u,v,0)-\min(u,v,0)\le L$ 截断。右图取其中一块，箭头表示外法向。积分的负号来自 $B_1$ 本身。}
+\end{minipage}\end{center}
+
+将上面一块截在 $u=L$。先沿 $u$ 积分第一项，沿 $v$ 积分第二项，三角形上的二重积分便是
+\[
+ \int_0^L\big(B_1(L,v)-B_1(v,v)\big)\dd v
+     +\int_0^L\big(B_2(u,u)-B_2(u,0)\big)\dd u .
+\]
+这里 $B(u,v)$ 简记 $B(e^u,e^v)$。斜边上 $x=y$，两个分量相等。底边 $y=1$，式~\eqref{eq:flux-components} 中的因子 $y-1$ 给 $B_2=0$。只剩竖边。令 $x=e^L,\ y=e^v$，再写
+\[
+                       b(s)=\frac{e^s}{(1+e^s)^2}.
+\]
+把 $A_1$ 除以式~\eqref{eq:honey-p} 的平方，约去 $x^2y$，得到
+\begin{equation}\label{eq:flux-end}
+ \frac{A_1}{p^2}=
+   -\frac{x-1}{x+1}\Big(b(v)+b(L-v)-2b(v)b(L-v)\Big).
+\end{equation}
+具体地说，括号内两项分别有 $b(v)=y/(1+y)^2$ 和 $b(L-v)=xy/(x+y)^2$。合并时提取 $y/[(1+y)^2(x+y)^2]$ 后，分子为
+$(x+y)^2+x(1+y)^2-2xy=x^2+y^2+x(1+y)^2$，正是需要的分子。
+
+\stephead{不能先让整条边上的函数逐点趋零}
+$b(s)$ 在 $s\ge0$ 上不超过 $e^{-s}$，而且
+\[
+                 \int_0^L b(s)\dd s=\frac12-\frac1{1+e^L}.
+\]
+两个端点各给一半，中间的乘积项处处不超过 $e^{-L}$。因此式~\eqref{eq:flux-end} 的积分趋向 $-1$。若把坐标改成 $v/L$ 后只看开区间内各点，就会同时漏掉两端。
+
+最后估计用 $p$ 替换 $p-h$ 的误差。$|V_1|\le p$，因为 $M\nabla p$ 的第一分量对六项分别乘以绝对值不大于一的数。式~\eqref{eq:flux-end} 给 $|A_1|/p^2\le1$。当 $p\ge2|h|$ 时，$|(1-h/p)^{-2}-1|\le10|h|/p$，这是将差写成 $(2h/p-h^2/p^2)/(1-h/p)^2$ 得到的。因此
+\[
+         \left| B_1-\frac{A_1}{p^2}\right|\le 14|h|e^{-L}.
+\]
+乘以边长 $L$ 仍趋于零。合计六块，回到 $t$ 坐标，得到
+\begin{equation}\label{eq:sunrise-force}
+       \boxed{\quad
+         \frac{\dd}{\dd t}\!\left[t(t-1)(t-9)S'(t)\right]+(t-3)S(t)=-6 .
+       \quad}
+\end{equation}
+我们从 $t<9$ 推出它。因积分在割平面上解析，等式沿相同的解析延拓继续成立。
+
+\stephead{这个负六说明了什么}
+同一个微分算符把两种被积函数都变成全微分。相位环面的边两两相消，完整日出图留下了边界上的积分。把齐次方程的任意两个解用常系数线性组合，永远得不到右端为 $-6$ 的解。这个断言比较的是随 $t$ 变化的函数。在一个指定的 $t$，$S(t)$ 与各闭路周期能否由代数运算互相表达，是另一个问题。不能把一个非零的边界数当成超越性的证明。

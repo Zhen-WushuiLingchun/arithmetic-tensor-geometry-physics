@@ -96,3 +96,8 @@
 | 14.1–14.5 模流的两种实现 | `Modular.matrix_units`、`fixed`、`echo` 验证相位作用、对角向量不变与单侧模平方，`ThermalTrace.variance` 处理任意有限谱的二阶和式 | Witten 式 (4.28)–(4.33) 及 del Campo 等式 (4)–(5)。矩阵表示、伴随的极分解及热容的微分见正文 |
 | 14.6–14.11 两类二态系统 | `Modular.never_locked`、`window`、`no_wrap`、`echo_window`、`echo_scale` 验证非共度、每根相干项与总角度条件等价、概率窗口 | 任意矩阵的上界用去掉标量后的对易子。指数是命题 5.12 的直接应用。`checks/check_modular.py` 用有理区间排除二十万步内的早到者，再用纯化矩阵复算小例 |
 | 14.12–14.17 乘积因子 | `Modular.inner_test` 在 $w^2=1-c$ 下验证 $c/2\le1-w\le c$，配合 `echo` | 乘积态的模流参照 Masuda 例 4.2，判据见 Connes 原文第 157 页推论 1.3.9。因子性、有限格逼近、判据的两方向和求和估计在正文证明 |
+| 15.1–15.5 链和相对类 | `Boundaries.cycle_iff`、`integer_image`、`mod2_kernel`、`mod3_kernel`、`mod4_kernel`，`endpoints` 及四个 `at_` 定理在代表元上核验正合性 | 取商、胞腔与连续空间的对应、Stokes 积分见正文和 Hatcher 第 2.1 节。脚本验算一个寄存器的检查和 Pauli 关系 |
+| 15.6–15.13 正实坐标与相位坐标 | `Matching.kallen` 和参数换元沿用第十章，`Sunrise.den`、`kernel` 定义共有分式。积分等价和 Fourier 平均没有 Lean 证明 | BV (3.19)、(4.1)、(5.2)，Broadhurst (13)–(15)。`checks/check_hexagon.py` 在 $192^2$ 个动量点上核对单格点响应、斜率和 Kogan–Gumbs (14)、(21) 的因子，另用 AGM 检验 |
+| 15.14–15.19 微分方程与边界 | `Sunrise.divergence` 对实复有理函数证明含导数的散度，`bottom`、`two_ends` 验证边与两个峰。`flux_limit` 只在分项极限给定以后作合并 | BV (4.13)、(5.1) 的重推。换元、扇区划分、积分号下微分和竖边估计在正文。脚本分开核对系数、截断值与 $t$ 导数 |
+| 15.20–15.24 立方和及 Apéry 极限 | `Franel.telescope`、`recurrence_f` 独立证明组合递推，`regular_relation`、`apery_error`、`apery_limit` 以 `Regular` 的两项初值、递推和正积分界为假设 | Tonien (2)、(3)、(7)。常数项提取、两级数的收敛、微分方程给 `Regular` 的推导在纸面。有理数核到 $n=90$。分母练习为引理 5.11 的一维应用 |
+| 15.25–15.27 色散式 | 第十章的 Källén 多项式恒等式。色散核、边值、旋转射线与高能渐近未做 Lean | Laporta–Remiddi (10.8)、(10.10)、(10.14) 的十六倍归一化。`checks/check_sunrise.py` 独立比较扇区、色散积分与上半平面 Taylor 延拓 |

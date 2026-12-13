@@ -1,0 +1,186 @@
+\section{同一个分式的两种实验}\label{sec:same-rational}
+
+\subsection{先把三条内线还原}
+
+第十章把三条内线同时放在质量壳上，得到了相空间 $\Phi_3$。现在把每根内线的传播子放回去。暂在二维欧氏空间里计算，取质量为一，外动量为 $q$，令 $t=-|q|^2$。不带顶点耦合和对称因子，所求的无量纲量为
+\begin{equation}\label{eq:sunrise-loop}
+ S(t)=\int_{\R^2}\!\frac{\dd^2k}{\pi}
+      \int_{\R^2}\!\frac{\dd^2 l}{\pi}\,
+  \frac1{(1+|k|^2)(1+|l|^2)(1+|q-k-l|^2)} .
+\end{equation}
+这一归一化下，它等于 Bloch、Vanhove 的 $J^2_{\ominus}$\cite[式 (4.1)、(4.2)]{BVSun}。上标是时空维数。我们先把归一化也推一遍，免得在虚部里猜 $\pi$ 的幂。
+
+对三个分母各用 $1/A=\int_0^\infty e^{-aA}\dd a$，参数依次为 $a,b,c$。各项非负，可以先作动量积分。沿任一坐标轴，把 $(k_j,l_j)$ 记作列向量 $v$，指数中带负号的二次式为
+\[
+  v^{\mathsf T}Mv-2u^{\mathsf T}v+cq_j^2,\quad
+  M=\begin{pmatrix}a+c&c\\c&b+c\end{pmatrix},\quad
+  u=cq_j\binom11 .
+\]
+行列式为 $U=ab+bc+ca$。配方相当于平移 $v\mapsto v-M^{-1}u$，剩下的常数为 $cq_j^2-c^2(a+b)q_j^2/U=abc\,q_j^2/U$。沿两个主轴用一维高斯积分，这一对变量给 $\pi/\sqrt U$。两次相乘，与测度中的 $\pi^2$ 相消，故
+\[
+      S(t)=\int_{a,b,c>0}\frac{\dd a\,\dd b\,\dd c}{U}
+              \exp\left(-a-b-c+t\,\frac{abc}{U}\right).
+\]
+再写 $(a,b,c)=\rho(X,Y,Z)$，$\rho=a+b+c$，$Z=1-X-Y$。关于 $\rho,X,Y$ 的 Jacobian 的三列分别为 $(X,Y,Z)^{\mathsf T}$、$\rho(1,0,-1)^{\mathsf T}$、$\rho(0,1,-1)^{\mathsf T}$，行列式为 $\rho^2$，正好消去 $U$ 中的 $\rho^2$。作最后一个指数积分得到
+\begin{equation}\label{eq:sunrise-simplex}
+      S(t)=\int_{\Delta}
+            \frac{\dd X\,\dd Y}{XY+YZ+ZX-tXYZ},
+      \qquad \Delta=\{X,Y,Z>0,\ X+Y+Z=1\}.
+\end{equation}
+内点上 $1/X+1/Y+1/Z\ge9$，由 Cauchy 不等式，等号要求 $X=Y=Z$。因此第一次出现内点零分母恰在 $t=9$。这就是总能量等于三个静质量之和的阈值。角上也有零分母，马上要检查它的可积性。
+
+\stephead{把角上的方向分开}
+令 $x=X/Z,\ y=Y/Z$，则 $(X,Y,Z)=(x,y,1)/(1+x+y)$。两行求导，提去公因子 $(1+x+y)^{-2}$ 后，行列式的分子是 $(1+x)(1+y)-xy=1+x+y$。于是 $\dd X\,\dd Y=\dd x\,\dd y/(1+x+y)^3$，与分母中的三次幂相消。得到
+\[
+        S(t)=\int_{x,y>0}\frac{\dd x\,\dd y}
+                    {(1+x+y)(x+y+xy)-txy}.
+\]
+在 $X\le Y\le Z$ 这一块，令 $y=r,\ x=rs$，$r,s\in[0,1]$。分母和微分各含一个 $r$，相消后变为
+\begin{equation}\label{eq:corner-chart}
+   S(t)=6\int_0^1\int_0^1
+        \frac{\dd r\,\dd s}{(1+r+rs)(1+s+rs)-trs}.
+\end{equation}
+系数六来自三个坐标的排列，交换 $X,Y$ 或 $X,Z$ 都保持面积元的绝对值。在 $r=0$ 上分母为 $1+s$，沿这条边保留着靠近角点时的比值 $s=X/Y$。$s=0$ 上分母为 $1+r$。其余各点用刚才的不等式就知道分母在 $t<9$ 时严格为正。紧正方形上有正下界，角上的积分因此收敛。在任何远离实射线 $[9,\infty)$ 的紧参数集上，分母的模同样有正下界，积分可逐次微分，给出从欧氏区域来的解析延拓。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \coordinate (X) at (2,0);\coordinate(Y) at (0,3.46);\coordinate(Z) at (-2,0);
+  \fill[Cloud](Z)--(-1,1.73)--(0,1.153)--cycle;
+  \draw[wire](Z)--(X)--(Y)--cycle;
+  \draw[cut](Z)--(1,1.73) (X)--(-1,1.73) (Y)--(0,0);
+  \node[below] at (X){$X=1$};\node[below]at(Z){$Z=1$};\node[above]at(Y){$Y=1$};
+  \draw[hot,->](-1.56,.75)--(-.89,.90);
+  \draw[->,Ink,thick](2.5,1.45)--(3.78,1.45)node[midway,above]{$r,s$};
+  \begin{scope}[shift={(4.35,0)}]
+    \fill[Cloud](0,0)rectangle(3.4,3.4);
+    \draw[wire](0,0)rectangle(3.4,3.4);
+    \draw[hot](0,0)--(0,3.4);
+    \node[left,Rust]at(0,2.55){$r=0$};
+    \node[above]at(1.7,3.4){$X=Y$};
+    \node[below]at(1.7,0){$X=0$};
+    \node[right]at(3.4,1.7){$Y=Z$};
+    \draw[->,Ink](.57,.54)--(1.4,.54)node[right]{$r$};
+    \draw[->,Ink](.57,.54)--(.57,1.37)node[above]{$s$};
+  \end{scope}
+\end{tikzpicture}
+\illust{左图浅色部分为 $X\le Y\le Z$。在右图，趋向原来同一个角的不同方向变成了红边上不同的点。}
+\end{minipage}\end{center}
+
+若把相邻的两块合起来，$X/Y$ 从零到无穷，原来的一个角多出了一整段边界。三个角都这样处理，原三条边和新增的三条边交替相接。把一个点用经过它的方向替换，在这里就是\term{吹起}这个点的实际操作。正实积分区域变成六边形，代数几何里还要把坐标取到复数，方向也要一同复化。图中的正方形只画了一块实坐标图\cite[第 6 节]{BVSun}。
+
+\subsection{取绝对值还是取相位}
+
+把 $t=1$ 平移到原点。此处积分有限，但后面微分方程的最高阶系数会在这里消失。记 $h=t-1$。展开上面的分母再除以 $xy$，会遇到下面这个允许负指数的多项式，叫作 Laurent 多项式。
+\begin{equation}\label{eq:honey-p}
+\begin{aligned}
+ p(x,y)&=2+x+x^{-1}+y+y^{-1}+x/y+y/x\\
+       &=(1+x)(1+1/y)(1+y/x)\\
+       &=(1+x+y)(1+1/x+1/y)-1 .
+\end{aligned}
+\end{equation}
+先在正实轴上用 $x=e^u,y=e^v$。我们得到文献~\cite[式 (5.2)]{BVSun} 的对数坐标形式，
+\begin{equation}\label{eq:sunrise-real}
+               S(1+h)=\int_{\R^2}\frac{\dd u\,\dd v}{p(e^u,e^v)-h},
+                       \qquad h<8 .
+\end{equation}
+如果改成 $x=e^{\ii k},y=e^{\ii l}$，最后一行给 $1+p=|1+x+y|^2$。三个复数相加，各有模一。什么系统允许粒子到三个等价的地方去？
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \foreach \i in {-1,0,1}\foreach \j in {-1,0,1}{
+    \pgfmathsetmacro{\xx}{1.32*(\i+\j)}
+    \pgfmathsetmacro{\yy}{.762*(\i-\j)}
+    \draw[Light,thick](\xx,\yy)--++(.88,0) (\xx,\yy)--++(-.44,.762) (\xx,\yy)--++(-.44,-.762);
+    \fill[Ink](\xx,\yy)circle(2.5pt);
+    \fill[Sea](\xx+.88,\yy)circle(2.5pt);
+  }
+  \foreach \a in {0,120,240}{
+    \draw[hot,->](0,0)--(\a:.81);
+    \fill[Sea](\a:.88)circle(2.8pt);
+  }
+  \fill[Ink](0,0)circle(3pt);
+  \begin{scope}[shift={(6,0)}]
+    \foreach \a/\f in {0/1,120/x,240/y}{
+     \draw[hot,->](0,0)--(\a:1.48);
+     \node[Sea] at (\a:1.85){$\f$};
+     \fill[Sea](\a:1.55)circle(2.6pt);
+    }
+    \node[above right]at(0,0){$A$};\fill[Ink](0,0)circle(3pt);
+  \end{scope}
+\end{tikzpicture}
+\illust{蜂窝格每个 $A$ 点有三个 $B$ 邻居。选一个邻居的相位作基准，另两个相对相位为 $x,y$。}
+\end{minipage}\end{center}
+
+把最近邻跃迁取作能量单位。沿两条原胞平移方向作 Fourier 变换，并选好 $B$ 态的相位。每一个 $k,l$ 只要解一个二阶矩阵，参看文献~\cite[式 (29)–(38)]{Kogan}。
+\[
+    \mathsf H=\begin{pmatrix}0&1+x+y\\1+\bar x+\bar y&0\end{pmatrix},
+    \qquad \mathsf H^2=(1+p)I.
+\]
+因此有两条能带 $\pm |1+x+y|$。三项同相达到三，三项等角分开可达零。取带外能量 $w>3$。在一个 $A$ 点加一个源，读出同一点的响应。由 $(wI-\mathsf H)^{-1}=(wI+\mathsf H)/(w^2-1-p)$，得到
+\begin{equation}\label{eq:honey-r}
+ \frac{G_A(w)}{w}=R(h)=
+ \frac{1}{(2\pi)^2}\int_{-\pi}^{\pi}\!\int_{-\pi}^{\pi}
+           \frac{\dd k\,\dd l}{h-p(e^{\ii k},e^{\ii l})},
+      \qquad h=w^2-1>8.
+\end{equation}
+这里取一个对角元。若取整个原胞的迹，答案还要乘二。两种实验里的分母差一个负号，都是为了让写下的实积分取正值。正实面用 $h<8$，相位环面用 $h>8$。不要拿一条直线上的两个被积函数直接相减。
+
+\subsection{两段相邻的区间}
+
+相位积分其实已经在第十章算了一半。令 $\xi=|1+e^{\ii l}|^2=4\cos^2(l/2)$。把 $k$ 的零点移到 $1+e^{\ii l}$ 的方向，$p$ 就成为 $\xi+2\sqrt{\xi}\cos k$。取 $A=h-\xi,\ B=2\sqrt{\xi}$，此时 $A>B\ge0$。用 $r=\tan(k/2)$，
+\[
+ \frac1{2\pi}\int_{-\pi}^\pi\frac{\dd k}{A-B\cos k}
+   =\frac1\pi\int_{\R}\frac{\dd r}{A-B+(A+B)r^2}
+   =\frac1{\sqrt{A^2-B^2}} .
+\]
+记 $a=(w-1)^2,\ b=(w+1)^2$。展开得 $A^2-B^2=(a-\xi)(b-\xi)$。又 $|\dd\xi/\dd l|=\sqrt{\xi(4-\xi)}$，$l$ 有正负两支，于是
+\begin{equation}\label{eq:neighbor}
+       \pi R(h)=\int_0^4
+           \frac{\dd\xi}{\sqrt{\xi(4-\xi)(a-\xi)(b-\xi)}} .
+\end{equation}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+ \draw[->,Muted](-.55,0)--(11.75,0)node[right]{$\xi$};
+ \draw[wire,line width=2pt](0,0)--(3.4,0);
+ \draw[hot,line width=2pt](3.4,0)--(7.2,0);
+ \foreach \x/\t in {0/0,3.4/4,7.2/a,10.65/b}{\fill[Ink](\x,0)circle(2.6pt);\node[below]at(\x,-.04){$\t$};}
+ \node[above,Sea]at(1.7,.19){$\pi G_A(w)/w$};
+ \node[above,Rust]at(5.3,.19){$2\pi\Phi_3(w^2)$};
+ \draw[wire,->](0,0)..controls(.3,.23)and(2.7,.23)..(3.4,0);
+ \draw[hot,->](3.4,0)..controls(4.1,.23)and(6.5,.23)..(7.2,0);
+\end{tikzpicture}
+\illust{四个分支点按顺序示意。相邻区间上根号内的符号相反。若在同一条复曲线上比较两个积分，要计入相差的 $\ii$。}
+\end{minipage}\end{center}
+
+与式~\eqref{eq:sunrise-cut} 对照，三粒子走的是 $[4,a]$，晶格走的是 $[0,4]$。各自走到下一个分支点后，换到根号的另一支折回，就得到闭路，积分加倍。两实验选中了一个四次根号的两条周期。为确证归一化，令 $\xi=4\sin^2\theta$，继而用 $r=\sqrt{1-4/b}\tan\theta$，记
+\[
+   D=\sqrt{a(b-4)},\qquad m=\frac{1-4/a}{1-4/b}.
+\]
+第一步消去 $\sqrt{\xi(4-\xi)}$，留下 $2\dd\theta$。第二步将两个因子 $1-4\sin^2\theta/a$ 和 $1-4\sin^2\theta/b$ 化成
+$(1+m r^2)/(1+\tan^2\theta)$ 与 $(1+r^2)/(1+\tan^2\theta)$，于是
+\[
+  \pi R=\frac2D\int_0^\infty\frac{\dd r}{\sqrt{(1+r^2)(1+m r^2)}}
+        =\frac{2K(1-m)}D .
+\]
+最后一步再令 $r=\tan v$。用 $Q(m)=2K(m)/\pi$，合并式~\eqref{eq:sunrise-Q} 得到同一能量下的两项读数，
+\begin{equation}\label{eq:honey-pair}
+          \boxed{\ \frac{D G_A(w)}w=Q(1-m),\qquad
+                  2D\Phi_3(w^2)=Q(m)\ } .
+\end{equation}
+
+\lead{核对文献和量纲}
+互补周期的联系已有明确的先例\cite{BroSun}。Broadhurst 式 (13)–(15) 的 $\widetilde D(1/w)=wG_A(w)$，因为展开 $(wI-\mathsf H)^{-1}$ 后，奇数步不能回到同一亚格，偶数步计回到原处的路径。式 (14) 可从把往返的步数分成三类得到，见本章练习。式 (15) 的两个算术几何平均参数为 $D\sqrt m/w^2$ 和 $D/w^2$。用 Gauss 公式即得式~\eqref{eq:honey-pair} 的第一式。要查常数，令 $w$ 很大，必须有 $wG_A(w)\to1$。文献~\cite[式 (14)、(21)、(36)]{Kogan} 中，$g_{\mathrm H}$ 取两个亚格的和，且所引版本式 (21) 若按式 (14) 的归一化使用，右端还需乘二。把 $E=w^2-3$ 代入，$r=w$，椭圆模数的平方为 $1-m$，可直接用上述极限检查。
+
+\begin{ex}[一处能量，两种装置]
+取 $w=4$，$D=\sqrt{189}$，$m=125/189$。晶格给 $G_A(4)=0.3217795492\ldots$，归一化后是 $1.1059343560\ldots$。散射给 $2D\Phi_3(16)=1.2872804183\ldots$。令 $v=\dd m/\dd t>0$。把归一化的两项读数各对 $t=w^2$ 求导，分别除以 $-v$ 和 $v$，恰为 $Q'(1-m)$ 与 $Q'(m)$。例如
+\[
+   -v Q'(1-m)=
+    \left(\frac{D'}w-\frac{D}{2w^3}\right)G_A(w)
+             +\frac{D}{2w^2}\frac{\dd G_A}{\dd w},
+      \qquad D'=\frac{\dd D}{\dd t}.
+\]
+因此第十章命题~\ref{prop:two-energies} 中在第二处能量的读数和斜率，可以换成蜂窝格在原能量的读数和斜率。用的是同一个可逆代数换元，假设仍是第一编命题~\fromfirst{prop:ellind}{5.4} 的假设。已知 $\pi$ 时式~\eqref{eq:wronskian-Q} 给一条关系，未给 $\pi$ 时，四项在 $\CZ$ 上代数无关。这后半句需要周期轨道定理，画出四个分支点还不够。
+\end{ex}
+
+至此，我们用不同的物理系统测到了两条闭路。它们够不够给出整个日出图 $S$？如果只准作常系数的线性组合，下一节就能判定。
