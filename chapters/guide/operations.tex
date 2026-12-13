@@ -1,0 +1,163 @@
+\section{允许哪些运算}
+\label{sec:operations}
+
+现在暂把积分表放在一边，只研究最先出现的两张系数表。以下各站点的向量空间都有限维，系数通常取复数。若一个证明只用加减乘除，便会说明怎样在别的数域上读它。
+
+\subsection{一份记录怎样变成另一份}
+
+给甲、乙、丙一张表 $Y_{ijk}$。甲手中的基向量 $e_i$ 经一台线性装置变成 $\sum_a L_{ai}e'_a$，乙、丙的装置分别用 $M,N$ 表示。把每个基向量的像代入
+$\sum_{ijk}Y_{ijk}e_i\otimes e_j\otimes e_k$，收集 $e'_a\otimes e'_b\otimes e'_c$ 的系数，得到
+\begin{equation}\label{eq:restriction}
+ X_{abc}=\sum_{i,j,k}L_{ai}M_{bj}N_{ck}Y_{ijk}.
+\end{equation}
+若存在这样的矩阵，称 $X$ 是 $Y$ 的一个\term{限制}，写作 $X\le Y$。方向可以这样记，原料多的一方在大号一边。$X\le Y$ 同时也可写作 $Y\longrightarrow X$。有更多站点时，每个站点多一个矩阵和相应的一次求和。
+
+\lead{注 1}矩阵可以是长方的。先取一个限制再取一次，把每处的两个矩阵按操作次序相乘即可，因而 $\le$ 有传递性。单位矩阵给出 $X\le X$。两张表互相能限制到对方时记作 $X\simeq Y$，以下所有比较都不区分这样的表。例如加上几行从不用的零，再把它们删去，就得到一对互相可取的限制。若要把 $\le$ 读作普通偏序，可以把互相可取的表归为同一类。
+
+\lead{注 2}在量子实验中，把每个非零矩阵 $L$ 除以它的算符范数，就有 $L^\dagger L/\norm L_{\rm op}^2\le I$。其余一个读数可取矩阵 $(I-L^\dagger L/\norm L_{\rm op}^2)^{1/2}$，两项的伴随乘积相加为 $I$。这说明当目标非零时，式~\eqref{eq:restriction} 可经缩放实现为一次局域测量的指定成功分支。归一化后的态不变，成功概率却与各矩阵的范数有关。用 $\le$ 单独表示的结论并未包含成功概率的下界。
+
+\begin{ex}[局域装置为什么要分组]
+设甲持有两格 $i,j$。允许他联合操作，这一方的矩阵是 $L_{a,(i,j)}$。他可以取出 $i=j$ 的部分，并把结果写作 $a=i$。若两格分在两处，想只靠乘积系数 $l_i m_j$ 留下 $(0,0),(1,1)$，必须有 $l_0m_0\ne0,l_1m_1\ne0$。四个因子都非零，因而 $l_0m_1$ 也非零，无法排除 $(0,1)$。同一张表的限制取决于站点的划分。
+\end{ex}
+
+\subsection{三种容易混淆的合成}
+
+让 $X,Y$ 分别有三个本地空间。先不要求对应空间维数相等。
+
+\stephead{各拿一份}
+甲的两格在一起，乙、丙也各拿两格。新系数为
+\[
+ (X\tprod Y)_{(a,i),(b,j),(c,k)}=X_{abc}Y_{ijk}.
+\]
+符号 $\tprod$ 提醒我们把同一站点的指标合并。有些书把它叫作 Kronecker 积，也常直接写成 $\otimes$。本讲义在可能误解的地方保留 $\tprod$。把 $n$ 份合并写作 $X^{\tprod n}$，上下文清楚时写 $X^n$。此处的幂始终指按站点合并，除非明确在做普通矩阵乘法。
+
+\stephead{选一张表并保留旗标}
+甲把自己的基扩成两组，第一组写 $X$ 的基，第二组写 $Y$ 的基。乙、丙各自也这样做。三处都在第一组时填 $X$，都在第二组时填 $Y$，其余填零。得到的表叫作\term{直和} $X\oplus Y$。可以把组号理解为三人都收到的同一个标号。对量子态，这两个分量间仍可保留相位。
+
+\stephead{把两路接到同一组输出}
+若两表的对应空间相同，另有普通和 $(X+Y)_{ijk}=X_{ijk}+Y_{ijk}$。在每处把两组输入都送到同一组输出，即 $(v,w)\mapsto v+w$，就把直和变成普通和。为什么没有多出混合项？因为直和中三处组号不全相同的位置本来就是零。于是
+\begin{equation}\label{eq:sum-direct}
+       X+Y\le X\oplus Y.
+\end{equation}
+取 $Y=-X\ne0$，左边全为零，右边可以局域选出 $X$。方向不能随意反转。
+
+\begin{center}
+\begin{tikzpicture}[x=.59cm,y=.59cm]
+\foreach \v/\s in {0/0,8/1,16/2}{
+ \begin{scope}[xshift={\v*.59cm}]
+ \ifnum\s=0
+  \fill[Cloud] (0,0) rectangle (4,4);
+  \foreach \x in {0,2}\foreach \y in {0,2}{\fill[Sea] (\x+.1,\y+.1) rectangle (\x+.9,\y+.9);
+   \fill[Rust] (\x+1.1,\y+1.1) rectangle (\x+1.9,\y+1.9);}
+  \draw[step=2,Ink](0,0)grid(4,4);
+  \node at (2,-.85){$X\tprod Y$};
+ \else
+ \ifnum\s=1
+  \fill[Cloud] (0,2) rectangle (2,4);\fill[Pale](2,0) rectangle (4,2);
+  \draw[step=2,Ink](0,0)grid(4,4);
+  \node[Sea] at (1,3){$X$};\node[Rust] at (3,1){$Y$};\node at (3,3){$0$};\node at (1,1){$0$};
+  \node at (2,-.85){$X\oplus Y$};
+ \else
+  \fill[Cloud] (1,1) rectangle (3,3);\draw[Ink] (1,1) rectangle (3,3);
+  \node at (2,2){$X+Y$};\node at (2,-.85){$X+Y$};
+ \fi\fi
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\illust{两张二阶矩阵的三种合成。左边的四个小块是 $X_{ij}Y$，用同一图案表示它们都是 $Y$ 的倍数。中间保留来源，右边丢掉来源。}
+
+把非零的简单张量 $u\otimes v\otimes w$ 记为一份单位资源 $\unitT1$。本地取一个非零分量再缩放，可以把它变成只有一格等于一的表，反向只需各方写出自己的向量。全零张量记 $\unitT0$。对固定的站点集 $S$，至少有两个站点时，定义
+\begin{equation}\label{eq:units}
+ \unitT r=D_S(r)=\sum_{h=1}^r\bigotimes_{a\in S}e_h .
+\end{equation}
+直和把可用标签数加起来，独立使用两种标签可以把一对数重排成一个数。具体地，
+\[
+ \unitT r\oplus\unitT s\simeq\unitT{r+s},\qquad
+ \unitT r\tprod\unitT s\simeq\unitT{rs}.
+\]
+后一个重排可取 $(i,j)\mapsto s(i-1)+j$。再看
+$X\tprod(Y\oplus Z)$。每个站点的格子可以按第二个指标的组号分成两组。重排后只剩 $X\tprod Y$ 与 $X\tprod Z$ 两块，得到分配律。交换因子或移动括号也只是重排每处的格子。两个限制能逐块、逐格地合成，所以加和乘都保持比较方向。
+
+\lead{注}数学上把有这两种运算和比较规则的系统叫作带预序的交换半环。少掉的运算是减法，尤其不能把 $X\oplus Z\le Y\oplus Z$ 随手约成 $X\le Y$。证明对偶时，这一点会决定能否把借来的资源还清。
+
+\subsection{最小表达和能提取的最大标签}
+
+三方张量的\term{秩} $R(T)$ 是把它写成简单张量之和所需的最少项数。把第 $s$ 项的三个向量分别写成三台装置的第 $s$ 列，便有 $T\le\unitT{R(T)}$。反过来，给定从 $\unitT r$ 取出 $T$ 的三个矩阵，把每个标签的贡献展开，就是 $r$ 项表达。故
+\begin{equation}\label{eq:rank-subrank}
+ R(T)=\min\{r:T\le\unitT r\},\qquad
+ Q(T)=\max\{r:\unitT r\le T\}.
+\end{equation}
+后一量叫\term{子秩}。非零表可以取出一个非零分量，也总能逐格展开成有限项，所以 $1\le Q(T)\le R(T)<\infty$。中间的不等式还需说明 $\unitT r\le\unitT s$ 会推出 $r\le s$，这由下面任取一道割即得。
+
+选定一些站点放在左侧，其余放在右侧，两侧都不空。把左侧所有指标排成行号，右侧的排成列号，所得矩阵记作 $T^{[L]}$，叫作\term{展平}。记 $r_T(L)=\rank T^{[L]}$。若 $X\le Y$，把左侧的局域矩阵相乘成一台联合装置 $A$，这里用的是按格子配对的 Kronecker 积；右侧同理得 $B$。分量式为
+\[
+ X^{[L]}_{ab}=\sum_{i,j}A_{ai}Y^{[L]}_{ij}B_{bj},
+ \qquad X^{[L]}=A Y^{[L]} B^{\mathsf T}.
+\]
+右乘只把列重新线性组合，左乘把列空间映到另一个空间，所以秩不会增大。$\unitT r$ 跨任何非平凡割都有一个 $r$ 阶单位子块，其余行列为零，故
+\begin{equation}\label{eq:cutbound}
+        Q(T)\le r_T(L)\le R(T).
+\end{equation}
+
+\begin{ex}[四与七之间]
+把式~\eqref{eq:mmtensor} 的甲方组合指标 $(i,j)$ 放在左边。右边一列是 $((j',k),(k',i'))$。列 $((j,0),(0,i))$ 在行 $(i,j)$ 处为 $1$，别处为零。四列正好组成单位阵，行数又只有四，故 $r_M(A)=4$。联同七乘法，得到 $4\le R(M)\le7$。下界没有把七钉死。随便换一道割也没有用，三方循环互换保持 $M$ 不变。后面要改变的是评分规则。
+\end{ex}
+
+\subsection{把一种评分变成一族评分}
+
+固定一道割，直和的矩阵经重排是块对角矩阵，秩相加。按站点的积经重排是两个展平矩阵的 Kronecker 积。在每一侧作可逆的消元，把这两个矩阵各自化成左上角为单位阵、其余为零的形式。相同的行列操作取 Kronecker 积仍可逆，结果的非零块经重排是阶数为两个秩之积的单位阵。因此割秩也保持乘法。
+
+\stephead{定义}
+固定系数域和站点集 $S$。给每一张表 $T$ 指定非负实数 $\varphi(T)$。若
+\begin{equation}\label{eq:spectral-point}
+\begin{aligned}
+ &\varphi(\unitT0)=0,\qquad \varphi(\unitT1)=1,\\
+ &X\le Y\ \Longrightarrow\ \varphi(X)\le\varphi(Y),\\
+ &\varphi(X\oplus Y)=\varphi(X)+\varphi(Y),\\
+ &\varphi(X\tprod Y)=\varphi(X)\varphi(Y),
+\end{aligned}
+\end{equation}
+就叫 $\varphi$ 一个\term{谱点}。全体谱点记为 $\spc_S$。上段已经构造了例子，对每个固定的非平凡割取 $\varphi(T)=r_T(L)$ 即可。谱点这个名称来自用一族数值读出同一对象的性质，这里没有预先指定一个要对角化的哈密顿量。
+
+\lead{三个推论}
+把 $r$ 份单位直和，得 $\varphi(\unitT r)=r$。代入式~\eqref{eq:rank-subrank}，得 $Q(T)\le\varphi(T)\le R(T)$。若有两方，每个矩阵都能被可逆行列变换化为带零行、零列的单位阵，故唯一的谱点就是矩阵秩。三方以后只靠这种消元已经不能决定全部取值。
+
+对 $T\ne0$，把 $\log_2\varphi(T)$ 叫作该谱点下的\term{价格}。以后根据几何单位还会乘一个正因子。单位价格为零，独立资源的价格相加。若两张表在相同的输出空间上，应用式~\eqref{eq:sum-direct} 得
+\[
+ \varphi(X+Y)\le\varphi(X)+\varphi(Y),\qquad
+ \log_2\varphi(X+Y)\le
+ \max\{\log_2\varphi(X),\log_2\varphi(Y)\}+1.
+\]
+零的对数按 $-\infty$ 处理。第二式只用了 $a+b\le2\max(a,b)$。两路相消可以使左边很小，却不会破坏这个上界。这里不需要给任何系数的大小加限制。
+
+\subsection{一份做不到，许多份合起来呢}
+
+用 $mX$ 简记 $m$ 份 $X$ 的直和。它等价于 $\unitT m\tprod X$，因为每处的第一个格子就是组号。规定 $\unitT1=X^0$。以下的 $X,Y$ 都非零。若有正整数 $m_n$ 满足
+\begin{equation}\label{eq:asymptotic}
+        X^n\le m_n Y^n,\qquad
+        \lim_{n\to\infty}\frac{\log_2 m_n}{n}=0 ,
+\end{equation}
+就写作 $X\lesssim Y$，读成“许多份合做时，$Y$ 足以供给 $X$”。这里允许多带一个 $m_n$ 值的共同标签。比如 $m_n=n^3+1$ 就可以，因为 $\log_2(n^3+1)/n$ 趋于零。$m_n=2^{n/10}$ 就不符合条件。我们也把第二个条件写作 $m_n=2^{o(n)}$。
+
+对任意谱点有 $\varphi(X)^n\le m_n\varphi(Y)^n$。取 $n$ 次方根，利用 $m_n^{1/n}\to1$ 就得 $\varphi(X)\le\varphi(Y)$。下一节要证明逆向也成立。先做一个例子，看看共同标签在哪里出现。
+
+\begin{ex}[用插值取出极限]\label{ex:degen}
+令 $v(t)=\ket0+t\ket1$，在复数上取
+\[
+ A(t)=v(t)^{\otimes3}-\ket{000}=tW+t^2W'+t^3\ket{111},
+\]
+其中 $W$ 是三个仅有一位为 $1$ 的基态之和，$W'$ 是三个恰有两位为 $1$ 的基态之和。每个 $A(t)$ 都由两项简单张量给出。取 $n$ 份后，最低次 $t^n$ 的系数恰为 $W^n$。因为每一份至少提供一个 $t$，要总次数为 $n$ 就只能每一份都选 $tW$。
+
+现在问题变成怎样用有限次操作取出这个系数。若 $P(t)$ 次数不超过 $3n$，取 $3n+1$ 个不同的数 $t_j$，则
+\[
+ P(t)=\sum_{j=0}^{3n} P(t_j)
+   \prod_{\substack{0\le k\le3n\\k\ne j}}\frac{t-t_k}{t_j-t_k}.
+\]
+两边之差在 $3n+1$ 个点为零而次数至多 $3n$，因此恒为零。把每个矩阵元当成 $P(t)$，取右边各插值多项式的 $t^n$ 系数作权重，就用 $3n+1$ 个 $A(t_j)^n$ 的普通和得到了 $W^n$。权重乘在甲方即可。由式~\eqref{eq:sum-direct}，
+\[
+        W^n\le(3n+1)\unitT2^n,\qquad W\lesssim\unitT2 .
+\]
+这个额外标签选择的是插值点，所有站点必须选择同一个点。
+\end{ex}
+
+\lead{注}一般地，若由 $Y$ 的局域操作给出了按 $t$ 多项式变化的输出，最低非零项是 $t^a X$，称这种取首项的过程为\term{退化}。同一证明给 $X\lesssim Y$。装置中可以有负次幂，只需乘某个共同幂次把输出变成多项式。这个结论只收取插值点的数目，插值权重有多大没有被记录。它与第三章的范数小误差是两个问题。

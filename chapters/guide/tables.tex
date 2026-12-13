@@ -1,0 +1,145 @@
+\section{把三个问题写成分量}
+\label{sec:tables}
+
+把两张二阶方阵相乘，你会做几次乘法？如果把每次乘法都换成一根可以同时传给三个人的指标线，你的算法需要几根这样的线？这两个问题恰好可以用同一个式子回答。第三个问题要小心些。把振幅测了许多次，怎样知道其中一个角度究竟是圆周的几分之几？
+
+先约定什么叫一张表。选好了基，向量给一列数 $v_i$，矩阵给一方阵列 $M_{ij}$，三个系统的张量给一张有三个指标的表 $T_{ijk}$。每个指标都可以是几个小指标的组合。我们把允许在一起操作的指标看成放在\term{同一个站点}。决定站点的划分是建模的第一步。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[xshift=0cm]
+  \coordinate (a) at (-1.28,0); \coordinate (b) at (1.28,0); \coordinate (c) at (0,1.95);
+  \draw[wire] (a)--node[below]{$j$}(b)--node[above right]{$k$}(c);
+  \draw[hot] (c)--node[above left]{$i$}(a);
+  \foreach \v/\n in {a/A,b/B,c/C}{\node[person] at (\v) {\n};}
+  \node at (0,-.94) {$\sum_{ijk} A_{ij}B_{jk}C_{ki}$};
+  \node[Muted,font=\small\sffamily] at (0,-1.55) {一个指标给两方};
+\end{scope}
+\begin{scope}[xshift=4.65cm]
+  \coordinate (o) at (0,.65);
+  \foreach \x/\y/\n in {-1.28/0/A,1.28/0/B,0/1.95/C}{
+    \draw[wire] (o)--(\x,\y); \node[person] at (\x,\y){\n};}
+  \node[dot,fill=Rust] at (o){};\node[Rust,right] at (.05,.85){$h$};
+  \node at (0,-.94) {$\sum_h d_h\,\ket{h,h,h}$};
+  \node[Muted,font=\small\sffamily] at (0,-1.55) {同一指标给三方};
+\end{scope}
+\begin{scope}[xshift=9.4cm]
+  \draw[Light,->] (-1.55,.85)--(1.6,.85);
+  \draw[Light,->] (0,-.35)--(0,2.25);
+  \draw[wire,->] (.94,.85) arc (0:345:.94);
+  \draw[hot,->] (.94,.85) arc (0:54:.94);
+  \node[dot] at (0,.85){}; \node[below left] at (0,.85){$0$};
+  \node[dot] at (.94,.85){}; \node[right] at (.98,.85){$1$};
+  \node[dot,fill=Rust] at ({.94*cos(54)},{.85+.94*sin(54)}){};
+  \node[above right,Rust] at ({.94*cos(54)},{.85+.94*sin(54)}){$z$};
+  \node at (0,-.94) {$\bigl(\int_{\gamma_i}\omega_j\bigr)_{ij}$};
+  \node[Muted,font=\small\sffamily] at (0,-1.55) {路径和被积式各给一标};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\illust{左图与中图中的线表示等值约束。右图是复平面上的积分路径。它们画在一起，是为了问哪些数据容许被改写。}
+
+\subsection{同一张表的两种物理读法}
+先给 $A,B,C$ 各一份可任意填写的 $2\times2$ 矩阵，行列号都取 $0,1$。
+用前两份求 $AB$，用第三份作探针。标量读数是
+\begin{equation}\label{eq:mmfunctional}
+ \tr(ABC)=\sum_i(ABC)_{ii}
+          =\sum_{i,k}(AB)_{ik}C_{ki}
+          =\sum_{i,j,k}A_{ij}B_{jk}C_{ki}.
+\end{equation}
+若 $C$ 只在 $(k,i)$ 处填 $1$，其余填零，读数恰为 $(AB)_{ik}$。因此能对一切 $C$ 算出读数就能恢复矩阵乘法的所有输出。这里没有取复共轭。把 $C_{ki}$ 看成探测系数时，配对是双线性的。
+
+设 $e_{ij}$ 表示一张只有 $(i,j)$ 处为 $1$ 的表。把式中系数收拢为
+\begin{equation}\label{eq:mmtensor}
+  M=\mmt=\sum_{i,j,k=0}^1 e_{ij}\otimes e_{jk}\otimes e_{ki}.
+\end{equation}
+式中的 $e_{ij}$ 在算法读法中表示抽取矩阵元的线性函数。在态的读法中把这组基对应到 $\ket{ij}$。由此定义一个三方纯态 $M/\sqrt8$。八项的三个复合标号彼此不同，因而两两正交，给出了分母 $\sqrt8$。
+
+现在只看下标。$i$ 在甲的第一格和丙的第二格各出现一次。$j$ 在甲的第二格和乙的第一格各出现一次。$k$ 在乙的第二格和丙的第一格各出现一次。把六个寄存器按相同的字母配成三对，便有
+\[
+ \frac{M}{\sqrt8}
+  =\left(\frac{\ket{00}+\ket{11}}{\sqrt2}\right)_{\!C_2 A_1}
+   \otimes\left(\frac{\ket{00}+\ket{11}}{\sqrt2}\right)_{\!A_2 B_1}
+   \otimes\left(\frac{\ket{00}+\ket{11}}{\sqrt2}\right)_{\!B_2 C_1}.
+\]
+等号按寄存器名字对齐，各方手中仍是原来的两格。一次矩阵乘法的系数恰好组成沿三角形三条边分发的三对 Bell 态。
+
+\lead{注}把 $i$ 的两份标签写在一起只为方便读式。若把甲和丙的两个寄存器交给同一位实验员，让他联合操作，站点划分就变了。后文关于局域操作的界都要先固定谁能拿到哪些格子。
+
+\subsection{七个乘积怎样制备三条边}
+
+沿用式~\eqref{eq:mmfunctional}，记
+\[
+ A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ B=\begin{pmatrix}e&f\\g&h\end{pmatrix}.
+\]
+通常逐项相乘用八个乘积。这里允许先分别把 $A$ 的元素和 $B$ 的元素线性组合，再做相乘。取 Strassen 的七个乘积\cite{Strassen69}
+\begin{equation}\label{eq:seven}
+ \begin{aligned}
+ u&=(a+d)(e+h), & v&=(c+d)e,\\
+ w&=a(f-h),      & x&=d(g-e),\\
+ y&=(a+b)h,      & z_0&=(c-a)(e+f),\\
+ t&=(b-d)(g+h).
+ \end{aligned}
+\end{equation}
+下标 $0$ 用来区别稍后讨论的相位 $z$。将它们相加减，四项逐个展开为
+\[
+\begin{aligned}
+ u+x-y+t&=ae+ah+de+dh+dg-de-ah-bh\\
+        &\quad+bg+bh-dg-dh=ae+bg,\\
+ w+y&=af-ah+ah+bh=af+bh,\\
+ v+x&=ce+de+dg-de=ce+dg,\\
+ u-v+w+z_0&=ae+ah+de+dh-ce-de+af-ah\\
+          &\quad+ce+cf-ae-af=cf+dh.
+\end{aligned}
+\]
+每一行都得到了所要的矩阵元。七个乘积怎样同时给出三方张量？把四个输出乘以 $C_{00},C_{10},C_{01},C_{11}$ 并相加。例如 $u$ 的系数是 $C_{00}+C_{11}$，$v$ 的系数是 $C_{01}-C_{11}$。其余五个系数依次为
+\[
+ C_{10}+C_{11},\quad C_{00}+C_{01},\quad
+ C_{10}-C_{00},\quad C_{11},\quad C_{00}.
+\]
+故 $\tr(ABC)$ 是七项 $\alpha_s(A)\beta_s(B)\gamma_s(C)$ 的和，每一项的三个因子都只看一方的数据。
+
+取一个三人共享的七值标签
+\[
+  D_{\{A,B,C\}}(7)=\sum_{s=1}^{7}\ket s_A\ket s_B\ket s_C .
+\]
+甲把 $\ket s$ 映成线性式 $\alpha_s$ 的系数列，乙、丙分别映成 $\beta_s,\gamma_s$ 的系数列。三人不必知道别人的输入。因为三个 $s$ 总是一致，输出正是 $M$。等号在每个分量上成立，理由是三个输入表都可以只开一个矩阵元。
+
+\lead{注}这里数的是双线性乘法次数。输入端加减法、输出整形、缩放因子、量子实验里成功的概率都没有计入。这个算法给了一个七项表达式，尚未证明六项表达式不存在。更要紧的是，如果两个乘法问题一起做，中间标签可以重新编组。把单份的最优数平方，未必得到两份的最优数。
+
+\subsection{什么信息会随换基消失}
+
+把三方标签缩到两值，令
+\begin{equation}\label{eq:Dz}
+ D(z)=\ket{000}+z\ket{111},\qquad z\in\C .
+\end{equation}
+$D(z)$ 是未归一化的系数表。若 $z\ne0$，只需在甲处用 $\diag(1,z^{-1})$ 就能把它变成 $D(1)$，逆操作是 $\diag(1,z)$。例如 $z=2$，两者在允许可逆线性变化的问题中等价。若只允许酉变换，归一化后甲方的约化密度矩阵的特征值是 $1/5,4/5$，因为另外两人的 $\ket{00}$ 和 $\ket{11}$ 正交，偏迹只留下两项模方。$D(1)$ 的相应特征值是 $1/2,1/2$，故二者不能局域酉等价。
+
+接下来取 $|z|=1$。在甲处反复施加同一个门 $\diag(1,z)$，也固定测量的基。第 $q$ 步所得是 $D(z^q)/\sqrt2$。在这种实验里，重新选择一个随 $q$ 变化的校正门会改变问题。只测计算基时始终各有一半概率读到 $000$ 或 $111$。怎样知道相对相位回来了没有？
+
+令 $X$ 交换 $0,1$。它在 $\ket\pm=(\ket0\pm\ket1)/\sqrt2$ 上的特征值为 $\pm1$。三人同时测 $X$，把读数相乘。记乘积为 $-1$ 的概率为 $p_q$。三个符号之积为负的读数有四种。每一种读数的振幅为
+\[
+   \frac{1}{\sqrt2}\frac{1-z^q}{(\sqrt2)^3}=\frac{1-z^q}{4},
+   \qquad
+   p_q=4\left|\frac{1-z^q}{4}\right|^2=\frac{|1-z^q|^2}{4}.
+\]
+若 $z=\ii$，则 $p_q$ 按 $1/2,1,1/2,0$ 重复。另一个单位复数 $z=(3+4\ii)/5$ 在第一步给 $p_1=1/5$。后文会证明，它的 $p_q$ 可以任意接近零，却永远达不到零。为了谈“多接近”，我们还要学一种和换基有关的限制。
+
+\subsection{积分也能排成一张表}
+
+设 $z$ 在单位圆上，$z\ne1$。画一条从 $1$ 到 $z$ 的圆弧 $\gamma$ 和一条从 $1$ 出发绕原点逆时针一周的圆 $\sigma$。对两条路径分别积下面两种微分
+\[
+     \omega_1=\frac{\dd x}{z-1},\qquad \omega_2=\frac{\dd x}{x}.
+\]
+第一列只需把端点相减。第二列用 $x=e^{\ii t}$，于是 $\dd x=\ii e^{\ii t}\dd t$。令 $\theta$ 为沿弧走过的带符号角度，单位是周，就有
+\begin{equation}\label{eq:period-table}
+ B=\begin{pmatrix}\int_\gamma\omega_1&\int_\gamma\omega_2\\
+                   \int_\sigma\omega_1&\int_\sigma\omega_2\end{pmatrix}
+   =\begin{pmatrix}1&2\pi\ii\theta\\0&2\pi\ii\end{pmatrix}.
+\end{equation}
+右上角正是沿所选路径的 $\log z$。若让弧先多绕一周，就给第一行加上第二行，$\theta$ 增加 $1$。这不影响任意整步的 $z^q$。
+
+任意复数行变换能把可逆的 $B$ 化成单位矩阵。可是给第一行减去 $\theta$ 倍第二行，是否还代表走了一条路径？如果只能整圈绕行，系数必须是整数。如果允许把若干路径的积分加起来再除以同一个正整数，系数可以是有理数。能否用后一种操作把右上角变成零，等价于问 $\theta$ 是否有理。
+
+三个问题从这里分出两条路。固定输入输出空间，问哪些局域操作能精确完成变换，就要比较整张表。固定路径和代数定义的微分，问常数能否满足某些等式或特别接近等式，就要保留系数属于哪个数域的信息。两条路还会在一个步骤会合。把一张表与自身相乘，原先的二次问题就成了关于乘积表的一次问题。
