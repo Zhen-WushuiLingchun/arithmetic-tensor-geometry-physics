@@ -1,0 +1,806 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\usepackage[a4paper,margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,tabularx,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{hyperref,bookmark}
+\definecolor{inkblue}{HTML}{163A59}
+\definecolor{teal}{HTML}{176D73}
+\hypersetup{colorlinks=true,linkcolor=inkblue,urlcolor=teal,citecolor=inkblue,pdftitle={张量算术几何及其在物理中的应用：讲义写作与研究方案},pdfauthor={}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 张量算术几何及其在物理中的应用}
+\fancyhead[R]{\small 写作方案 v0.1}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\linespread{1.12}
+\setlist{itemsep=0.3em,topsep=0.4em,leftmargin=2em}
+\ctexset{section={format=\Large\bfseries\color{inkblue}},subsection={format=\large\bfseries\color{inkblue}},subsubsection={format=\normalsize\bfseries}}
+\newtheorem{proposition}{命题}[section]
+\newtheorem{lemma}[proposition]{引理}
+\theoremstyle{definition}\newtheorem{example}[proposition]{算例}
+\newtcolorbox{keybox}[1]{breakable,colback=teal!4,colframe=teal!45,boxrule=0.5pt,arc=1mm,title={#1},fonttitle=\bfseries,coltitle=black,colbacktitle=teal!10}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathbb F}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\Res}{Res}\DeclareMathOperator{\trdeg}{trdeg}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dd}{\mathrm d}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\allowdisplaybreaks
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{20mm}
+{\sffamily\color{teal}\large 学习讲义与可复现研究的共同设计}\par
+\vspace{12mm}
+{\Huge\bfseries 张量算术几何\\[5mm]及其在物理中的应用}\par
+\vspace{12mm}
+{\LARGE 讲义写作与研究方案}\par
+\vspace{6mm}
+{\large 从有限维张量、曲线积分与具体物理问题逐步进入}\par
+\vspace{18mm}
+\begin{keybox}{建议的成书方式}
+以四类算例贯穿全书：\textbf{code states 与几何代价、弦振幅的 MZV 系数、单摆与椭圆 periods、无限维推广的连续性障碍}。先完成能独立阅读的核心版本，再扩展高点振幅、relative periods、KZ/VOA 与算子代数。
+\end{keybox}
+\vfill
+\noindent 版本：v0.1\qquad 文献核对日期：2026 年 12 月 13 日\par
+\noindent 本文件是写作设计与算例可行性报告，不是已经完成的整部讲义。\par
+\noindent 本轮包含若干完整的初等推导和计算核对；不声称已完成新的物理定理或 Lean 构建。\par
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+
+\section{总体判断：怎样使这部讲义真正有用}
+
+这部讲义的目标应当是：读者能够把一个明确的物理问题转换为张量算术几何的输入，逐条核对假设，完成有限计算，并清楚指出结论的物理含义。背景介绍、定义与证明都围绕这个能力组织。
+
+建议正式书名采用\textbf{《张量算术几何及其在物理中的应用》}，副标题可用\textbf{“从线性代数到 periods、量子纠缠与散射振幅”}。正文以中文解释，关键术语第一次出现时保留英文并给定义。
+
+\begin{keybox}{四个必须兑现的目标}
+\begin{enumerate}
+\item 给出至少一个可直接计算的几何泛函，展示如何避免显式展开巨大张量。
+\item 给出至少一个算术独立性定理的物理使用实例，写清旧方法已经知道什么、新输入补上什么。
+\item 给出至少一个严格的失败例子，说明工具不能推出哪些看似自然的结论。
+\item 提供可复现计算与小规模形式化，使正文的每个应用都有具体、可检查的数学接口。
+\end{enumerate}
+\end{keybox}
+
+不应将“新理论刚出现”作为工作价值的唯一根据。更有说服力的贡献是：补全原文中不适合初学者的论证；建立一个此前没有详细写出的物理字典；完成一个有明确基线的计算或证明；发现一个会影响使用方法的限制。至于是否具有文献新颖性，需要逐个结论查新。
+
+\subsection{对上一轮讨论需要保留的修正}
+
+第一，必须区分一个特定的 spectral functional $H$ 与逐点上确界 $\mathcal P=\sup_H H$。对每个 $H$ 成立的严格张量积可加性，不自动成为 $\mathcal P$ 的严格可加性。通常只能直接推出
+\[
+\mathcal P(T\otimes U)\leq\mathcal P(T)+\mathcal P(U).
+\]
+具体共享指标张量或其幂次上可以有更强结论，但必须单独说明。参见 ATG Theorem 1.1。\cite{ATG}
+
+第二，公开的 \texttt{lean/docs/382.md} 明确说，Comparator statements 不覆盖一般 tensor bounds、Hodge filtration 的 adelic comparison、period monodromy theorem 及 abelian varieties 的 Mumford--Tate 猜想。因此不能由数论终端结论的核验，推断整套几何工具及其物理应用均已形式化。这个限制针对公开核查范围，不是断言仓库中不存在任何相关中间代码。\cite{Scope}
+
+第三，新理论给出某种数值独立性，并不自动提供更快的积分算法，也不自动产生新的动力学。我们在每个案例中都要明确：减少的是算式规模、待求参数、证明中的猜测，还是某种复杂度下界。
+
+\subsection{篇幅与证明范围}
+
+本轮核读的三个主文档分别为 ATG 104 页、Adelic comparison 218 页、Periods 125 页，合计 447 页。完整逐行展开这些研究级证明，还要补足背景，不可能诚实地压缩成一本很薄的本科教材。
+
+因此建议：\textbf{首个完整可读版本 80--100 页；主讲义最终约 240--300 页，另留证明附编。}这只是编辑预算，不是对所有深层证明都能在该篇幅内讲完的承诺。核心初等证明在正文完整写出；研究级定理完整列出假设、结论、用途、原文定位，详细证明分步扩充到附编。
+
+\section{读者路径与“不跳步”的写作规则}
+
+\subsection{入门先修与随用随学的内容}
+
+起点要求是大学线性代数、微积分、基础复数与量子态记号。读者不需要在开始前掌握 motives、\'{e}tale cohomology 或 VOA。
+
+\begin{longtable}{L{0.20\textwidth}L{0.34\textwidth}L{0.38\textwidth}}
+\toprule
+阶段 & 所需知识 & 进入下一阶段前能够完成的计算\\\midrule\endhead
+有限维张量 & 矩阵秩、基变换、张量积、内积 & 手写一个三指标张量的三种 flattening，算 GHZ 和 wire 的秩。\\
+几何与谱 & 凸包、投影宽度、直和、保序映射 & 算线段和三角形的几何代价；解释积分 cut rank 的失败。\\
+算术比较 & 整除性、有理数绝对值、有限域、行列式 & 证明有理数乘积公式；完整推导矩阵两误差界。\\
+Periods & 路径积分、闭形式、同调、相对同调 & 从 $\C^\times$ 算 $2\pi i$、从单摆算椭圆积分。\\
+代数群与独立性 & 多项式关系、代数簇维数、群轨道 & 用群轨道解释超越次数下界，并检查实际物理投影。\\
+物理应用 & 按专题补弦振幅、稳定子或 QFT & 完成 code state、六阶 Gamma 因子、纯椭圆 period 三个计算。\\
+\bottomrule
+\end{longtable}
+
+每一章前设置三道先修自测，附完整解答。不会的内容直接指向一个短的预备小节，而不是给出一串必须先读的书目。
+
+\subsection{每节使用同一套讲解次序}
+
+\begin{enumerate}
+\item \textbf{先提出一个具体问题。}例如“为什么两个张量所有单点 cut rank 相同，却仍有不同的转换障碍？”
+\item \textbf{先算最小例子。}从 $2\times2$ 矩阵、四 qubit code 或一个一维积分开始。
+\item \textbf{再给定义。}注明底域、空间、指标、归一化以及每个符号的类型。
+\item \textbf{分步证明。}每个等式标明使用了代入、展开、换序、秩不等式或哪个已证结论。对换序与极限写出适用条件。
+\item \textbf{返回原问题。}解释定理实际排除了什么，是否需要额外的物理假设。
+\item \textbf{给反例与练习。}每节至少有一个假设失效的例子；习题的详细解答放独立附编。
+\end{enumerate}
+
+正文不使用“容易看出”“类似可得”替代关键推导。若几个计算类似，应至少把第一个完整展开，之后明确给出代入表，而不是直接跳到结果。长证明可以拆成编号小步，但每个小步必须说明它为何必要。
+
+\subsection{如何诚实地使用深层定理}
+
+例如调用 Period orbit theorem 时，单独列出一个“使用条件”段落：数域是什么，Betti/de Rham/$2$-adic 实现是什么，比较矩阵如何选择，哪些 subquotients 是兼容的。随后给出在该实例中对应的对象。
+
+这与省略推导不同：我们明确告诉读者哪里是在证明、哪里是在调用外部定理。读者能完整检验应用，同时可以沿着依赖关系进入证明附编。
+
+\section{建议目录：按知识依赖组织，按算例推动}
+
+下表是主讲义的建议目录。页数为排版预算，包含本章例题，允许根据试读调整。
+
+\begin{longtable}{L{0.07\textwidth}L{0.27\textwidth}L{0.48\textwidth}L{0.07\textwidth}}
+\toprule
+章 & 主题 & 本章必须交付的能力或结果 & 页数\\\midrule\endhead
+0 & 前言与结果导览 & 从 Strassen 张量谱到 Euclidean geometry、ATG、periods；区分已发表主张、核验范围与物理设想。 & 8\\
+1 & 张量、量子态与局域映射 & 逐项计算 flattening、Schmidt 分解、wire/GHZ；解释 SLOCC 与概率任务差别。 & 12\\
+2 & Placement 与凸几何 & 线段、三角形、平均宽度；用三点共线例说明 cut rank 积分为何不总是谱点。 & 14\\
+3 & 谱点与几何泛函 & restriction、直和、张量积、$H$ 与 $\mathcal P$；GHZ/CW 转换率上界的完整推论。 & 18\\
+4 & 算术如何进入张量 & 从整除性与乘积公式到两误差矩阵界；列明高阶张量定理增加了什么。 & 20\\
+5 & 积分、同调与 periods & 从圆周与相对路径到 de Rham/Betti 比较；从单摆首次得到椭圆曲线。 & 18\\
+6 & Filtration 与 adelic comparison & 先讲有限维 flags 与适配基，再说明 Hodge 数据如何进入局部--整体比较。 & 18\\
+7 & 群轨道与超越次数 & 用“保持张量的矩阵群”引入 Tannakian 思路；Period orbit theorem、MZV 结论及假设检查。 & 18\\
+8 & Code states、CSS 与同调 & 证明投影秩公式；精确计算几何泛函；分析逻辑扇区与几何切割能检测的信息。 & 24\\
+9 & 弦振幅与 EFT 系数 & Gamma 因子到六阶，MZV 基、乘法表、factorization、monodromy；接现有共线 pion 工作。 & 22\\
+10 & 椭圆物理与 sunrise & 单摆周期/作用量字典；纯 period 与非齐次 Feynman 积分分开；提出可验证的投影问题。 & 22\\
+11 & KZ、associator 与 CFT & 从一个二维 KZ 系统到 MZV；说明已有弦积分算法，区分 formal expansion 与固定 level。 & 16\\
+12 & 无限维与算子代数 & 证明精确秩代价的不连续性；研究平滑、能量约束、后选择概率和截断极限。 & 14\\
+13 & 拓扑、VOA 与 WKB 的推广 & 具体接口、需要新增的结构、不能推广的反例；不预告尚未证明的统一理论。 & 14\\
+14 & 研究课题与形式化实践 & 有限目标、比较基线、验收标准、查新；逐项对应数学陈述、计算和 Lean 范围。 & 8\\
+\bottomrule
+\end{longtable}
+
+以上正文预算约 246 页。约 20--30 页的术语、练习解答与技术附录可独立成册，避免打断主线。主讲义与证明附编的最终长度应以内容为准。
+
+\subsection{第一版不必按目录顺序写}
+
+实际写作宜先完成三个局部闭环：有限维张量与 code states；Gamma 因子与系数分离；单摆与 period 字典。确定这三个闭环都能读懂、算完，再回填统一的数学背景。
+
+第一版可以由第 0--4 章的基础部分，加第 8、9 章的核心案例组成，形成 80--100 页可读文本。其后再加入 periods 主线；深层 Hodge 证明单独扩写。这样每次迭代都产生完整可用内容。
+
+\section{前言与导论应怎样写}
+
+\subsection{前言的四段逻辑}
+
+第一段从物理问题开始：多体波函数需要多大的张量资源；振幅中出现的常数是否独立；某个积分的复杂性来自动力学，还是来自其背后的几何？这些问题分别触及代数、几何与算术。
+
+第二段回到张量复杂度。Strassen 的渐近谱把局域映射下的张量转换转成一族保序半环映射的问题；quantum functionals 已把量子熵引入这个框架。\cite{CVZ} 新的 Euclidean tensor geometry 又为张量指标加入 placement，并为共享指标赋予平均宽度代价。\cite{ETG}
+
+第三段说明算术为什么出现：同一个量在实数绝对值中可能很小，而在 $p$-adic 意义上因整除性受到另一种约束；矩阵行列式已经能表现这种冲突。ATG 把这一思想提升到高阶张量，再经 adelic comparison 进入 Hodge 与 periods。\cite{ATG,Adelic,Periods}
+
+第四段陈述本讲义的任务：将可调用定理变成可复算的物理案例，保留适用条件和反例，并把可能的新应用写成有明确目标的研究问题。
+
+\subsection{导论的结果表}
+
+\begin{longtable}{L{0.27\textwidth}L{0.35\textwidth}L{0.30\textwidth}}
+\toprule
+结果类型 & 原文提供的内容 & 讲义中的作用\\\midrule\endhead
+几何张量比较 & 谱泛函、平均宽度、两误差张量界 & 解释资源转换障碍与算术稳定性。\\
+Abelian code tensors & 从几何切割秩计算共同谱值 & 直接连接 code states、CSS 与有限域线性代数。\\
+Adelic/Hodge 比较 & 将局部比较偏差与高度联系 & 解释从有限维张量到 periods 的桥梁。\\
+Period orbit bound & 特定兼容系统的代数关系受群轨道控制 & 把关系问题转成群与投影维数问题。\\
+数论应用 & Schanuel、数值 MZV 独立性等公开结果 & 为振幅分系数提供可引用的数学输入。\\
+物理应用 & 需要逐个建立数学字典与检查假设 & 不从数论结论直接推出所有物理模型的性质。\\
+\bottomrule
+\end{longtable}
+
+结果导览篇幅宜控制在约 8 页；Schanuel 与 $e+\pi$ 用一页解释价值即可。大部分篇幅用于教会读者如何使用工具。
+
+\subsection{第一个关键证明：实数小误差与整除性如何共同约束秩}
+
+正式第 4 章应完整展开原文 Theorem 2.1 的单位矩阵情形。下面给出可作为样章起点的推导。设 $r\ge1$，$b\ge0$、$q\ge1$ 为整数，$0\le\varepsilon<1$，且
+\[
+I_r=Z+G+E,\qquad Z\in2^{-b}\Z^{r\times r},\quad
+G\in2^q\Z^{r\times r},\quad \|E\|_F\le\varepsilon\sqrt r.
+\]
+记 $B=I_r-E=Z+G$，$s=\rank B$，$R=\rank Z$。
+
+\paragraph{第一步：小的实数误差不能抹掉太多方向。}
+取 $\ker B$ 的正交基 $v_1,\ldots,v_{r-s}$，并扩充为整个空间的正交基。在这些方向上，$Bv_j=0$，所以 $Ev_j=v_j$。Frobenius 范数等于任意正交基下各像向量范数平方的和，因此
+\[
+\|E\|_F^2\ge\sum_{j=1}^{r-s}\|Ev_j\|^2=r-s.
+\]
+结合假设得 $s\ge(1-\varepsilon^2)r>0$。
+
+\paragraph{第二步：整除性给一个非零子式的下界。}
+取 $B$ 的非零 $s\times s$ 子式 $D$。先设 $R<s$。把对应矩阵的每一行写为来自 $Z$ 的行与来自 $G$ 的行之和，按行多线性展开行列式。若一项选用了 $t>R$ 行 $Z$，这些行线性相关，该项为零。其余项的 $t$ 满足 $t\le R$；把每行的公因子提出后，该项属于
+\[
+2^{q(s-t)-bt}\Z\subseteq2^{q(s-R)-bR}\Z.
+\]
+所有非零项的和仍在后一个离散子群中。因为 $D\ne0$，
+\[
+|D|\ge2^{q(s-R)-bR}.
+\]
+这里即使指数为负也成立：$2^a\Z$ 的非零元素绝对值至少为 $2^a$。
+
+\paragraph{第三步：同一个子式还受实数范数上界。}
+对应的 $I_r$ 子矩阵最多含 $s$ 个 1，故其 Frobenius 范数不超过 $\sqrt s$。三角不等式给对应的 $B$ 子矩阵 $B_*$ 满足
+\[
+\|B_*\|_F\le\sqrt s+\varepsilon\sqrt r.
+\]
+若其奇异值为 $\sigma_1,\ldots,\sigma_s$，由均方--几何平均不等式，
+\[
+|D|=\prod_i\sigma_i
+\le\left(\frac{\sum_i\sigma_i^2}{s}\right)^{s/2}
+\le\left(1+\varepsilon\sqrt{r/s}\right)^s.
+\]
+
+\paragraph{第四步：比较上下界，保留边界情形。}
+取二进制对数后，
+\[
+(q+b)R\ge s\left[q-\log_2\left(1+\varepsilon\sqrt{r/s}\right)\right].
+\]
+令 $c_\varepsilon=\log_2(1+\varepsilon/\sqrt{1-\varepsilon^2})$。由第一步，括号中的对数不超过 $c_\varepsilon$。如果 $q\le c_\varepsilon$，下式右端非正，结论由 $R\ge0$ 立即成立；若 $q>c_\varepsilon$，可以用 $s\ge(1-\varepsilon^2)r$ 得到
+\begin{equation}
+R\ge(1-\varepsilon^2)r\,
+\frac{q-c_\varepsilon}{q+b}.
+\label{eq:two-error-demo}
+\end{equation}
+若此前排除的 $R\ge s$ 发生，由 $0<(q-c_\varepsilon)/(q+b)\le1$ 也得到同一结论。这补全了所有情形。
+
+此证明真正使用了两个不同输入：Frobenius 小误差限制丢失的方向；dyadic 分母和整除性限制子式的最小非零大小。高阶 ATG 的工作，是在没有单一行列式足以控制全部多体结构时建立相应比较工具。原文的整除性模型不等同于一般实验噪声模型。
+
+\section{算例一：code states 的实际计算与拓扑接口}
+
+\subsection{为什么将它列为首要主线}
+
+ATG Appendix A, Theorem A.1 为 abelian code tensors 提供精确的 Gaussian cut formula。\cite{ATG} 这里有明确的计算对象、有限域算法和量子态解释，比直接猜测与全息极值曲面的关系更适合作为教学主案例。
+
+设 $C\subset\F_p^n$ 是维数 $k$ 的线性码，$G$ 是满行秩的 $k\times n$ 生成矩阵。量子态是
+\[
+\ket C=\frac1{\sqrt{|C|}}\sum_{c\in C}\ket{c_1,\ldots,c_n}.
+\]
+物理 Hilbert 空间的系数域是 $\C$，而标签与矩阵 $G$ 的线性代数在 $\F_p$ 上进行。这两个域必须明确区分。
+
+\subsection{完整证明切割秩公式}
+
+令 $S$ 是一组站点，$S^c$ 是其补集。记
+\[
+C_S=\{c\in C:c_{S^c}=0\},\qquad C_{S^c}=\{c\in C:c_S=0\}.
+\]
+投影 $\pi_S:C\to\F_p^S$ 的核是 $C_{S^c}$，所以
+\[
+|\pi_S C|=\frac{|C|}{|C_{S^c}|},\qquad
+|\pi_{S^c} C|=\frac{|C|}{|C_S|}.
+\]
+现在按商群 $C/(C_S\oplus C_{S^c})$ 分组。每个陪集的元素可写成
+\[
+c+u+v,\qquad u\in C_S,\quad v\in C_{S^c}.
+\]
+其在两侧的投影分别为 $c_S+u_S$、$c_{S^c}+v_{S^c}$，因此该陪集在 flattening 矩阵中形成一个全 1 的矩形块。不同陪集的行支撑互不重叠：若两个行投影重合，其代表的差经过减去 $C_S$ 中元素后就在 $C_{S^c}$ 中，故原本就是同一个商群元素。列支撑同理。
+
+每个全 1 块的秩为 1，于是
+\begin{equation}
+r_C(S)=\frac{|C|}{|C_S|\,|C_{S^c}|}
+=\frac{|\pi_SC|\,|\pi_{S^c}C|}{|C|}.
+\label{eq:code-rank}
+\end{equation}
+又因 $|\pi_S C|=p^{\rank G_S}$，
+\begin{equation}
+\log_2r_C(S)
+=\bigl(\rank G_S+\rank G_{S^c}-k\bigr)\log_2p.
+\label{eq:rank-g}
+\end{equation}
+所有块具有相同大小。对归一化态，每个非零 Schmidt 值均为 $r_C(S)^{-1/2}$，所以这一类态还满足
+\[
+S(\rho_S)=\log_2r_C(S).
+\]
+最后一式依赖平坦 Schmidt 谱；不能推广到任意态。
+
+\subsection{从秩到新几何量}
+
+把第 $j$ 个站点放在 $x_j\in\R^d$。原定理给出
+\begin{equation}
+H(\ket C;x)=\frac{\sqrt{2\pi}}2\,
+\mathbb E_{g\sim N(0,I_d)}\int_\R
+\log_2r_C\bigl(\{j:g\cdot x_j>t\}\bigr)\,\dd t.
+\label{eq:gauss}
+\end{equation}
+关键新增步骤是：在这一类张量上，此切割积分确实等于谱几何泛函，而且与谱系统的选择无关。对一般张量直接把积分当成定义会失败。
+
+在直线上，若 $x_1<\cdots<x_n$，令 $S_a=\{1,\ldots,a\}$，由 $\mathbb E|g|=\sqrt{2/\pi}$ 可直接得到
+\begin{equation}
+H(\ket C;x)=\sum_{a=1}^{n-1}(x_{a+1}-x_a)
+\bigl(\rank G_{S_a}+\rank G_{S_a^c}-k\bigr)\log_2p.
+\label{eq:line-code}
+\end{equation}
+因此直线排列只需 $n-1$ 组有限域矩阵秩。一般固定低维 placement 的投影顺序也可按原文 Proposition A.5 处理，但不在未分析输入维数时宣称任意维都具有相同复杂度。
+
+\subsection{两个四 qubit 精确示范}
+
+\paragraph{示范 A：同样四个站点，改变配对。}
+将站点放在 $0,1,2,3$。两态
+\[
+\ket{\Phi}_{12}\ket{\Phi}_{34},\qquad
+\ket{\Phi}_{13}\ket{\Phi}_{24}
+\]
+在三个连续切割处的 $\log_2r$ 分别是 $(1,0,1)$ 和 $(1,2,1)$。由式\eqref{eq:line-code}得到 $H=2$ 与 $H=4$。数值单位为 bit 乘 placement 长度单位，不是能量。
+
+\paragraph{示范 B：固定几何量也会遗漏纠缠差异。}
+四站点依次位于单位正方形，取
+\[
+C=\{(a,b,a,a+b):a,b\in\F_2\},
+\]
+\[
+\ket C=\tfrac12(\ket{0000}+\ket{0101}+\ket{1011}+\ket{1110}).
+\]
+与两条对角线上的 Bell pairs 比较：
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+切割类型 & $\log_2r_C$ & $\log_2r_{\Phi_{13}\Phi_{24}}$\\\midrule
+任一单点 & 1 & 1\\
+任一相邻两点 & 2 & 2\\
+$\{1,3\}\mid\{2,4\}$ & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+直线半空间不能单独选出正方形的两个对角顶点。因而式\eqref{eq:gauss}看到的所有非退化切割相同，两态都有 $H=2\sqrt2$，尽管对角 bipartition 的纠缠不同。这是由原定理得到的教学推论，尚未完成新颖性检索。
+
+\subsection{与代数拓扑的具体结合}
+
+从有限链复形
+\[
+C_2\xrightarrow{\partial_2}C_1\xrightarrow{\partial_1}C_0,
+\qquad \partial_1\partial_2=0,
+\]
+取边上 qudits，并令码 $C=\im\partial_2$。$X$ 型操作沿边界平移标签，$Z$ 型检查来自 $\partial_1$ 的行。广义 Pauli 交换因子为 $\exp(2\pi i\langle b,a\rangle/p)$；由 $\partial_1\partial_2=0$，相应操作对易。
+
+标准 homological/CSS codes 已有成熟理论。\cite{Homological} 本讲义的新接口是把这些态的边界矩阵直接送入几何泛函。
+
+对于一个 cycle $h$，陪集态 $\ket{h+C}$ 由逐站点 $X^{h_j}$ 作用于 $\ket C$ 得到。局域可逆不变性立即给
+\[
+H(\ket{h+C};x)=H(\ket C;x).
+\]
+因此该量不能单独区分这些逻辑扇区。可进一步研究带逻辑参考寄存器的编码态
+\[
+\ket\Omega\propto\sum_h\ket h_R\otimes\ket{h+C}.
+\]
+选定线性的 cycle representatives 后，这仍可写成扩展标签空间中的线性 code tensor。能否从其几何响应提取有用的拓扑信息，是具体的研究问题；其数值仍依赖 placement，不能直接称为拓扑不变量。
+
+\section{算例二：六阶弦振幅、系数分离与因子化耦合}
+
+\subsection{已有计算与新输入分别是什么}
+
+四点开弦振幅中 Gamma 函数因子的展开，以及多点振幅的 motivic MZV 分解，早已有系统研究。\cite{SS} KZ/Drinfeld associator 把更高点世界面积分的展开转成矩阵运算，也是已有成果。\cite{Associator}
+
+新数论结果补上的重要输入是数值 MZV 基的独立性及其分次结构。\cite{Zeta} 因而本章要让读者看到：旧计算现在怎样与新的严格关系判别结合，而不是把所有既有简化归功于 ATG。
+
+\subsection{完整到六阶的课堂计算}
+
+固定无量纲变量 $x,y$，定义
+\[
+V(x,y)=\frac{\Gamma(1+x)\Gamma(1+y)}{\Gamma(1+x+y)}.
+\]
+物理 Mandelstam 变量与 $x,y$ 的符号、$\alpha'$ 归一化须在具体振幅模型中另行固定。这里以总次数表示阶数。
+
+由 $\log\Gamma$ 的局部展开，线性项抵消，得到
+\[
+\log V=\sum_{n\ge2}\frac{(-1)^n\zeta(n)}n
+\bigl[x^n+y^n-(x+y)^n\bigr].
+\]
+令 $L_n$ 为总次数 $n$ 的部分，则
+\begin{align*}
+L_2&=-\zeta(2)xy,\\
+L_3&=\zeta(3)xy(x+y),\\
+L_4&=-\zeta(4)xy(x^2+\tfrac32xy+y^2),\\
+L_6&=-\zeta(6)xy(x^4+\tfrac52x^3y+\tfrac{10}3x^2y^2+\tfrac52xy^3+y^4).
+\end{align*}
+把 $e^{L_2+L_3+\cdots}$ 展开，只保留六阶：一次项给 $L_6$；二次项的次数分拆是 $2+4$ 与 $3+3$；三次项只有 $2+2+2$。因此
+\[
+V_6=L_6+L_2L_4+\tfrac12L_3^2+\tfrac16L_2^3.
+\]
+偶数 zeta 值满足
+\[
+\zeta(2)\zeta(4)=\tfrac74\zeta(6),\qquad
+\zeta(2)^3=\tfrac{35}8\zeta(6).
+\]
+所以 $x^4y^2$ 的 $\zeta(6)$ 系数是 $-5/2+7/4=-3/4$；$x^3y^3$ 的系数是
+\[
+-\frac{10}{3}+\frac{21}{8}-\frac{35}{48}=-\frac{23}{16}.
+\]
+最终
+\begin{equation}
+\begin{aligned}
+V_6={}&-\zeta(6)xy\left(x^4+\frac34x^3y+\frac{23}{16}x^2y^2+\frac34xy^3+y^4\right)\\
+&+\frac{\zeta(3)^2}{2}x^2y^2(x+y)^2.
+\end{aligned}
+\label{eq:V6}
+\end{equation}
+随附计算脚本精确核对这个有限阶恒等式。它不以数值拟合证明 $\zeta(6)$ 与 $\zeta(3)^2$ 的独立性；独立性是所引用新定理的输入。
+
+\subsection{最适合先形式化的接口命题}
+
+\begin{proposition}[系数分离]
+设 $k\subset\C$ 是域，$b_1,\ldots,b_r\in\C$ 在 $k$ 上线性独立，$A$ 是 $k$-向量空间。若在 $\C\otimes_kA$ 中
+\[
+\sum_{i=1}^r b_i\otimes a_i=0,
+\]
+则每个 $a_i=0$。
+\end{proposition}
+\begin{proof}
+在 $V=\operatorname{span}_k\{b_1,\ldots,b_r\}$ 上定义坐标泛函 $\lambda_j(b_i)=\delta_{ji}$。把这一独立族扩充成 $\C$ 作为 $k$-向量空间的基，即可延拓 $\lambda_j:\C\to k$。对给定等式作用 $\lambda_j\otimes\mathrm{id}_A$，左侧变成 $a_j$，右侧为 0。对每个 $j$ 重复即可。
+\end{proof}
+
+应用时可以取运动学坐标环
+\[
+A=\Qbar[s_{ij}]/I_{\mathrm{kin}},
+\]
+其中 $I_{\mathrm{kin}}$ 包含质量壳、动量守恒与需要的 Gram 关系。这样不必错误地假定所有 Mandelstam 变量互相代数独立。有分母时使用合法的局部化。恒等式是在这个代数上的恒等式；任意单个复运动学点处的偶然抵消不能这样处理。
+
+\subsection{真正有物理内容的区别：独立常数仍会耦合}
+
+设 $b_ib_j=\sum_k\mu_{ij}^{\ k}b_k$ 是选定 MZV 基的乘法表，振幅写成
+\[
+\mathcal A_n^{(w)}=\sum_{k}b_{w,k}\,R_{n,w,k}.
+\]
+先展开乘法与阶数，再比较独立基。因子化要求的形式是
+\[
+\Res R_{n,w,k}
+=\sum_{w_1+w_2=w}\sum_{i,j}\mu_{ij}^{\ k}
+\sum_{\mathrm{states}}R_{L,w_1,i}R_{R,w_2,j},
+\]
+具体归一化与内部态求和由所选理论确定。六阶 $\zeta(3)^2$ 系数会收到三阶 $\zeta(3)$ 系数乘积的源项。因此\textbf{算术上的独立性不意味着不同常数部分分别形成封闭 EFT}。
+
+这应作为本章的主要物理理解：可以严格分系数，但 unitarity/factorization 通过 MZV 乘法表重新联系这些系数。Monodromy 中的 sine 展开和 KLT kernel 也需要同样处理。
+
+\subsection{与已有共线 pion 工作衔接}
+
+优先选一个已有、已核验的低点盘振幅公式，固定 ordering、共线投影与有限 $\alpha'$ 阶数。第一个目标是权重 6 附近出现的非线性系数耦合；更高点的深度 MZV 留作下一步。记录每个 contact-term ansatz 的自由参数、约束矩阵的秩以及解空间维数。
+
+比较“整体符号求解”与“先归约 MZV 基再求系数”两种做法。若运行时间没有改善，也可以得到严密的唯一性证书；这两种成果必须分开报告。不能把早已有的 Hoffman spanning 或 motivic 基压缩说成此次首次获得的算法。
+
+\section{算例三：从非线性单摆走到椭圆 Feynman 积分}
+
+\subsection{为什么单摆是更好的本科入口}
+
+直接从 \'{e}tale 上同调引入 sunrise 会让物理学生失去可计算的起点。单摆只需要能量守恒，就能自然产生根号曲线、第一类与第二类椭圆积分以及 period 字典。
+
+令摆长为 $\ell$、质量为 $M$，$\omega_0=\sqrt{g/\ell}$，
+\[
+m=\sin^2\frac{\theta_{\max}}2\in(0,1).
+\]
+由能量守恒
+\[
+\dot\theta^2=4\omega_0^2\left(m-\sin^2\frac\theta2\right).
+\]
+四分之一周期内令 $\sin(\theta/2)=\sqrt m\sin\varphi$，则
+\[
+\dd\theta=\frac{2\sqrt m\cos\varphi}{\sqrt{1-m\sin^2\varphi}}\,\dd\varphi.
+\]
+代入时间积分得到
+\[
+T=\frac4{\omega_0}K(m),\qquad
+K(m)=\int_0^{\pi/2}\frac{\dd\varphi}{\sqrt{1-m\sin^2\varphi}}.
+\]
+这里 $m$ 是 parameter，而不是部分文献使用的 modulus $k=\sqrt m$。
+
+共轭动量 $p_\theta=M\ell^2\dot\theta$。作用量为
+\begin{align*}
+I=\oint p_\theta\,\dd\theta
+&=16M\ell^2\omega_0m\int_0^{\pi/2}
+\frac{\cos^2\varphi}{\sqrt{1-m\sin^2\varphi}}\,\dd\varphi\\
+&=16M\ell^2\omega_0\bigl[E(m)-(1-m)K(m)\bigr],
+\end{align*}
+其中 $E(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2\varphi}\,\dd\varphi$。第二步使用
+\[
+E(m)-(1-m)K(m)=m\int_0^{\pi/2}\frac{\cos^2\varphi}{\sqrt{1-m\sin^2\varphi}}\,\dd\varphi.
+\]
+
+\subsection{把物理量逐个写成代数曲线 period}
+
+取曲线
+\[
+E_m:\quad y^2=x(1-x)(1-mx),
+\]
+以及绕割线 $[0,1]$ 的循环 $A$。对 $0<m<1$ 固定实分支和方向，
+\[
+\omega_A=\oint_A\frac{\dd x}{y}=4K(m),\qquad
+\eta_A=\oint_A\frac{x\,\dd x}{y}=\frac4m\bigl[K(m)-E(m)\bigr].
+\]
+这是用 $x=\sin^2\varphi$ 直接积分得到的字典。两微分分别为第一类与第二类；后者在无穷远有二阶极点且残数为零。
+
+故归一化的周期和作用量是
+\[
+\mathcal T:=\frac{T\omega_0}4=\frac{\omega_A}4,
+\qquad
+\mathcal I:=\frac{I}{16M\ell^2\omega_0}
+=\frac m4(\omega_A-\eta_A).
+\]
+从 $(\omega_A,\eta_A)$ 到 $(\mathcal T,\mathcal I)$ 的变换行列式为 $-m/16\ne0$。当 $m$ 是代数数时，这就是代数系数的可逆变换。
+
+\subsection{一个可以完全核查的 non-CM 参数}
+
+取 $m=1/3$。Legendre 曲线的
+\[
+j=256\frac{(1-m+m^2)^3}{m^2(1-m)^2}=\frac{21952}{9}.
+\]
+CM 椭圆曲线的 $j$ 是代数整数；有理数中的代数整数恰是整数，所以此曲线非 CM。\cite{CM}
+
+按照所引用的 period theorem，对数域上非 CM 椭圆曲线完整 period matrix 的四个条目有代数独立性结论。\cite{Periods} 因而在核对本曲线的 de Rham 基与循环约定后，$(\omega_A,\eta_A)$ 的代数独立性经上述变换传给 $(\mathcal T,\mathcal I)$。
+
+这是一个清楚的\textbf{定理应用示范}，不是新的单摆运动方程，也不是经过查新确认的新发现。$T=\partial I/\partial\mathcal E$ 这样的动力学微分关系并不与固定参数处的代数独立性矛盾。特殊参数与退化极限必须另行讨论。
+
+\subsection{再进入 sunrise，保持纯与混合数据的区别}
+
+等质量二维 sunrise/sunset 的经典分析给出 Picard--Fuchs 算子
+\[
+L_t=\frac{\dd}{\dd t}\left[t(t-1)(t-9)\frac{\dd}{\dd t}\right]+(t-3).
+\]
+在 Bloch--Vanhove 的约定下，纯椭圆 periods 与完整积分满足不同方程：\cite{Sunrise}
+\[
+L_t\omega=0,\qquad L_t\mathcal J=-6.
+\]
+非齐次项说明完整物理积分还包含边界与 extension 数据。先证明纯 period 子系统的结论，再构造 relative cohomology 并核对 compatible presentation；不能只认出一条椭圆曲线就宣布所有 master integrals 独立。
+
+对实际物理量 $\mathbf I=L(\Pi)$，真正要计算的是
+\[
+\dim\overline{L(G\Pi)}^{\mathrm{Zar}},
+\]
+而非直接照抄完整群的维数 $\dim G$。IBP 独立性、函数代数独立性、固定代数运动学点处的数值独立性应分别定义。
+
+\section{算例四：无限维推广为什么必须修改操作问题}
+
+本例是标准 Schmidt rank 不连续性的直接推论。它适合完整讲授与形式化，但不应宣称原创的物理发现。
+
+取两侧 $\ell^2(\mathbb N_0)$，站点间距 $L>0$，并令 $n\ge2$：
+\[
+\ket{\psi_n}=\sqrt{1-n^{-2}}\ket{00}
++n^{-3/2}\sum_{j=1}^n\ket{jj}.
+\]
+逐项归一化给
+\[
+\langle\psi_n|\psi_n\rangle=1-n^{-2}+n\cdot n^{-3}=1.
+\]
+所有 $n+1$ 个 Schmidt 系数非零，故精确二体几何代价是
+\[
+H_L(\psi_n)=L\log_2(n+1).
+\]
+二体公式的证明很直接：对每个非零 Schmidt 系数施加逆的局域缩放，将态化为 rank 为 $n+1$ 的 wire；双向局域单调性给相等。
+
+令 $\rho_n=\ket{\psi_n}\bra{\psi_n}$，$\rho_0=\ket{00}\bra{00}$。用 $D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$，纯态公式给
+\[
+D(\rho_n,\rho_0)=\sqrt{1-|\langle00|\psi_n\rangle|^2}=n^{-1}\to0.
+\]
+同时
+\[
+\|\psi_n-\ket{00}\|^2=2-2\sqrt{1-n^{-2}}\to0,
+\]
+但 $H_L(\psi_n)\to\infty$，而乘积态的代价是 0。因此不存在一个在整个单位球面上 norm-continuous、且与所有有限维精确代价一致的扩张。
+
+即使增加平均能量约束也不能消除此反例。令单侧 Hamiltonian $K\ket j=j\ket j$，则
+\[
+\langle K_A\rangle_{\psi_n}=n^{-3}\sum_{j=1}^n j
+=\frac{n+1}{2n^2}\to0.
+\]
+约化态熵也趋零：
+\[
+S(\rho_{n,A})=h_2(n^{-2})+n^{-2}\log_2n\to0.
+\]
+
+\subsection{怎样由障碍提出可做的新问题}
+
+一个候选是平滑代价
+\[
+H_\varepsilon(\psi)=\inf_{D(\phi,\psi)\le\varepsilon}H(\phi),
+\]
+这里先只对归一化纯态取下确界，并固定距离定义。对上述序列，若 $1/n\le\varepsilon$，乘积态已是允许近似，故 $H_\varepsilon(\psi_n)=0$。
+
+但不能宣称平滑后所有原公理自动成立。局域后选择会放大误差。例如
+\[
+\ket{\psi_\delta}=\sqrt{1-\delta^2}\ket{00}+\delta\ket{11},
+\qquad 0<\delta\le1/\sqrt2.
+\]
+对第一侧施加收缩
+\[
+M=\operatorname{diag}\left(\frac\delta{\sqrt{1-\delta^2}},1\right),
+\]
+未归一化输出是 $\delta(\ket{00}+\ket{11})$，成功概率为 $2\delta^2$，归一化后就是 Bell 态。因此平滑单调性需要带上成功概率与误差预算。
+
+首个可研究任务是有限维中的明确不等式，而不是直接建立整个 type III 局域 QFT 的几何泛函。还要区分 placement 所在的实 Hilbert 空间无限维，与量子态因子无限维：前者不等于后者。
+
+\section{未来章节：拓扑、算子代数与 VOA 的实质接口}
+
+\subsection{拓扑有两条不同的入口}
+
+第一条已经在 periods 基础中：链、同调、de Rham 配对与相对边界。以
+\[
+\int_{\gamma\times\delta}\omega\boxtimes\eta
+=\left(\int_\gamma\omega\right)\left(\int_\delta\eta\right)
+\]
+解释 K\"unneth 与张量积。第二条是第 8 章的有限链复形、CSS 与 code tensors。
+
+这些基础并不意味着 rational periods 能看见所有 integral topology。若研究 torsion 信息，必须检查输入是否已在有理化时丢失它。例如 lens spaces 与球面的有理上同调可以相同，而整系数一阶同调不同。应明确加入 integral 或 mod-$p$ 数据后再提出检测问题。
+
+\subsection{VOA 从可算的 KZ 系统进入}
+
+最自然的路径是
+\[
+\text{迭代积分}\ \longrightarrow\ \text{KZ equation}\ \longrightarrow\
+\text{Drinfeld associator}\ \longrightarrow\ \text{WZW conformal blocks}.
+\]
+这是一条已有的数学桥梁。\cite{KZexample} 四个 spin-$1/2$ 的总 singlet 子空间只有二维，可通过普通角动量合成推导 KZ 的 residue matrices，再算 associator 到 weight 4 或 6。
+
+一个可用的基下，$\mathbf S_1\cdot\mathbf S_2$ 与 $\mathbf S_2\cdot\mathbf S_3$ 可写为
+\[
+A=\begin{pmatrix}-3/4&0\\0&1/4\end{pmatrix},\qquad
+B=\begin{pmatrix}0&\sqrt3/4\\\sqrt3/4&-1/2\end{pmatrix}.
+\]
+KZ 方程的整体常数吸收到形式参数 $\kappa$，并在正式章节固定 $z-1$ 与 $1-z$ 的符号约定。用
+\[
+\frac{\dd F}{\dd z}=\kappa\left(\frac A z+\frac B{z-1}\right)F
+\]
+计算正则化连接矩阵，比较迭代积分展开与独立的特殊函数解。
+
+这里有两道必讲的界限。第一，通常的 Tannakian category 是 symmetric；VOA 模范畴一般是 braided，不能直接将同一个普通代数群当作完整结构。第二，形式参数下的有限阶 MZV 独立性，不能禁止固定 level 的无限重求和产生特殊值关系。融合范畴在适当条件下可定义于数域的事实，与 universal associator 中出现 MZV 并不矛盾。\cite{ENO}
+
+算子代数与 VOA 之间也存在具体桥梁：满足 energy bounds、strong locality 等条件的 unitary VOA 可以构造 conformal net。\cite{VOANet} ATG 若要沿此桥梁推广，仍需补上算术实现、连续性、截断相容性与 braided 数据的处理。
+
+\subsection{WKB、Hitchin 与弦论应如何进入}
+
+从
+\[
+-\hbar^2\psi''+Q(x)\psi=0,\qquad
+\psi=\exp\left(\hbar^{-1}\int S\,\dd x\right)
+\]
+得到 $S^2+\hbar S'=Q$。按 $\hbar$ 展开可直接算出
+\[
+S_0=\sqrt Q,\qquad S_1=-\frac{Q'}{4Q},\qquad
+S_2=\frac{Q''}{8Q^{3/2}}-\frac{5(Q')^2}{32Q^{5/2}}.
+\]
+对代数系数无重根四次 $Q$，这些系数是椭圆谱曲线 $y^2=Q(x)$ 上的代数亚纯微分。先做 exact differential reduction、检查 poles/residues，再决定应用纯上同调还是带 punctures/relative 的版本。
+
+可研究有限阶 WKB 作用量的代数关系；不能在没有额外证明时，将 Borel resummation、Voros 指数或 Stokes constants 视作同一类普通 periods。Exact WKB 与 cluster mutations 已有清楚联系，\cite{WKB} 可以作为与 Class S/Hitchin 学习线衔接的后续专题。
+
+Calabi--Yau 与镜像对称可在椭圆例后讨论。候选问题应先固定代数模参数、具体 period vector 和物理线性组合，计算其群轨道投影；不能仅凭一般超越性定理直接作出真空分类结论。
+
+\section{具体研究课题与验收标准}
+
+\subsection{课题 A：code tensor 的几何响应及逻辑信息}
+
+\textbf{问题：}给定有限 CSS 链复形，几何泛函检测哪些相关结构，又遗漏哪些逻辑信息？
+
+\textbf{第一步：}完成四 qubit 示例、有限矩形格和一个小环面实例。用边界矩阵算秩；用小规模显式态作交叉核对。随后加入逻辑参考寄存器。
+
+\textbf{潜在结果：}关于 placement 变化、局域区域组合或编码态的可证明公式。可能的有用结论也包括“某一类逻辑扇区不能由该量区分”。
+
+\textbf{基线：}已有 stabilizer entropy 算法和 cut rank。只有证明额外关系或给出更强约束后，才称为新应用。若仅重算已知熵，则归入教学复现。
+
+\subsection{课题 B：共线 pion 振幅的 MZV 系数约束}
+
+\textbf{问题：}在一个固定低点、有限权重模型中，算术独立性如何影响局域 contact terms 的唯一性与 factorization 方程？
+
+\textbf{第一步：}固定已有输入公式，建立 MZV 乘法表和运动学坐标环，严格处理共线极限与 monodromy 的跨阶乘积。完整计算六阶中 $\zeta(3)^2$ 的非齐次源。
+
+\textbf{潜在结果：}某个有限阶的无额外接触项证明、剩余自由度分类、可核验的系数方程。新颖性与既有 motivic decomposition 文献逐项对照。
+
+\textbf{基线：}相同输入上的旧符号流程。记录未知数、约束矩阵大小、秩、最大有理数位数、运行时间和内存；没有测量不写速度倍数。
+
+\subsection{课题 C：椭圆物理量的 period 投影}
+
+\textbf{问题：}对明确代数参数点，哪些物理 period 组合被群轨道定理保证独立？
+
+\textbf{第一步：}完成单摆的代数 de Rham 字典及 non-CM 检查。再选一个非奇异 sunrise 参数点，只处理纯椭圆子系统；最后决定是否能构造完整 relative system。
+
+\textbf{潜在结果：}投影维数与一组物理常数关系的严谨界。若 relative 假设无法验证，保留纯系统结论并明确未覆盖的部分。
+
+\textbf{基线：}Picard--Fuchs 与已知 elliptic polylogarithm 表示。独立性判别不替代求积分、IBP 或边界常数。
+
+\subsection{课题 D：具有误差与成功概率的几何代价}
+
+\textbf{问题：}能否在指定操作任务下定义平滑几何代价，同时保持可用的不等式？
+
+\textbf{第一步：}有限维定义、误差预算与 tensor-product bound；精确分析局域过滤的成功概率。用第 8 节序列否决过强连续性要求。
+
+\textbf{潜在结果：}一种明确任务下的有效界，或证明某组要求不兼容。随后才研究能量约束下的无限维截断极限。
+
+\textbf{基线：}Schmidt rank、smooth rank 与标准纠缠资源理论。若仅改名重述已有量，应准确归类而不是包装成新理论。
+
+\subsection{KZ/VOA 作为第二阶段课题}
+
+先用低阶二维 KZ 系统完成可复算教程，再研究 arithmetic realization 与 braided tensor structure 的相容性。没有具体对象与候选定理时，不把“统一 ATG 与 VOA”设为第一版的交付目标。
+
+\section{形式化方案：先证明接口，再扩展基础}
+
+形式化的目标是消除实际应用中的逻辑漏洞，而不是追求代码行数。第一批建议如下。
+
+\begin{longtable}{L{0.27\textwidth}L{0.35\textwidth}L{0.30\textwidth}}
+\toprule
+模块 & 先形式化的陈述 & 明确保留的外部输入\\\midrule\endhead
+有限域与 CSS & $\partial_1\partial_2=0$ 推出 Pauli 对易；投影维数与商空间公式 & 无需 ATG 深层定理。\\
+Code states & 平坦 Schmidt 谱、所有小例 cut rank、affine shift 不变性 & Gaussian cut theorem 若只作为前提，需明确标注。\\
+谱泛函推论 & 局域单调性、幂次可加性推出 GHZ/CW 转换界 & 一个满足精确公理的 $H$，不混成 $\mathcal P$。\\
+算术入门 & 整数矩阵 $Z\equiv I\pmod2$ 满秩；逐步扩展两误差界 & 深层 adelic comparison 不在第一批范围。\\
+系数分离 & 线性独立族在基扩张张量积中的系数比较；运动学商环 & 数值 MZV 独立性单独定位来源。\\
+振幅代数 & 有限权重乘法表、Gamma 多项式、factorization 系数方程 & 物理输入振幅与递归假设明确列出。\\
+连续性障碍 & 归一化、rank、能量求和、距离、平滑上界 & 完整无限维算子代数不作为首批目标。\\
+\bottomrule
+\end{longtable}
+
+正式项目固定 Lean 与 mathlib 版本，保存构建日志，并检查 theorem statement 与原文含义是否一致。\texttt{\#print axioms} 是依赖审查的一部分，但不能替代对定义语义的审查。
+
+若证明形式为“假设 period theorem，则得到物理推论”，标题和日志都应保留该前提。不能把为上游定理新增 \texttt{axiom} 的文件称为整套定理已经形式化。计算机代数核对、随机数值检验、Lean kernel 检查也应分别标记。
+
+本轮仅完成写作方案及有限计算原型，\textbf{尚未生成或编译 Lean 项目}。伴随 Python 脚本核对有限矩阵与多项式，不验证上游 ATG 定理或新超越性结果。
+
+\section{实施步骤与版本验收}
+
+\begin{longtable}{L{0.11\textwidth}L{0.45\textwidth}L{0.36\textwidth}}
+\toprule
+阶段 & 完成内容 & 验收条件\\\midrule\endhead
+准备 & 冻结原文版本、定理定位、记号表、已有结果与待证命题表 & 每个使用的定理有来源与假设；不从 README 推断全部细节。\\
+试写 & 先写四 qubit code、六阶 Gamma 因子、单摆字典三个小章 & 读者能逐式复算；至少一个独立计算核对；公式约定一致。\\
+首版 & 扩充有限维张量、几何、谱、算术两误差证明，约 80--100 页 & 无未定义符号；所有核心练习有解；每个重型定理的调用清楚。\\
+应用版 & 加入 Hodge/periods、椭圆纯系统与 sunrise 边界 & 物理量与数学系统逐项对应；不误用完整群维数。\\
+研究版 & 完成至少一个小课题的证明、对照或严格反例 & 完成查新；展示相较旧方法的新内容或明确限制。\\
+形式化版 & 编译选定模块，记录假设与依赖 & 无占位证明；声明覆盖范围；版本与日志可重现。\\
+扩展版 & KZ/VOA、平滑代价、WKB、算子代数的专题章节 & 每一前景至少附一个具体对象、一条目标命题与一个障碍。\\
+\bottomrule
+\end{longtable}
+
+\subsection{建议首先写出的三个小章}
+
+\begin{enumerate}
+\item \textbf{“四个 qubit：从 code 到几何泛函”。}完整推导式\eqref{eq:code-rank}--\eqref{eq:line-code}，计算正方形反例，并给一页可复现代码。
+\item \textbf{“六阶开弦振幅：怎样合法地比较超越系数”。}从 Gamma 展开逐项到式\eqref{eq:V6}，证明系数分离，再展示 $\zeta(3)^2$ 的因子化源。
+\item \textbf{“一个单摆为什么涉及算术几何”。}从能量守恒得到 $K,E$，写出代数曲线与周期字典，验证 $m=1/3$ 的 non-CM 判据。
+\end{enumerate}
+
+它们分别测试线性代数、振幅与几何三种讲解是否真正适合目标读者。完成试写后再确定最终页数与讲授节奏，避免先铺设大量术语却没有一个完整应用。
+
+\subsection{如何判断是否已有足够的新研究内容}
+
+至少满足下面一项，并完成相应文献对照：得到原有物理问题中新的约束或唯一性定理；在同一问题和同一误差模型下给出更强界；使原来需要数值猜测的步骤变成精确判别；证明一个阻止自然推广的具体反例；获得可复现且有明确基线的计算简化。
+
+教学重写本身也有价值，尤其当它提供了缺失的推导、记号一致的数学字典和可靠代码。新研究与教学贡献应分别呈现，不需要给每一个例子都贴上“新物理”的标签。
+
+\clearpage
+\section{原文定位与阅读顺序}
+
+\begin{longtable}{L{0.31\textwidth}L{0.30\textwidth}L{0.31\textwidth}}
+\toprule
+来源 & 本次核查的定位 & 推荐用途\\\midrule\endhead
+Arithmetic tensor geometry & Theorem 1.1，pp.2--3；Corollary 1.2，p.3 & 读主定理及其渐近意义。\\
+同上 & Theorem 2.1，p.6；$\S2$ 末尾，pp.7--8 & 完整写矩阵证明与 cut-integral 反例。\\
+同上 & Theorem 4.2，p.10；Appendix A, Theorem A.1，p.92；Proposition A.5，p.94 & 平均宽度与 code tensor 的精确计算。\\
+Adelic comparison & Theorem A.1，p.6；Theorem H.1，p.182 & 区分抽象 adelic 输入输出与 Hodge transport。\\
+Monodromy and periods & Theorem 7.3，p.41；$\S8.1$，p.42；$\S8.4$ & 调用 period theorem 前检查 compatible presentation。\\
+Odd zeta values & 引言主定理；Hoffman basis 定理，源码标签 \texttt{thm:hoffman} & 说明数值 MZV 的新输入与旧 motivic 结果的关系。\\
+Schlotterer--Stieberger & $\S3.1$，eqs. (3.6)--(3.7) & 复算四点 Gamma 因子与振幅分解。\\
+Bloch--Vanhove & eqs. (4.13)、(5.1) & 纯 period 与完整 sunrise 的非齐次区别。\\
+\bottomrule
+\end{longtable}
+
+页码按本轮读取的 2026 年 12 月 11 日版本；未来更新应以标题、定理名与 LaTeX label 一起定位。正式讲义冻结精确提交或源文件哈希。本文件随附来源清单，记录已读取文件的哈希，不重新分发整套原文。
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{ETG} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, November 24, 2026 edition. \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{原文目录}.
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry}, December 11, 2026 edition. \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{论文 PDF}.
+\bibitem{Adelic} OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations}, December 11, 2026 edition. \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{论文 PDF}.
+\bibitem{Periods} OpenAI, \emph{Monodromy and algebraic relations among periods}, December 11, 2026 edition. \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{论文 PDF}.
+\bibitem{Zeta} OpenAI, \emph{Algebraic independence of odd zeta values}, December 11, 2026 edition. \href{https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{论文 PDF}.
+\bibitem{Scope} OpenAI, \emph{Arithmetic tensor geometry, periods and transcendence: Lean formalization scope}, \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{lean/docs/382.md}, accessed December 13, 2026.
+\bibitem{CVZ} M. Christandl, P. Vrana, J. Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}. \href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}.
+\bibitem{SS} O. Schlotterer, S. Stieberger, \emph{Motivic Multiple Zeta Values and Superstring Amplitudes}. \href{https://arxiv.org/abs/1205.1516}{arXiv:1205.1516}.
+\bibitem{Associator} J. Broedel, O. Schlotterer, S. Stieberger, T. Terasoma, \emph{All order $\alpha'$-expansion of superstring trees from the Drinfeld associator}. \href{https://arxiv.org/abs/1304.7304}{arXiv:1304.7304}.
+\bibitem{Sunrise} S. Bloch, P. Vanhove, \emph{The elliptic dilogarithm for the sunset graph}. \href{https://arxiv.org/abs/1309.5865}{arXiv:1309.5865}.
+\bibitem{Brown} F. Brown, \emph{Feynman Amplitudes and Cosmic Galois group}. \href{https://arxiv.org/abs/1512.06409}{arXiv:1512.06409}.
+\bibitem{Homological} P. Vrana, M. Farkas, \emph{Homological codes and abelian anyons}. \href{https://arxiv.org/abs/1505.01001}{arXiv:1505.01001}.
+\bibitem{CM} A. Sutherland, \emph{18.783 Elliptic Curves, Lecture 21: complex multiplication}. \href{https://math.mit.edu/classes/18.783/2022/LectureSlides21.pdf}{MIT 讲义}.
+\bibitem{KZexample} P. Dunin-Barkowski, A. Sleptsov, A. Smirnov, \emph{Explicit computation of Drinfeld associator in the case of the fundamental representation of $gl(N)$}. \href{https://arxiv.org/abs/1201.0025}{arXiv:1201.0025}.
+\bibitem{ENO} P. Etingof, D. Nikshych, V. Ostrik, \emph{On fusion categories}, Ann. Math. 162 (2005), 581--642. \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p01.pdf}{原文 PDF}.
+\bibitem{VOANet} S. Carpi, Y. Kawahigashi, R. Longo, M. Weiner, \emph{From Vertex Operator Algebras to Conformal Nets and Back}. \href{https://arxiv.org/abs/1503.01260}{arXiv:1503.01260}.
+\bibitem{WKB} K. Iwaki, T. Nakanishi, \emph{Exact WKB analysis and cluster algebras}. \href{https://arxiv.org/abs/1401.7094}{arXiv:1401.7094}.
+\end{thebibliography}
+\end{document}
