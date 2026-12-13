@@ -1,0 +1,138 @@
+\section{无穷多只钟放在哪个空间里}\label{sec:mod-infinite}
+
+把本章开头的两种比值各重复无穷多次，或者让每个整数 $n\ge2$ 都只出现一次。不能接着写一个无穷阶的对角密度矩阵，当作它总有迹一。先问一个实验只动用有限个位置时，怎样把它嵌进较大的实验。
+
+\subsection{从有限长的记录出发}
+
+把位置编成 $j=1,2,\ldots$。每个位置都用一份二阶矩阵空间 $\OH_j$ 和单位向量 $\Omega_j=\rho_j^{1/2}$。将前 $m$ 个位置上的向量 $\xi$ 放到较长的记录中，用
+\begin{equation}\label{eq:mod-embed}
+             \xi\ \longmapsto\ \xi\otimes\Omega_{m+1}.
+\end{equation}
+因为 $\norm{\Omega_{m+1}}=1$，这不改变内积。要比较长度不同的两份记录，就先补到相同长度。把这样得到的空间里的 Cauchy 列的极限也添进来，称为取完备化。所得 Hilbert 空间记为 $\OH$。写 $\Omega=\Omega_1\otimes\Omega_2\otimes\cdots$，意思是任一长度的参考向量经式~\eqref{eq:mod-embed} 都代表它。这里已经选择了参照态。
+
+前 $m$ 个位置的任意左乘，在后面的矩阵上补恒等作用，成为 $\OH$ 上的有界算符。把所有这种左乘合在一起称为\term{局部代数} $\mathcal A_0$。它里面两个算符的和或乘积仍然只用有限多个位置。我们会遇到两种扩充。
+\begin{enumerate}
+\item 把能用局部算符在算子范数下逼近的算符都收进来，称为\term{准局部代数} $\mathcal A$。一次逼近必须对所有单位向量都好。
+\item 若 $\mathcal S$ 是一组算符，记 $\mathcal S'$ 为与它们每一个都对易的有界算符的集合。令 $\mathcal M=\mathcal A_0''$，即取两次\term{交换子代数}。这得到一个 von Neumann 代数。它包含 $\mathcal A$，还容许有界局部算符列逐向量收敛所得的极限。理由是若 $A_n B=B A_n$，对每个 $\xi$ 分别在 $A_n(B\xi)$ 和 $B(A_n\xi)$ 上取极限，等式仍然成立。
+\end{enumerate}
+例如局部的右乘与所有局部左乘对易。因此 $\mathcal M$ 中的每个算符都必须与这些右乘对易。式~\eqref{eq:mod-embed} 以及每个 $\rho_j$ 的可逆性保证，只用局部左乘作用在 $\Omega$ 上就能得到所有有限长记录。右乘也可以。所以 $\Omega$ 对 $\mathcal M$ 循环。若 $A\in\mathcal M$ 且 $A\Omega=0$，则对所有局部右乘 $R$ 有 $AR\Omega=RA\Omega=0$。一个有界算符在稠密子空间上为零，处处就为零。这又给出分离性。
+
+\stephead{因子一词的意思}
+若一个 von Neumann 代数中，与全代数都对易的元素只有标量倍的恒等算符，就称为\term{因子}。这里能直接检查。设 $Z$ 是这样一个中心元素。它既与每个局部左乘对易，又与每个局部右乘对易。在一格中，
+\[
+        E_{ab} B E_{cd}=B_{bc} E_{ad}.
+\]
+这已能取出矩阵空间的任意一个坐标，将它填入另外任意一个位置。对各格取乘积，$Z$ 就与任意作用在前 $m$ 个矩阵空间上的算符对易，特别是与将这 $m$ 格投影到参考向量的投影 $Q_m$ 对易。
+
+于是 $Z\Omega=Q_mZ\Omega$ 对每个 $m$ 成立。若 $\xi$ 是有限长记录，$m$ 足够大时 $Q_m\xi=\Omega\ip{\Omega}{\xi}$。由 $\norm{Q_m}_{\rm op}=1$ 和稠密性，任给 $\xi$，取极限仍有 $Q_m\xi\to\Omega\ip{\Omega}{\xi}$。故 $Z\Omega$ 只能是 $\Omega$ 的倍数，再用分离性，$Z$ 就是同一倍数的恒等算符。这样的无限乘积称为 ITPFI 因子\cite{ModMasuda}。
+
+\subsection{标准实现总能接起来}
+
+每一格的 $\Delta_j^{\ii t}$ 都保持 $\Omega_j$，所以前 $m$ 格的乘积与式~\eqref{eq:mod-embed} 相容。它在有限长记录上是等距的，反向用 $-t$。因此能唯一地延拓到 $\OH$ 上的幺正算符 $W_t$。任意固定向量上 $W_t$ 都随 $t$ 连续，因为可先用一个有限长记录逼近它，误差在所有 $t$ 下不变。
+
+对局部左乘作共轭时只需保留它所占的位置，
+\begin{equation}\label{eq:mod-local}
+     W_t L(A) W_t^*
+       = L\left((\rho_1^{\ii t}\otimes\cdots\otimes\rho_m^{\ii t})
+              A(\rho_1^{-\ii t}\otimes\cdots\otimes\rho_m^{-\ii t})\right).
+\end{equation}
+共轭保持对易关系，所以 $W_t$ 也把 $\mathcal M$ 共轭到自身。乘积态的模流正由这个作用给出\cite[例 4.2]{ModMasuda}。下面直接用 $A$ 表示左乘算符，略去外面的 $L$。
+
+\lead{每个固定实验都能等到的时刻}
+写 $\theta_j=\ln r_j/(2\pi)$。对每个 $m$，取前 $m$ 个角度，在第五章的抽屉论证中将每边分成 $m^2$ 格，得到 $1\le q_m\le m^{2m}$，使前 $m$ 项的 $\distZ{q_m\theta_j}\le1/m^2$。取 $t_m=m q_m$。这样 $t_m\ge m$，而前 $m$ 项的弧长误差仍至多为 $2\pi/m$。
+
+固定一个只用前 $k$ 格的 $A$。每个矩阵单位的相位由至多 $k$ 个因子相乘。用
+$|uv-1|\le|u-1|+|v-1|$（$|u|=|v|=1$），它的误差至多是 $2\pi k/m$，故 $\norm{\sigma_{t_m}(A)-A}_{\rm op}\to0$。$A$ 若在 $\mathcal A$ 中，选一个局部 $B$ 逼近它，用
+\[
+       \norm{\sigma_{t_m}(A)-A}_{\rm op}
+         \le2\norm{A-B}_{\rm op}
+               +\norm{\sigma_{t_m}(B)-B}_{\rm op}.
+\]
+先取 $m$ 的上极限，再让 $\norm{A-B}_{\rm op}$ 趋零即可。对同一列时刻，$W_{t_m}$ 在每个有限长向量上趋于恒等，再用稠密性，对每个固定的 $\xi\in\OH$ 也有 $W_{t_m}\xi\to\xi$。这叫作\term{强收敛}。
+
+\lead{若让观察者最后才选位置}
+取 $r_n=n^s$，$n=2,3,\ldots$，先只考虑 $s=1$ 或 $2$。这两串钟对每一个 $t\ne0$ 都有
+\begin{equation}\label{eq:mod-sup}
+       \sup_{n\ge2}|e^{\ii t s\ln n}-1|=2.
+\end{equation}
+令 $y_k=\exp((2k+1)\pi/(s|t|))$，取最近整数 $n_k$。有 $|n_k/y_k-1|\le1/(2y_k)\to0$，于是 $\ln n_k-\ln y_k\to0$。在 $y_k$ 上相位为 $-1$，在 $n_k$ 上便趋于 $-1$。又单位圆上的弦长最多为二，等式成立。
+
+每一个 $n_k$ 上只须测单格的 $X$。故即使把观察者限制为只动一个位置，允许他看过时间再选这一个位置，误差的上确界也已经是二。先前的证明对每个固定位置都有效，却没有给出一个统一管到最后一格的 $m$。
+
+\section{还需要一个怎样的幺正算符}\label{sec:mod-inner}
+
+前面有了 $W_t$，能否在左边的代数 $\mathcal M$ 内找到某个幺正元 $U$，使每个 $A\in\mathcal M$ 都有 $\sigma_t(A)=UAU^*$？这叫作问 $\sigma_t$ 是否为\term{内自同构}。允许 $U$ 依赖于 $t$。把有此性质的 $t$ 收成一组数，记作 $T(\mathcal M)$。它不要求 $U=I$。
+
+对任一个有限系统，$U=\rho^{\ii t}$ 就够了。要向无穷多格过渡，先看只做前 $m$ 格左乘的乘积。每一格的左乘 $U_j=\rho_j^{\ii t}$ 都可乘一个相位，不改变它的共轭作用。选相位使
+$\ip{\Omega_j}{U_j\Omega_j}$ 是非负实数，值为
+\[
+                  c_j=|\tr(\rho_j^{1+\ii t})|\le1.
+\]
+前 $m$ 格的乘积记为 $V_m$。当 $n>m$ 时，两个单位向量的内积只剩下后面的因子，故
+\begin{equation}\label{eq:mod-tail}
+       \norm{V_n\Omega-V_m\Omega}^2
+                =2\Bigl(1-\prod_{j=m+1}^n c_j\Bigr).
+\end{equation}
+这个尾乘积说明了为什么单侧读数能出现在一个代数问题的答案中。
+
+\begin{inputthm}[乘积因子的 $T$ 判据{\cite{ITPFI}}]\label{in:itpfi}
+在上述乘积态表示中，有
+\begin{equation}\label{eq:mod-itpfi}
+        t\in T(\mathcal M)
+         \quad\Longleftrightarrow\quad
+                  \sum_j(1-c_j)<\infty .
+\end{equation}
+\end{inputthm}
+这里用 Connes 对 Araki--Woods 因子的推论 1.3.9。这里还有一处需要解释，即使这串候选乘积出了问题，为什么也没有别的幺正元能完成同一件事？在本章的矩阵模型里可以把这层理由直接写出来。
+
+\begin{proof}[本模型中的证明]
+若级数收敛，$1-\prod_{j=m+1}^n c_j\le\sum_{j=m+1}^n(1-c_j)$ 使式~\eqref{eq:mod-tail} 趋零。对任一固定的有限长记录 $\xi$，$m$ 越过这份记录的长度后，右边乘上 $\norm{\xi}^2$ 就是 $\norm{V_n\xi-V_m\xi}^2$。对 $V_m^*$ 也一样。对任意向量先以有限长记录逼近，所有 $V_m,V_m^*$ 都保持范数，所以它们各有强极限，记为 $U,U'$。
+
+由 $\ip{V_m\xi}{\eta}=\ip{\xi}{V_m^*\eta}$ 取极限，得 $U'=U^*$，两者都保范，故 $U$ 幺正。它是局部算符的强极限，属于 $\mathcal M$。对局部算符 $A$，一旦 $m$ 足够大，$V_m A V_m^*=\sigma_t(A)$。取极限，可得 $UAU^*=W_t A W_t^*$，因而 $W_t^*U$ 与所有局部算符对易。根据双交换子的定义，它与整个 $\mathcal M$ 都对易，所需的等式对 $\mathcal M$ 成立。
+
+反过来，若有这样的 $U\in\mathcal M$，对每个 $n$，$V_n^*U$ 与前 $n$ 格的左乘对易。同时它属于 $\mathcal M$，所以也与前 $n$ 格的右乘对易。前面计算中心时已经看过，有限多格上的左右乘生成了这几格的全部矩阵。因此 $V_n^*U$ 在这几格上只能是恒等，在余下位置另有一个幺正算符。具体地，按前 $n$ 格的正交基写成分块矩阵。与各对角投影对易使非对角块为零，与各矩阵单位对易使对角块全相同。这就给出分解
+\[
+              U\Omega=V_n\Omega_{\le n}\otimes \eta_{>n},
+                   \qquad \norm{\eta_{>n}}=1 ,
+\]
+其中右边的 $V_n$ 只写前 $n$ 格的作用。
+
+令 $P_m$ 为投到长至多 $m$ 的记录的正交投影。这次固定的是\emph{后面}各格的参考向量。固定 $m$ 取任意 $n>m$，把刚才的向量投下来，第 $m+1$ 至 $n$ 格各给一个因子 $c_j$，最后的尾向量和参考向量的内积模至多一。因此
+\[
+            \norm{P_m U\Omega}
+                \le\prod_{j=m+1}^n c_j
+                \le\exp\left(-\sum_{j=m+1}^n(1-c_j)\right).
+\]
+若级数发散，令 $n\to\infty$，得到每个 $P_mU\Omega=0$。有限长记录稠密，这将使 $U\Omega=0$，与它的范数为一矛盾。
+\end{proof}
+
+\subsection{同样都能差到二，答案却正好相反}
+
+对本章的二态系统，式~\eqref{eq:mod-echo} 给出
+\begin{equation}\label{eq:mod-weight}
+    1-c_j=\frac{1-c_j^2}{1+c_j}
+       =\frac{p_j(1-p_j)}{1+c_j}\,|e^{\ii t\ln r_j}-1|^2.
+\end{equation}
+因 $1\le1+c_j\le2$，判别敛散时可以去掉这个分母。这个带权平方和里的 $p_j(1-p_j)$ 正是一只钟上测量是否在基态所得的方差。
+
+再看式~\eqref{eq:mod-sup} 的两串钟。若 $r_n=n^2$，权为 $n^2/(1+n^2)^2\le1/n^2$。弦长至多二，故一切 $t$ 都在 $T(\mathcal M)$ 中。若 $r_n=n$，权在 $1/(4n)$ 和 $1/n$ 之间。对固定 $t\ne0$ 考虑
+\[
+                \sum_{n=2}^N\frac{1-\cos(t\ln n)}n.
+\]
+令 $g(y)=(1-\cos(t\ln y))/y$，则 $|g'(y)|\le (|t|+2)/y^2$。因此以 $g(n)$ 代替 $[n,n+1]$ 上的积分，误差至多 $(|t|+2)/n^2$。这些误差有界可和。另一方面令 $v=\ln y$，
+\[
+          \int_1^N g(y)\,\dd y
+             =\int_0^{\ln N}(1-\cos(tv))\,\dd v
+             =\ln N-\frac{\sin(t\ln N)}t .
+\]
+故原和发散，只有 $t=0$ 通过。两列结果如下。
+\tighttable{\begin{tabular}{@{}lccc@{}}
+ \toprule
+ 比值 & 每个固定局部实验有共同回归列 & $t\ne0$ 时单格最坏误差 & $T(\mathcal M)$\\
+ \midrule
+ $n$   & 有 & $2$ & $\{0\}$\\
+ $n^2$ & 有 & $2$ & $\R$\\
+ \bottomrule
+\end{tabular}}
+
+这里的 $T(\mathcal M)$ 只回答某一时刻的作用能否从代数内部实现。若想判断两种无穷系统是否同构，$T$ 不同当然能区分，$T$ 相同一般还不足以认定它们相同。因子分类另有更细的工具\cite{ModMasuda}。

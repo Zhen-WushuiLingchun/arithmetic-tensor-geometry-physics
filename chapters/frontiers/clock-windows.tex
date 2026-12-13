@@ -1,0 +1,149 @@
+\section{多看几只钟，要多等多久}\label{sec:windows}
+
+制备 $N$ 只 $r=2$ 的钟和 $N$ 只 $r=3$ 的钟，彼此独立。每一只都像上一节那样纯化。我们不在任意时刻观察，约定第一类刚好走完整数周时读第二类。记
+\begin{equation}\label{eq:mod-q}
+ t_q=\frac{2\pi q}{\ln2},\qquad
+ \alpha=\frac{\ln3}{\ln2},\qquad
+ x=x_q=\distZ{q\alpha},\qquad q=1,2,\ldots .
+\end{equation}
+转角 $x$ 以周为单位。第一类的 $U_{t_q}$ 只剩整体相位，下面的三项检验都不受它影响。问题只在于第二类积累的误差。
+
+\subsection{先让三种检验在一只钟上对齐}
+
+\lead{只观察一个位置}
+在一只第二类的钟上，以 $\norm{\sigma_{t_q}(X)-X}_{\rm op}\le1$ 为合格。因为差矩阵的两个非对角元互为复共轭，平方就是 $|e^{2\pi\ii q\alpha}-1|^2 I$，所以检验等价于 $2\sin(\pi x)\le1$，即 $x\le1/6$。
+
+\lead{只让左边走，最后合起来投影}
+在一只钟上，$p=3/4$。式~\eqref{eq:mod-echo} 把刚才的阈值变成 $P\ge1-3/16=13/16$。以后无论有多少只钟，都以这同一个数作整个体系的概率阈值。纯化态和左作用都是乘积，内积也相乘。要检查
+\begin{equation}\label{eq:mod-PN}
+                 P_N(q)=\left(1-\frac34\sin^2(\pi x)\right)^N
+                      \ge\frac{13}{16}.
+\end{equation}
+
+\lead{检查所有可测的相干项}
+现在不指定输入态，要求对每个范数不超过一的观测量都保证误差不超过一。取
+\begin{equation}\label{eq:mod-DN}
+    D_N(q)=\sup_{\norm{A}_{\rm op}\le1}
+                \norm{\sigma_{t_q}(A)-A}_{\rm op},\qquad D_N(q)\le1 .
+\end{equation}
+为方便，先允许 $A$ 是任意矩阵。下面会看出把它限制为自伴矩阵，合格条件不变。$N=1$ 时这个条件也正好是 $x\le1/6$。
+
+第二项可用全体投影到同一个向量的成功率检查，第三项保护最不利的相干方向。即使一个方向在热态中所占概率极小，第三项也没给它任何折扣。
+
+\subsection{为什么一个窗口按平方根缩小}
+
+式~\eqref{eq:mod-PN} 可以直接开 $N$ 次方求解。不过，只要知道幂次，两个很简单的估计已经够用。记 $u=\frac34\sin^2(\pi x)$。用 Bernoulli 不等式，
+\[
+ 1-Nu\le(1-u)^N,\qquad
+ (1-u)^N(1+Nu)\le(1-u)^N(1+u)^N=(1-u^2)^N\le1 .
+\]
+第一式也可逐项归纳，因为 $(1-Nu)(1-u)=1-(N+1)u+Nu^2$。第二式同时用了 $0\le u\le1$。故 $Nu\le3/16$ 足够，若已经合格，则 $(13/16)(1+Nu)\le1$，即 $Nu\le3/13$。
+
+再用第五章式~(\fromfirst{eq:chord}{5.14}) 的 $2x\le\sin(\pi x)\le\pi x$，得到
+\begin{equation}\label{eq:mod-inner}
+      x\le\frac1{2\pi\sqrt N}
+       \quad\Longrightarrow\quad P_N(q)\ge\frac{13}{16}
+       \quad\Longrightarrow\quad x\le\frac1{\sqrt{13N}} .
+\end{equation}
+左边把 $u$ 往大估，右边把 $u$ 往小估。根号来自每份小相位造成的概率损失从相位的平方项开始。
+
+\subsection{为什么另一个窗口按份数缩小}
+
+略去整体相位，第二类的一只钟给 $\diag(z,1)$，$z=e^{2\pi\ii q\alpha}$。于是 $N$ 只的本征值为
+$1,z,z^2,\ldots,z^N$，各有重数。取两个基矢，一个对应 $z^k$，一个对应 $1$。二者之间的矩阵单位在共轭下获得相位 $z^k$。跟单只钟的 $X$ 一样，把此矩阵单位与它的伴随相加，范数为一，走过之后相对原量的差的范数为 $|z^k-1|$。
+
+\stephead{必要性。不能只查最长的一根相干项}
+若 $D_N\le1$，则对每个 $k=1,\ldots,N$ 都要有 $2|\sin(\pi kx)|\le1$。从 $k=1$ 得 $x\le1/6$。若 $Nx>1/6$，找到第一个越过 $1/6$ 的 $kx$。上一步还不大于 $1/6$，这一步最多增加 $1/6$，故 $1/6<kx\le1/3$，弦长已经超过一。特别地，即使第 $N$ 步恰好绕回原点，前面的相干项也会把偏差显示出来。
+
+\stephead{充分性。怎样一次管住所有的矩阵}
+若 $Nx\le1/6$，全部本征值落在长为 $2\pi Nx$ 的圆弧上。将整段弧转到以实轴为对称轴的位置，所得幺正矩阵记 $V$。公共相位不影响共轭。写 $\gamma=\pi Nx$，$c=\cos\gamma$。当 $|\theta|\le\gamma$ 时，
+\[
+        |e^{\ii\theta}-c|^2
+          =1+c^2-2c\cos\theta\le1-c^2=\sin^2\gamma .
+\]
+于是 $\norm{V-cI}_{\rm op}\le\sin\gamma$。对任意 $\norm{A}_{\rm op}\le1$，
+\[
+ \norm{VAV^*-A}_{\rm op}
+   =\norm{VA-AV}_{\rm op}
+   =\norm{(V-cI)A-A(V-cI)}_{\rm op}
+   \le2\sin\gamma\le1 .
+\]
+第二个等号用到了标量矩阵与每个 $A$ 都对易。取弧两端的相干项就达到 $2\sin\gamma$。因此
+\begin{equation}\label{eq:mod-all}
+          D_N(q)\le1\quad\Longleftrightarrow\quad x\le\frac1{6N}.
+\end{equation}
+这一次最不利的方向可以让 $N$ 份的相位直接相加。对所有输入作回归估计时，整段谱弧比一个特定向量的平均振幅更合用\cite{AllReturn}。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \a/\b/\g/\s in {0/1/27/4,5.9/2/90/4}{
+ \begin{scope}[xshift=\a cm]
+ \draw[Light,thin] (0,0) circle(1.49);
+ \draw[Muted,->] (-1.72,0)--(1.96,0);
+ \foreach \k in {0,...,4}{
+  \pgfmathsetmacro{\th}{-\g+\g*\k/2}
+  \draw[Light] (0,0)--(\th:1.49);
+  \fill[Sea](\th:1.49)circle(2pt);}
+ \draw[wire] (-\g:1.49)arc(-\g:\g:1.49);
+ \draw[hot] (-\g:1.49)--(\g:1.49);
+ \ifnum\b=1
+  \fill[Rust]({1.49*cos(\g)},0)circle(1.9pt);
+  \node[below left,Rust]at({1.49*cos(\g)},0){$c$};
+  \node[anchor=north]at(0,-1.68){\small $x=3/80$，四份都合格};
+ \else
+  \node[anchor=north]at(0,-1.68){\small $x=1/8$，一份合格，四份不合格};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\illust{四只相同的钟有五个不同的相位。去掉公共转角后，红弦的两端给出一个实际可测的相干方向。}
+\end{minipage}\end{center}
+
+\subsection{哪一步真正用到了算术}
+
+现在从角度窗口转到首次到达的时刻。设 $T(\delta)$ 是 $x_q\le\delta$ 的首个正整数 $q$。逐一核对命题~\fromfirst{prop:tau}{5.12} 的输入。
+\begin{enumerate}
+\item 一个角度，取 $\alpha=\ln3/\ln2$。$\ln3$ 与 $\ln2$ 都是从 $1$ 出发，沿正实轴在去掉零点的直线上积分 $\dd u/u$ 所得。端点为代数数，分母非零，故比值在第五章定义的域 $\mathscr F$ 中。
+\item $1,\alpha$ 在 $\Q$ 上无关。若 $\alpha=p/q$，可取正整数 $p,q$，则 $3^q=2^p$，左奇右偶。因此命题中的无理方向数是 $1$。
+\item 所取的步数就是 $q$，距离就是 $\distZ{q\alpha}$。所以由曲线周期子空间定理的这一推论，$T(\delta)=\delta^{-1+o(1)}$。这里没有假定 $e^{2\pi\ii\alpha}$ 是代数数。
+\end{enumerate}
+若记三种首次取样编号为 $q_X,q_P,q_D$，则 $q_X=T(1/6)$，$q_D=T(1/(6N))$，且
+\[
+ T(1/\sqrt{13N})\le q_P\le T(1/(2\pi\sqrt N)).
+\]
+窗口越宽，等的时间越短，这解释了左右两端的次序。因此在引用定理~\fromfirst{in:subspace}{5.9} 的前提下，
+\begin{equation}\label{eq:mod-rates}
+            q_X=5,\qquad q_P=N^{1/2+o(1)},\qquad
+            q_D=N^{1+o(1)} .
+\end{equation}
+第一项只用前五步，后两项说的是对数斜率。单凭分格子的抽屉论证只能保证在某一步之前读到信号。若想排除恰有一串异常快的回归把斜率拉低，需要第五章的下界。这里算术的作用很具体，它把一次都不会严格归零，加强成不能反复太接近零。
+
+\subsection{一张能逐行核对的表}
+
+直接求解式~\eqref{eq:mod-PN} 并用式~\eqref{eq:mod-all}，得下表。步数在很长一段内可能完全不变。
+
+\tighttable{\begin{tabular}{@{}rrrr@{\qquad\qquad}rrrr@{}}
+\toprule
+ $N$ & $q_X$ & $q_P$ & $q_D$ & $N$ & $q_X$ & $q_P$ & $q_D$\\
+\midrule
+ 1     &5&5 &5   & 1024 &5&53 &665\\
+ 4     &5&5 &12  & 4096 &5&306&15601\\
+ 16    &5&12&53  & 16384&5&665&79335\\
+ 64    &5&12&306 & 65536&5&665&190537\\
+ 256   &5&53&665 &      & &   & \\
+\bottomrule
+\end{tabular}}
+
+\stephead{先用手检查第一行}
+由 $1.58496<\alpha<1.58497$，前五个 $x_q$ 约为 $0.41504$、$0.16993$、$0.24511$、$0.33985$、$0.07519$。第二步很接近 $1/6$，仍在外面。到第五步三项都通过。
+
+\stephead{后面的行怎样保证没有漏掉更早的步数}
+在 $[0,1/2]$ 上，$x$ 越小，上述两项检验越容易通过。所以只在 $x_q$ 打破此前最小值时才需要开一次比较。用
+\[
+ \ln\frac{k+1}{k-1}=2\sum_{j=0}^{M-1}\frac{k^{-2j-1}}{2j+1}+R,
+ \qquad 0<R\le\frac{2k^{-2M-1}}{(2M+1)(1-k^{-2})}
+\]
+算 $\ln2$ 和 $\ln(3/2)$，分别取 $k=3,5$。这由 $2/(1-y^2)$ 的几何级数从零积到 $1/k$ 得到。取 $M=42$ 即可把 $\alpha=1+\ln(3/2)/\ln2$ 夹进相邻的两个分母为 $2^{96}$ 的格点中。
+
+以较小格点代替 $\alpha$，求 $q$ 倍到最近整数的距离，误差不超过 $q\,2^{-96}$。因为到任一整数的距离至多改变这么多，取最小值也一样。用两端比较每一步与旧纪录。遇到新纪录，用 $333/106<\pi<355/113$ 和正弦的交错级数，把 $\sin(\pi x)$ 夹在截至第十五和第十七次幂的两次计算之间。表中 $N$ 都是二的幂，算式~\eqref{eq:mod-PN} 只需反复平方，每步把下端向下、上端向上取到刚才的格点。若比较时区间相交，就得提高精度。附带的程序检查到二十万步，所有需要作的比较都能分开。
+
+\aside{最大的一行还可以换一种读法。第 $665$ 步，单侧投影回原纯化态的概率约为 $0.9981$，但 $x_{665}\simeq6.30\times10^{-5}$，远大于 $1/(6N)\simeq2.54\times10^{-6}$。要展示失败，找一个 $kx_{665}$ 刚越过 $1/6$ 的相干方向就够了，完全无需写下那张维数为 $2^{131072}$ 的矩阵。}

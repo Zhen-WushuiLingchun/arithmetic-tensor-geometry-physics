@@ -1,0 +1,93 @@
+\section{从两个概率造一只钟}\label{sec:mod-clock}
+
+把上章的温度先固定住。已知一个两态系统在基态的概率为 $3/4$，在激发态的概率为 $1/4$。如果它处于热平衡，能隙为 $\omega$，逆温度为 $\beta$，那么 $e^{\beta\omega}=3$。所以单凭这两项概率，定不出以秒计的振荡周期，却能定出无量纲的频率 $\beta\omega=\ln3$。把常数取成 $\hbar=k_{\rm B}=1$。下文把相对于 $\beta$ 的时间记为 $t$，正负方向也一并约定好。
+
+更一般地，取一张迹为一、严格正定的密度矩阵 $\rho$。在本征基中以各本征值的实对数定义 $\ln\rho$，令
+\begin{equation}\label{eq:mod-action}
+         U_t=e^{\ii t\ln\rho}=\rho^{\ii t},\qquad
+         \sigma_t(A)=U_t A U_t^*.
+\end{equation}
+由于 $\ln\rho$ 自伴，$U_t$ 幺正。直接相乘得 $\sigma_t\sigma_s=\sigma_{t+s}$，并且
+$\sigma_t(AB)=\sigma_t(A)\sigma_t(B)$，$\sigma_t(A^*)=\sigma_t(A)^*$。它有逆变换 $\sigma_{-t}$。这样一族随 $t$ 改变的自同构称为这个态的\term{模自同构群}，也称\term{模流}。这里的“模”来自算子代数，与上一章中一个代数的表示空间所称的“模”有不同的含义。
+
+对 $\rho=e^{-\beta H}/Z(\beta)$，$U_t=e^{-\ii t\ln Z(\beta)}e^{-\ii t\beta H}$。相位在共轭时抵消，故 $\sigma_t$ 正好是通常 Heisenberg 演化在物理时刻 $-\beta t$ 的取值。若 $\rho$ 由一个纯态对外部取部分迹得到，即使不知道一个实际的 $H$ 和温度，式~\eqref{eq:mod-action} 仍有意义。$-\ln\rho$ 常称为\term{模哈密顿量}。若有零本征值，下面的有限维构造要先把空间限制到 $\rho$ 的支撑上。
+
+\stephead{不随时间变的态，为什么有钟}
+由于 $\rho$ 与 $U_t$ 对易，$\tr(\rho\,\sigma_t(A))=\tr(\rho A)$。只看一个观测量在平衡态中的平均值，根本看不到摆动。可以测一次关联，或在一个另外制备的相干态上读出 $\sigma_t(A)$。
+
+取 $p=r/(1+r)$，$r>1$，$\rho_r=\diag(p,1-p)$。记 $E_{ab}=\ket a\bra b$，指标为 $0,1$。在 $E_{ab}$ 左边乘对角矩阵，只把第 $a$ 行乘了一个数。右乘时第 $b$ 列再乘一个数。所以
+\begin{equation}\label{eq:mod-unit}
+    \sigma_t(E_{01})=e^{\ii t\ln r} E_{01},\quad
+    \sigma_t(E_{10})=e^{-\ii t\ln r} E_{10},\quad
+    \sigma_t(E_{aa})=E_{aa}.
+\end{equation}
+令 $X=E_{01}+E_{10}$，$Y=-\ii E_{01}+\ii E_{10}$，$\phi=t\ln r$，得 $\sigma_t(X)=X\cos\phi-Y\sin\phi$。在 $(\ket0+\ket1)/\sqrt2$ 中它的平均值就是 $\cos\phi$。若仍用原来的平衡态，关联 $\tr(\rho_r\,\sigma_t(X)X)=p e^{\ii\phi}+(1-p)e^{-\ii\phi}$ 的实部也是这个余弦。钟指的是相干项走过的角度。
+
+\section{同一种演化，两个很不一样的重叠}\label{sec:mod-overlap}
+
+把系统复制一份作辅助，制备
+\[
+      \Omega=\sqrt p\ket{00}+\sqrt{1-p}\ket{11}.
+\]
+左边单独看，得到 $\rho_r$。现在有两种电路，一种只在左边施加 $U_t$，另一种还在右边施加 $\overline{U_t}$。两种电路对 $A\otimes I$ 作共轭，结果都是 $\sigma_t(A)\otimes I$。但是如果将两边合起来投影回 $\Omega$，两台仪器给出的概率并不一样。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \a/\n/\b in {0/1/{P(t)},6.15/2/1}{
+ \begin{scope}[xshift=\a cm]
+  \draw[wire] (0,.4)--(3.6,.4);
+  \draw[hot] (0,-.4)--(3.6,-.4);
+  \node[draw=Ink,fill=white,minimum width=.78cm,minimum height=1.44cm] at(0,0){$\Omega$};
+  \node[draw=Sea,fill=white,minimum width=1.12cm,minimum height=.54cm]at(1.72,.4){$U_t$};
+  \ifnum\n=2
+   \node[draw=Rust,fill=white,minimum width=1.12cm,minimum height=.54cm]at(1.72,-.4){$\overline{U_t}$};
+  \fi
+  \node[draw=Ink,fill=Cloud,minimum height=1.44cm,minimum width=1.23cm]at(3.6,0){$\bra{\Omega}$};
+  \node[anchor=north]at(1.8,-.86){\small 返回概率 $\b$};
+ \end{scope}}
+\end{tikzpicture}
+\illust{两条线各是一套系统。两种演化对上边的所有算符给出同样的共轭作用，右图的两份相位却逐项抵消。}
+\end{minipage}\end{center}
+
+\subsection{左边单独走}
+
+第一台仪器的返回振幅是 $p^{1+\ii t}+(1-p)^{1+\ii t}$。提出一个模为一的因子后，只剩 $p e^{\ii\phi}+1-p$。乘以自己的复共轭，
+\begin{equation}\label{eq:mod-echo}
+\begin{aligned}
+ P(t)&=|\tr(\rho_r^{1+\ii t})|^2\\
+     &=p^2+(1-p)^2+2p(1-p)\cos\phi\\
+     &=1-p(1-p)|e^{\ii\phi}-1|^2
+       =1-4p(1-p)\sin^2(\phi/2).
+\end{aligned}
+\end{equation}
+例如 $r=3$，当 $\phi=\pi$ 时只有 $1/4$ 的机会投影回去。右图的概率则恒为一。
+
+若 $\rho$ 是热态，把两个本征态换成一整列能量本征态 $j$，制备
+$Z(\beta)^{-1/2}\sum_j e^{-\beta E_j/2}\ket{j}\ket{j}$，这叫作\term{热场双态}。同样的单侧实验给
+\begin{equation}\label{eq:mod-tfd}
+       P(t)=\left|\frac{Z(\beta+\ii\beta t)}{Z(\beta)}\right|^2 .
+\end{equation}
+这是归一化的谱形状因子的一种取法\cite{TFDEcho}。上一章从态数读热迹，这里还要保留每个能量的相位。本章用的都是这一份具体谱，没有再对不同的哈密顿量取平均。
+
+\subsection{标准的模算符究竟在哪个空间上}
+
+下面在有限维直接演算，记号可与文献~\cite{ModWitten} 的式 (4.28)--(4.33) 对照。把系数表 $\sum_{ij}B_{ij}\ket i\ket j$ 写成一张矩阵 $B$。向量内积成为 $\ip{B}{C}=\tr(B^*C)$，这个矩阵空间称为 Hilbert--Schmidt 空间。左边施加 $U$，矩阵变成 $UB$。右边施加 $V$，第 $k$ 列成为 $\sum_j B_{ij}V_{kj}$ 组成的列，矩阵变成 $BV^{\mathsf T}$。于是右图总共做了 $B\mapsto U_t B U_t^*$。这说明为何需要复共轭。
+
+在 $\rho$ 的本征基中，$\Omega$ 这张表是 $\rho^{1/2}$。记左乘 $A$ 为 $L(A)$。一方面，
+$\ip{\Omega}{L(A)\Omega}=\tr(\rho A)$。另一方面，对于任意 $B$，方程 $A\Omega=B$ 恰有一解 $A=B\rho^{-1/2}$。解存在说明 $\Omega$ 是\term{循环向量}，解唯一说明它是\term{分离向量}。进入无穷维时，前者改成由 $A\Omega$ 张成的空间稠密，后者仍指 $A\Omega=0$ 蕴含 $A=0$。
+
+\stephead{从取伴随恢复频率}
+不预先说哪一个量是频率。只在 $A\Omega$ 上规定一个共轭线性运算 $S(A\Omega)=A^*\Omega$。代入刚才求出的 $A$，
+\[
+   S(B)=\rho^{-1/2}B^*\rho^{1/2},\qquad
+   S(E_{ij})=\sqrt{p_i/p_j}\,E_{ji},
+\]
+$p_i$ 是 $\rho$ 的本征值。故 $S$ 先把每个正交方向伸长 $\sqrt{p_i/p_j}$，再由 $J(B)=B^*$ 共轭系数、交换指标。把伸长倍数的平方记为正算符 $\Delta$ 的本征值，得到 $S=J\Delta^{1/2}$ 以及
+\begin{equation}\label{eq:mod-delta}
+       \Delta B=\rho B\rho^{-1},\qquad
+       \Delta^{\ii t}B=\rho^{\ii t}B\rho^{-\ii t}.
+\end{equation}
+这就是有限维的\term{模算符}和对应的幺正群。把式~\eqref{eq:mod-delta} 先反向作用于 $B$，左乘 $A$，再正向作用，得到
+$\Delta^{\ii t}L(A)\Delta^{-\ii t}=L(\sigma_t(A))$。尤其 $\Delta^{\ii t}\Omega=\Omega$。如果把它放进式~\eqref{eq:mod-echo} 的单侧实验，便会错误地预言所有谱都没有衰减。
+
+\aside{这一步对无穷维很要紧。两个实现同一共轭作用的幺正算符，可以相差一个与所有左乘都对易的算符。标准模酉固定循环向量，通常还要用右乘。能否只用代数内部的一个幺正元实现这次共轭，是另外一道有实际内容的问题。}
