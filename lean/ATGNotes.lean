@@ -21,3 +21,4 @@ public import ATGNotes.Reward
 public import ATGNotes.EdgeCode
 public import ATGNotes.Qutrit
 public import ATGNotes.Lift
+public import ATGNotes.Border

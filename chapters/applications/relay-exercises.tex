@@ -2,7 +2,7 @@
 \addcontentsline{toc}{section}{习题与解答}
 
 \begin{task}
-保持上一节的矩形，取 $t=u=1$，$e=(\alpha,\beta),f=(\alpha,-\beta)$，其中 $\alpha^2+\beta^2=1$，两者为正。分别求两台中继最省的放法。上例的两个分数 $2/3$ 和 $5/12$ 是怎么选的？
+保持第~\ref{sec:capacity} 节中算 $P$ 点所用的矩形，取 $t=u=1$，$e=(\alpha,\beta),f=(\alpha,-\beta)$，其中 $\alpha^2+\beta^2=1$，两者为正。分别求两台中继最省的放法。该例的两个分数 $2/3$ 和 $5/12$ 是怎么选的？
 \end{task}
 \lead{解}
 第一支的价关于水平轴对称。若在 $(x,y)$ 和 $(x,-y)$ 给同一个价，两个位置的平均点 $(x,0)$ 代价不更高，因为到每一个固定点的距离都是凸函数。$x<0$ 时移到零更省，$x>\alpha$ 时移回 $\alpha$ 更省。故只须在 $[0,\alpha]$ 内使
@@ -40,3 +40,5 @@ $\alpha=\beta=1/\sqrt2$ 时，把驻点代回，单支的半价除以 $n$ 是 $(
 \stagesep
 \lead{下一步}
 式~\eqref{eq:swap-residual} 中换一次次序，恰好分离了三个反对称方向。究竟怎样让一次换序处理指数多个标号？下一章先在四格占据表上做一遍，再走到一列没有上界的费米模式。
+
+\readingnote{本章可用 \texttt{checks/check\_relay.py} 和 \texttt{check\_border.py} 复算。Lean 中的 \texttt{Swap} 核查反对称方向的分解与满秩子式，\texttt{Relay} 从几何价格和相关界所给的标量条件出发核查角度、移位及指数，\texttt{Stairs} 处理分光、互逆配对与模长界。\texttt{Border} 核查四标号装置的秩和残差。矩阵的谱分解、极限和物理实现仍要读正文。}

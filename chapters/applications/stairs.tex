@@ -1,0 +1,147 @@
+\section{多给一个标号，成功次数会增加吗}\label{sec:stairs}
+
+让第二台中继只用一个标号。先前的圆弧现在退到单路界。两根线等长时，第一台用满的一半左右就够了，按每份取对数却看不出这一点差别。回到开头的三能级实验。若把第一台的三个标号增加到四个、五个，会不会至少让成功灯多亮几次？
+
+\subsection{先看实验记录会是什么样子}
+
+本节只做一次，记两根线的维数为 $m,n$，$D=mn$，$d=\min(m,n)$。第一台有 $R$ 个标号，$1\le R\le D$。约定精确达到目标时的最高通过率为 $p_*$，无正通过率的精确实验就记为零。先列答案，以便带着疑问读证明。
+
+\begin{prop}[精确通过率的阶梯]\label{prop:relay-stairs}
+从 $0,1,3,6,10,\ldots$ 中找第一个不小于所缺秩 $D-R$ 的三角数。设它是 $s(s+1)/2$。则
+\begin{equation}\label{eq:relay-stairs}
+ p_*(R,1)=
+ \begin{cases}
+ 0,&s>d,\\[2pt]
+ \displaystyle\frac{D}{\big(s+\sqrt{D+s^2-2s}\big)^2},&s\le d .
+ \end{cases}
+\end{equation}
+\end{prop}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.98cm,y=3.1cm,>=stealth]
+ \draw[->,Muted](.42,0)--(9.75,0)node[right]{$R$};
+ \draw[->,Muted](.42,0)--(.42,1.18)node[above]{$p_*$};
+ \foreach \x in {1,...,9}{\draw[Muted](\x,.015)--(\x,-.015)node[below]{\small\x};}
+ \foreach \x/\y in {1/0,2/0,3/.21539,4/.21539,5/.21539,6/.36,7/.36,8/.6140,9/1}
+  {\draw[Light](\x,0)--(\x,\y);\node[dot]at(\x,\y){};}
+ \foreach \x/\a/\y/\z in {1/2/0/{0},3/5/.21539/{0.2154},6/7/.36/{0.36},8/8/.6140/{0.6140},9/9/1/{1}}{
+ \draw[wire](\x-.25,\y)--(\a+.25,\y);
+ \node[above,Sea]at({(\x+\a)/2},\y+.016){$\z$};}
+ \draw[cut](.42,1)--(8.76,1);
+ \node[Ink]at(3,.77){$m=n=3$};
+\end{tikzpicture}
+\illust{每个点是一种秩预算。三、四、五个标号时都用同一个交换，直到有第六个标号才值得调整装置。相邻圆点间的横线只标出相同的读数。}
+\end{minipage}\end{center}
+
+\stephead{怎样造出这个读数}
+先假定 $s\le d$。让第二支只交换前 $s$ 个标号组成的方块，其余基向量送到零。记这个操作为 $W_s$。按 $AD|CB$ 来看，它的振幅是两个条件的乘积，一边要求 $a=d'$ 且都在方块内，另一边要求 $b=c$ 且都在方块内。这里用 $d'$ 表示第四个基标号。因此第二台只用一项。
+
+令 $H=I-W_s$。小方块里每个相同标号以及每个对称组合都在 $H$ 的核中。反对称方向乘二，方块外乘一，核里没有别的方向。于是
+\[
+  \rank H=D-\frac{s(s+1)}2\le R,\qquad
+  \|W_s\|_{\fro}=s,\qquad \tr W_s=s .
+\]
+第一处 $s$ 来自 $s^2$ 个非零位置的模平方和开根，第二处来自恰好 $s$ 个不动的基向量。展开 $\|I-W_s\|_{\fro}^2$ 得 $D+s^2-2s$。式~\eqref{eq:normsum} 后的分光办法就给出了式~\eqref{eq:relay-stairs} 的读数。$s=0$ 只用第一支，已经达到一。以下要证明，即使任意调节相位，允许两个滤波器有非正交的输出，也无法用更小的模长和做到同一件事。
+
+\subsection{一项究竟能留下多少个方向}
+
+把第二支写成最一般的乘积表。凡会用到的系数都已吸收进 $B,G$，
+\begin{equation}\label{eq:cross-factor}
+ W_{ab,cd'}=B_{ad'}G_{bc},
+ \qquad W(u\otimes v)=Bv\otimes Gu ,
+ \qquad B\colon\C^n\to\C^m,\quad G\colon\C^m\to\C^n .
+\end{equation}
+第一支若能补成单位阵，就有 $\dim\ker(I-W)\ge D-R$。因此我们只关心 $W$ 的特征值一。这里要分清某个数在特征多项式里出现几次，以及真正找到多少个独立特征向量。后者不会多于前者。把独立特征向量补成基，矩阵左上角就有相应大小的单位块，左下角是零，由分块行列式即知。
+
+先把较短的指标补到 $q=\max(m,n)$，$B,G$ 都添零行或零列。右边的分量式说明，原来 $m\times n$ 格以外的输入全被杀掉，输出也没有那些分量。补成的矩阵只是 $W\oplus0$，不改变一的重数。记补齐后的 $GB$ 的特征值为 $\lambda_i$，按重数排成 $q$ 个。我们要用的恒等式是
+\begin{equation}\label{eq:cross-char}
+ \det(zI-W_{\rm pad})=
+    \prod_i(z-\lambda_i)\prod_{i<j}(z^2-\lambda_i\lambda_j).
+\end{equation}
+
+\stephead{先让 $B$ 可逆}
+把 $W_{\rm pad}=(B\otimes G)S$ 左乘 $B^{-1}\otimes I$，右乘 $B\otimes I$。用 $S(B\otimes I)=(I\otimes B)S$，得到 $(I\otimes GB)S$。复数域上的每个方阵都能用正交归一基写成上三角。先拿一个单位特征向量作首列，将其余列选在正交补中。矩阵左下角为零，再对剩下的方块重复即可。对两格同时作这次换基，交换的作用不变。
+
+现在一个格子 $e_i\otimes e_j$ 先被交换，再变成 $\lambda_i e_j\otimes e_i$ 加上一些 $e_j\otimes e_k$，其中 $k<i$。按两个指标之和由小到大排，所有额外项都在较早的组中。组内只剩单点 $i=j$，或 $i<j$ 时的一对格子。后者的矩阵是
+$\left(\begin{smallmatrix}0&\lambda_j\\\lambda_i&0\end{smallmatrix}\right)$。
+各组对角块的特征多项式相乘给出所求恒等式。
+
+\stephead{再拿掉可逆条件}
+用 $B+tI$ 代 $B$，除有限多个 $t$ 外都可逆。式~\eqref{eq:cross-char} 右边的每个系数都是 $\lambda_i$ 的对称多项式，可以改写成初等对称多项式的多项式。后者带上交替符号，就是 $G(B+tI)$ 的特征多项式系数，因此也都是 $t$ 的多项式。两边既然在无穷多个点相同，在零处也相同。
+
+\aside{这里用到的对称多项式事实可以这样验证。按总次数分组，固定次数后按字典序找最高项。由对称性，指标幂必有 $a_1\ge\cdots\ge a_q$。记第 $j$ 个初等对称多项式为 $\sigma_j$，它是所有 $j$ 个不同变量的积之和。乘积 $\sigma_1^{a_1-a_2}\sigma_2^{a_2-a_3}\cdots\sigma_q^{a_q}$ 的最高项与所选项相同，系数一。减去适当倍数便消掉这项。该次数的项只有有限多个，重复即完。}
+
+$GB$ 的秩至多 $d$，故非零特征值连重数至多 $d$ 个。式~\eqref{eq:cross-char} 中最多 $d$ 个单因子和 $\binom d2$ 个双因子能给出根一，每个至多给一次。所以 $D-R\le d(d+1)/2$。这已说明 $s>d$ 时不可能精确通过。等维的精确剩余秩也见 Bulgaru\cite[引理 3.2]{Bulgaru}。下面继续跟踪所用的振幅大小。
+
+\subsection{互逆的两个数能不能省下模长}
+
+假设 $1\le s\le d$。记 $A=\sum_i|\lambda_i|$。我们要证明
+\begin{equation}\label{eq:stairs-cost}
+             s\le A\le\|W\|_{\fro}.
+\end{equation}
+难点在左边。有人也许想，根一可以由两个不同的数相乘得到，能否让其中一个很小，以较低的代价凑足所需的方向？
+
+把根分组。$k$ 个一自身给 $k$ 次，又能两两配成 $\binom k2$ 次，一共 $k(k+1)/2$ 次。若 $k\ge s$ 已经够了。否则还需别的组帮忙，因为 $D-R>s(s-1)/2$。能帮忙的只有下面两类。
+\begin{itemize}
+ \item $g$ 个负一，模长和为 $g$，给 $g(g-1)/2$ 次。
+ \item 两个互逆而不同的非零数，重数为 $u,v$，第一个数的模长为 $a$。配对给出 $uv$ 次，模长和 $x=ua+v/a\ge2\sqrt{uv}\ge2$。故 $uv\le x^2/4\le x(x-1)/2$。
+\end{itemize}
+第二类每对只算一遍，复数也照算。令所有有贡献的这两类数的模长和为 $b$。把 $x(x-1)/2$ 的几个值相加，不超过先加自变量再代入的结果，因为合并 $x,y$ 时多出 $xy\ge0$。于是
+\[
+       2(D-R)\le k(k+1)+b(b-1),\qquad k+b\le A .
+\]
+若 $A<s$，便有 $2\le b<s-k$，右端小于
+\[
+ k(k+1)+(s-k)(s-k-1)
+   =s(s-1)-2k(s-k-1)\le s(s-1).
+\]
+这与三角数的选择矛盾。这样就排除了把几个接近零的特征值混入配对而省掉一档的可能。
+
+再看右边。用酉矩阵 $T$ 把 $GB$ 化为上三角，其对角元为 $\lambda_i$。每个对角元是 $T^\dagger G$ 的一行与 $BT$ 的一列相乘。先分别用 Cauchy 不等式，再对这些行长和列长用一次，得到
+\[
+ \sum_i |(T^\dagger GBT)_{ii}|
+  \le\|T^\dagger G\|_{\fro}\|BT\|_{\fro}
+  =\|G\|_{\fro}\|B\|_{\fro}=\|W\|_{\fro}.
+\]
+最后一等号由式~\eqref{eq:cross-factor} 的所有分量取模平方求和。另有 $\tr W=\sum_{a,b}B_{ab}G_{ba}=\tr(GB)$，故 $\Re\tr W\le A$。写 $y=\|W\|_{\fro}$，我们终于有
+\[
+        \|I-W\|_{\fro}^2
+        =D+y^2-2\Re\tr W\ge D+y^2-2y\ge D+s^2-2s .
+\]
+最后一步用 $y\ge s\ge1$。两个模长都不能比方块交换更小，命题得证。\qed
+
+只要精确制备可行，$s\le\sqrt D$，就有 $p_*\ge(1+\sqrt2)^{-2}=3-2\sqrt2$。等维且 $d\ge2$ 时，在最小可行的 $R=d(d-1)/2$ 处，实际值为 $1/(1+\sqrt{2-2/d})^2$，随着 $d$ 增大趋近这条下界。一般情形下，若允许把第一支关掉，最小秩占总维数的比例为
+\[
+     \frac{R_{\rm exact}}{D}
+       =1-\frac{d+1}{2\max(m,n)} .
+\]
+等维大系统能省掉近半标号，两个维数相差悬殊时节省的比例却很小。同一个速率边界里还藏着这些差异。
+
+\subsection{灯越来越少亮时，仪器显示什么}
+
+取 $m=2,n=4$，现在 $D=8$，精确门槛为五。只有四个标号的仪器若显示 $F=0.9999$，能凭此断定它出了故障吗？
+
+把四维的第二格分为前两格、后两格。整张表随之分成四个四阶块。用 $S$ 表示两个二值标号的交换，$A=I_4-S$。对 $t>0$ 造
+\begin{equation}\label{eq:border-24}
+ W=\begin{pmatrix}S&0\\tS&0\end{pmatrix},\qquad
+ H=\begin{pmatrix}A&A/t\\-tS&I_4\end{pmatrix}
+   =\begin{pmatrix}A/t\\ I_4\end{pmatrix}
+     \begin{pmatrix}-tS&I_4\end{pmatrix}.
+\end{equation}
+$W$ 的第一行块读入前两个标号，第二行块把同样的答案写到后两个标号，放大 $t$ 倍。式~\eqref{eq:cross-factor} 中取 $B=(I_2\ \ 0)$，$G$ 把输入 $u$ 送到 $(u,tu)$ 就行。$H$ 的分解由 $AS=-A$ 得到，右下角满秩，故秩正好是四。
+
+相加后两个很大的 $tS$ 互相消掉，余下的 $H+W$ 只比 $I_8$ 多一个右上角的 $A/t$。这一块和单位阵垂直，模平方为 $4/t^2$。照式~\eqref{eq:normsum} 的方法设置控制位，分子要用实际输出表的模平方，得
+\[
+   F=\frac8{8+4/t^2},\qquad
+   p=\frac{8+4/t^2}{\big(\sqrt{8+4t^2+4/t^2}+\sqrt{4+4t^2}\big)^2}.
+\]
+$t=100$ 时，$F$ 约为 $0.99995$，平均要试约两万次才有一次通过。$t\to\infty$ 时，$1-F$ 与 $p$ 同为 $1/(2t^2)$ 的等价无穷小。门槛以下，精确通过率为零，条件保真度在这个例子里却能任意接近一。
+
+\stephead{能否改一下装置，免去愈来愈长的等待}
+固定维数和秩上界，设 $p_\eps$ 是 $F\ge1-\eps$ 时的最高通过率，无正通过率记零。则
+\begin{equation}\label{eq:relay-continuity}
+                       \lim_{\eps\downarrow0}p_\eps=p_* .
+\end{equation}
+要看清极限，直接回到两支各自归一化的写法。单位球面紧，规定秩上界的子集闭，振幅对和测量方向也都在单位球面上。保真度条件可写成 $|\langle\widehat Y,X\rangle|^2\ge(1-\eps)\|X\|_{\fro}^2$，即使零输出也给出闭条件。取一列 $\eps$ 降到零以及相应的最优装置。通过率非增，有极限且不小于 $p_*$。装置参数有收敛子列，若通过率极限为正，极限装置就能精确通过，故该极限也不超过 $p_*$。若极限为零，两者只能同时为零。
+
+这件事和第一编里用两项逼近三比特 W 态相通。一旦把成功次数也写下来，逼近的代价就有了量纲明确的实验读数。

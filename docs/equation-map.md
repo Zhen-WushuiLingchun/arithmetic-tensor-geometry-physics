@@ -49,6 +49,8 @@
 | 6.1–6.2 交换和控制测量 | `Swap.other_cut`、`id_minor`、`factorization` 给任意有限线序的两道分解。`Stairs.coefficient_upper`、`coefficient_attain` | 归一化、模长和最小化及存在性用有限维闭性，仪器有两个归一化分支和一个保留方向 |
 | 6.3–6.5 有限重叠 | `Relay.line_bound`、`quadratic_saving`、`combine` | 以第一编的相容几何谱、普通和上界及 ATG 8.3 为输入。Lean 核查几何标量步骤，没有接入相关定理 |
 | 6.6–6.11 速率区域与实验 | `Relay.angles`、`shifted`、`unequal_rays`、`exponent`、`fidelity_225` | 正向用 ETG 4.1 的构造，第七章重推。速率余量、截断、目标测试和联合概率在正文。参见[双中继复核](claude-deep/two-relay-review-2026-12-14.md) |
+| 6.12–6.15 阶梯 | `Stairs.reciprocal`、`groups`、`threshold`、`norm_sum`、`qutrit_plateau`。`Swap` 给全方块的剩余秩分解 | 补零、特征多项式、Schur 三角化和谱分组在正文。`checks/check_relay.py` 核对截断交换、互逆配对和特征多项式。见[阶梯复核](claude-deep/one-free-arm-review-2026-12-14.md) |
+| 6.16–6.17 四标号逼近 | `Border.involution`、`factor`、`rank_first`、`rank_24`、`exact_sum`、`original_error` 核验任意非零参数的分解、秩和残差 | 概率、紧性与优化极限在正文，`checks/check_border.py` 直接重排两个割 |
 | 7.1–7.3 加一格与取一格 | `Exterior.car`，`Shell.up_two` 至 `down_two` 分别从四模式矩阵计算五个振幅 | 任意占据表的场和系数换算在正文 |
 | 7.4–7.6 Wick 与整数对偶 | `Shell.amplitudes`、`two_orders` 给 34 与 33，`signed_inverse` 为二阶整数逆，`shell_four` 为 $H=4$ 的四行整数见证 | 无穷级数逐系数稳定、配对符号、Pascal 子式和一般整数消元采用 ETG 交叉附录的论证 |
 | 7.7–7.11 中间能量和热计数 | `Shell.cutoffs`、`exact_modes`、`collapse` | Pokutta 定能层法在正文按左侧先作对偶、右侧先固定能量重推。配分函数的上下界、集中及极限为纸面。`checks/check_crossing.py` 从模式乘法算两种次序，另组装 H=8,E=4 三个移位的整数分解 |
@@ -57,6 +59,6 @@
 | 7.17–7.19 有限最优占据与极限 | `Reward.ratio`、`mode`、`optimal_sector`、`penalty`、`six_at_two` | Lean 的非负奖励参数为 `z=exp(-μ)`，负奖励段则为 `exp(μ)`。取整与二项式极限在正文，一般带分数外幂用 ATG B.1 |
 | 8.1–8.5 环面与割熵 | `EdgeCode.kernelEquiv`、`count`、`cut` 和 `shared_boundary` 从有限顶点的等价类核查梯度、投影、割基数比及边界计数，配合 `BlockRank` | 稳定子、环面拓扑、Schmidt 谱和叠加态为纸面。`checks/check_codes.py` 直接解面约束、取偏迹并核对 262144 种割 |
 | 8.6–8.8 矩形网格 | 沿用 `EdgeCode` 的图计数 | 连通性与分格定价在正文。依赖 ATG A.1，复算按投影顺序分段积分，对照逐格对角线 |
-| 8.9–8.12 三能级码 | `Qutrit.decode`、`lost_uniform`、`reversible` 和 `hidden` | 由模三可逆变换到量子态恢复、任意凸四边形的对角线相交在正文。有限割表另行枚举 |
+| 8.9–8.12 三能级码 | `Qutrit.decode`、`lost_uniform`、`reversible` 和 `hidden`（平行四边形） | 由模三可逆变换到量子态恢复、任意凸四边形的对角线相交在正文。有限割表另行枚举 |
 | 8.13–8.15 抬高一组点 | `Qutrit.gap`、`Lift.dexcess`、`one`、`cubic`，后者从闭式证明更强的下界 | 高斯投影、微分与积分交换、极坐标为纸面。复算由两半正态的卷积独立积分 |
 | 8.16–8.17 粘合 | `Qutrit.one_link`、`double_link`、`two_links` | 图上最小割上界、子集投影维数及饱和的充分条件为纸面。复算缩并后枚举每种外边界分法。见[算例审读](../reviews/grid-and-lift-claude.md) |
