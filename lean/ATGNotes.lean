@@ -9,3 +9,5 @@ public import ATGNotes.Geometry
 public import ATGNotes.Cycle
 public import ATGNotes.Pairing
 public import ATGNotes.Frontier
+public import ATGNotes.Renyi
+public import ATGNotes.Periods
