@@ -53,7 +53,7 @@ $d(A,B)=d,\ d(A,C)=ud,\ d(C,B)=(1-u)d$，其中 $0\le u\le1$。$T$ 有一个 $q$
   +\sum_j (T^n)_{\ell j}(L_i D_j)_{\beta\alpha}.
 \]
 左边是新指标在 $C$ 的目标连同辅助线。右边两项各有一种本地实现。令 $R_+=\binom Q{b+1}$，$R_-=\binom Q{b-1}$。
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1.04cm,y=.9cm,>=Latex]
 \foreach \x/\a in {0/A,4/C,8/B}{\node[Ink] at (\x,1){$\a$};\draw[Light,dashed] (\x,.6)--(\x,-2);}
 \draw[wire,->] (.35,0)--node[above]{$R$}(3.48,0);
@@ -65,8 +65,8 @@ $d(A,B)=d,\ d(A,C)=ud,\ d(C,B)=(1-u)d$，其中 $0\le u\le1$。$T$ 有一个 $q$
 \node[above right,Rust] at (8.55,-.24){$T_B^n$};
 \node[above left,Rust] at (-.55,-1.74){$T_A^n$};
 \end{tikzpicture}
-\end{center}
 \illust{上路先添后取，下路先取后添。箭头只标矩阵指标的缩并顺序，线上的数是中间指标的取值数。}
+\end{minipage}\end{center}
 
 看上路。$A$ 传出的是 $b$ 粒子标号，$C$ 添一粒，$C$ 至 $B$ 之间传的是 $b+1$ 粒子标号，$B$ 处把 $j$ 与 $T_B^n$ 缩并。下路在 $A$ 已取一粒，直到 $C$ 才添回去。将两路价格分别减掉左侧辅助线的 $d\log_2R$，用普通和的上界，再除以 $n$，得到
 \begin{equation}\label{eq:extsplit}

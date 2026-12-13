@@ -5,7 +5,7 @@
 
 先约定什么叫一张表。选好了基，向量给一列数 $v_i$，矩阵给一方阵列 $M_{ij}$，三个系统的张量给一张有三个指标的表 $T_{ijk}$。每个指标都可以是几个小指标的组合。我们把允许在一起操作的指标看成放在\term{同一个站点}。决定站点的划分是建模的第一步。
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \begin{scope}[xshift=0cm]
   \coordinate (a) at (-1.28,0); \coordinate (b) at (1.28,0); \coordinate (c) at (0,1.95);
@@ -36,8 +36,8 @@
   \node[Muted,font=\small\sffamily] at (0,-1.55) {路径和被积式各给一标};
 \end{scope}
 \end{tikzpicture}
-\end{center}
 \illust{左图与中图中的线表示等值约束。右图是复平面上的积分路径。它们画在一起，是为了问哪些数据容许被改写。}
+\end{minipage}\end{center}
 
 \subsection{同一张表的两种物理读法}
 先给 $A,B,C$ 各一份可任意填写的 $2\times2$ 矩阵，行列号都取 $0,1$。

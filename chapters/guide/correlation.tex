@@ -40,21 +40,21 @@ $\bigl(\|Y\|_{\fro}^2/\ip{Y}{X}\bigr)^m$，得到样本 $W$。乘积的内积相
 一个非零标量可在一处乘上也可撤销，不会改变价格。物理上这一步还没有归一化，不把放大倍数当成实验成功率。
 
 \stephead{需要多少份样本}
-独立抽 $M$ 次，置 $Z=M^{-1}\sum_j W_j$。把偏差的内积展开，$j\ne k$ 时两个偏差独立且均值为零，交叉项消失，得
+独立抽 $N_s$ 次，置 $Z=N_s^{-1}\sum_j W_j$。把偏差的内积展开，$j\ne k$ 时两个偏差独立且均值为零，交叉项消失，得
 \begin{align*}
  \EE\|Z-Y^m\|_{\fro}^2
- &=\frac{1}{M}\EE\|W-Y^m\|_{\fro}^2\\
- &=\frac{F^{-m}-1}{M}\|Y^m\|_{\fro}^2 .
+ &=\frac{1}{N_s}\EE\|W-Y^m\|_{\fro}^2\\
+ &=\frac{F^{-m}-1}{N_s}\|Y^m\|_{\fro}^2 .
 \end{align*}
-取 $M=\lceil m^2 F^{-m}\rceil$。存在一次实现使相对误差至多 $1/m$，否则均方就超过上界。对这次实现，普通和可由直和限制得到，故
+取 $N_s=\lceil m^2 F^{-m}\rceil$。存在一次实现使相对误差至多 $1/m$，否则均方就超过上界。对这次实现，普通和可由直和限制得到，故
 \begin{equation}\label{eq:avgM}
-        \Pcal(Z)\le m\Pcal(X)+\Delta(S)\log_2M .
+        \Pcal(Z)\le m\Pcal(X)+\Delta(S)\log_2N_s .
 \end{equation}
 
 \stephead{让 $m$ 增大}
 在式~\eqref{eq:rough-price} 中令 $G=0$，取 $Y^m=Z+L$。这正是允许任意复系数的情形。$\beta=0,\ \alpha\le\log_2(1+3/m)\to0$。如命题~\ref{prop:percopy} 的证明，$\liminf \Pcal(Z)/m\ge w(Y)$。另一方面
 \[
- m\log_2(1/F)+2\log_2m\le\log_2M
+ m\log_2(1/F)+2\log_2m\le\log_2N_s
  \le m\log_2(1/F)+2\log_2m+1 ,
 \]
 因向上舍入至多把一个大于等于一的数加倍。用式~\eqref{eq:avgM} 除以 $m$ 再取上极限，命题得证。
@@ -76,7 +76,7 @@ $Y=D_S(d)$，只留下相等标号中的前 $r$ 项得 $X$，其中 $1\le r\le d
 \end{equation}
 由 Cauchy 不等式，$(\rho,\sqrt{4-\rho^2})$ 和 $(1,1)$ 的内积不超过 $2\sqrt2$，取等号须 $\rho=\sqrt2$。所以当 $0\le\rho<\sqrt2$ 时 $c(\rho)>0$。例如 $\rho=1$，$c(1)\approx0.04819$，$n=64$ 时得到 $F\le0.236\,$（向上舍入）。即使接受误差，也不能在这个指数下维持固定的正保真度。
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=6cm,y=4.9cm,>=stealth]
  \foreach \y/\t in {0.1/0.1,0.2/0.2,0.3/0.3,0.4/0.4}{
    \draw[Light] (0,\y)--(1.48,\y);
@@ -90,8 +90,8 @@ $Y=D_S(d)$，只留下相等标号中的前 $r$ 项得 $X$，其中 $1\le r\le d
  \node[below]at (0,0){$0$};\node[below]at (1,0){$1$};
  \node[below]at (1.4142,0){$\sqrt2$};
 \end{tikzpicture}
-\end{center}
 \illust{纵轴是本方法保证的衰减指数。接近临界值时，保证看见同样衰减所需的份数迅速增多。}
+\end{minipage}\end{center}
 
 \lead{比较一下用到了什么}
 若只有一项，在它所受限制的割上 $Y$ 是 $d^2$ 阶单位阵。取 $X$ 列空间的正交投影 $P$。由 $PX=X$，
@@ -129,7 +129,7 @@ $X=\overline{v_0}a\psi_h+\overline{v_1}b\psi_v$。记成功率 $p=\|X\|^2$，成
 \end{align*}
 四个指标一律按 $A,B,C,D$ 排列。三张表都是 $d^2$ 个不同的标准正交基向量相加，每个系数为 $1/d$，故各自归一。第一张沿 $AB|CD$ 为两个向量的积，第二张沿 $AD|BC$ 也是，故 $R_h=R_v=1$。
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
  \foreach \i in {0,1,2}{
  \begin{scope}[xshift={4.5cm*\i}]
@@ -149,8 +149,8 @@ $X=\overline{v_0}a\psi_h+\overline{v_1}b\psi_v$。记成功率 $p=\|X\|^2$，成
        \node[person] at (\x,\y){\name};
  \end{scope}}
 \end{tikzpicture}
-\end{center}
 \illust{任选两幅配对图叠起来，沿相连的边把相等关系传一圈，四个标号只能全部相等。}
+\end{minipage}\end{center}
 
 任取两张表，内积中能留下来的只有 $\ket{i,i,i,i}$ 这 $d$ 项，各贡献 $1/d^2$，故三对内积都是 $1/d$。让 $a=b=v_0=v_1=1/\sqrt2$。输出为 $X=(\psi_h+\psi_v)/2$，直接代入有
 \begin{equation}\label{eq:two-dimer}
@@ -188,11 +188,11 @@ $X=\overline{v_0}a\psi_h+\overline{v_1}b\psi_v$。记成功率 $p=\|X\|^2$，成
 例~\ref{ex:twodimers} 固定这两张配对表，允许任意复系数相加。求最大的条件保真度，并判定何时达到。
 \end{task}
 \lead{解}
-写 $X=u\psi_h+v\psi_v$，假设 $d>1$。其模方是
+写 $X=\lambda\psi_h+\mu\psi_v$，假设 $d>1$。其模方是
 \[
-  \frac{1+1/d}{2}|u+v|^2+\frac{1-1/d}{2}|u-v|^2,
+  \frac{1+1/d}{2}|\lambda+\mu|^2+\frac{1-1/d}{2}|\lambda-\mu|^2,
 \]
-由两张表的内积展开可得。目标投影模方为 $|u+v|^2/d^2$。固定非零的 $u+v$ 时，只有 $u=v$ 能使分母最小，最大值恰为式~\eqref{eq:two-dimer} 的 $F$。若 $u+v=0$，投影为零，不能更大。这里固定了两支的向量，不能据此宣称对所有秩一分解都最优。
+由两张表的内积展开可得。目标投影模方为 $|\lambda+\mu|^2/d^2$。固定非零的 $\lambda+\mu$ 时，只有 $\lambda=\mu$ 能使分母最小，最大值恰为式~\eqref{eq:two-dimer} 的 $F$。若 $\lambda+\mu=0$，投影为零，不能更大。这里固定了两支的向量，不能据此宣称对所有秩一分解都最优。
 
 \stagesep
 \lead{下一步}

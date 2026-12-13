@@ -134,27 +134,27 @@ $q^m\le 2r(q^m-1)+1\le2r q^m$，最后一个对数除以 $m$ 趋于 $\log_2q$。
 除以 $m$ 再取极限得增量至少是 $|v|$。上一段的集合和上界给出相反方向，所以确实每次增加 $|v|$。
 
 \stephead{三角形的反向不等式}
-设三角形 $T$ 沿边界的三个有向边为 $e_1,e_2,e_3$，和为零。将三个线段 $[0,e_j]$ 相加，端点的所有组合是零、三个 $e_j$ 及其相反数，恰好也是 $T$ 的任意两个顶点之差。取凸包得
+设三角形 $\triangle$ 沿边界的三个有向边为 $e_1,e_2,e_3$，和为零。将三个线段 $[0,e_j]$ 相加，端点的所有组合是零、三个 $e_j$ 及其相反数，恰好也是 $\triangle$ 的任意两个顶点之差。取凸包得
 \[
-               T+(-T)=[0,e_1]+[0,e_2]+[0,e_3].
+               \triangle+(-\triangle)=[0,e_1]+[0,e_2]+[0,e_3].
 \]
-令 $w=(|e_1|+|e_2|+|e_3|)/2$。对任意多边形 $K$，反复用加线段的等式，继而用式~\eqref{eq:triup} 分别估计 $-T$ 与 $T$，有
+令 $w=(|e_1|+|e_2|+|e_3|)/2$。对任意多边形 $K$，反复用加线段的等式，继而用式~\eqref{eq:triup} 分别估计 $-\triangle$ 与 $\triangle$，有
 \[
- \delta(K)+2w=\delta(K+T+(-T))
-       \le \delta(K+T)+w\le\delta(K)+2w .
+ \delta(K)+2w=\delta(K+\triangle+(-\triangle))
+       \le \delta(K+\triangle)+w\le\delta(K)+2w .
 \]
-首尾相等，两步都必须取等号。取 $K$ 为单点便得 $\delta(T)=w$，同时还得到了任意 $K$ 加上 $T$ 时的精确增量。
+首尾相等，两步都必须取等号。取 $K$ 为单点便得 $\delta(\triangle)=w$，同时还得到了任意 $K$ 加上 $\triangle$ 时的精确增量。
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[scale=.85,>=Latex]
 \begin{scope}
 \draw[wire,fill=Cloud] (0,0)--(2.7,0)--(.8,1.7)--cycle;
-\node at (1.14,.6){$T$};
+\node at (1.14,.6){$\triangle$};
 \end{scope}
 \node at (3.3,.76){$+$};
 \begin{scope}[xshift=3.95cm]
 \draw[hot,fill=Pale](0,1.7)--(2.7,1.7)--(1.9,0)--cycle;
-\node at (1.53,1.03){$-T$};
+\node at (1.53,1.03){$-\triangle$};
 \end{scope}
 \node at (7.35,.76){$=$};
 \begin{scope}[shift={(10.8,.78)},scale=.93]
@@ -164,8 +164,8 @@ $q^m\le 2r(q^m-1)+1\le2r q^m$，最后一个对数除以 $m$ 趋于 $\log_2q$。
 \node[dot] at (0,0){};
 \end{scope}
 \end{tikzpicture}
-\end{center}
 \illust{加的是平面内的点集。右图既可由一对反向三角形得到，也可由三条线段依次相加得到。}
+\end{minipage}\end{center}
 
 \subsection{平面上的有限分解}
 原文的高维处理需要用三角形的支撑函数逼近一般多面体\cite[第 5 节]{ETG}。若只要平面，可以用有向边直接分解，整个过程只有有限步。

@@ -41,7 +41,7 @@ $\sum_{ijk}Y_{ijk}e_i\otimes e_j\otimes e_k$，收集 $e'_a\otimes e'_b\otimes e
 \end{equation}
 取 $Y=-X\ne0$，左边全为零，右边可以局域选出 $X$。方向不能随意反转。
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=.59cm,y=.59cm]
 \foreach \v/\s in {0/0,8/1,16/2}{
  \begin{scope}[xshift={\v*.59cm}]
@@ -63,8 +63,8 @@ $\sum_{ijk}Y_{ijk}e_i\otimes e_j\otimes e_k$，收集 $e'_a\otimes e'_b\otimes e
  \fi\fi
  \end{scope}}
 \end{tikzpicture}
-\end{center}
 \illust{两张二阶矩阵的三种合成。左边的四个小块是 $X_{ij}Y$，用同一图案表示它们都是 $Y$ 的倍数。中间保留来源，右边丢掉来源。}
+\end{minipage}\end{center}
 
 把非零的简单张量 $u\otimes v\otimes w$ 记为一份单位资源 $\unitT1$。本地取一个非零分量再缩放，可以把它变成只有一格等于一的表，反向只需各方写出自己的向量。全零张量记 $\unitT0$。对固定的站点集 $S$，至少有两个站点时，定义
 \begin{equation}\label{eq:units}

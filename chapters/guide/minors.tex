@@ -15,7 +15,7 @@
 \]
 第一式说三列线性相关，第二式保住了前两列的独立性，故 $\rank Z=2$。
 
-\begin{center}
+\begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
   \node[person] (a) at (0,0) {1};
   \node[person] (b) at (3,0) {2};
@@ -25,8 +25,8 @@
   \draw[hot,->] (c) to[bend left=30] node[below] {$u^2$} (a);
   \node[align=left,anchor=west,Ink] at (7.2,-.35) {$u^{-1}u^{-1}u^2=1$\\[-1pt]\small 绕一圈的增益};
 \end{tikzpicture}
-\end{center}
 \illust{把 $Z$ 写成 $I_3-M$。图上画出 $M$ 送一个向量分量到下一个分量的系数。}
+\end{minipage}\end{center}
 
 \lead{少掉的一维去哪了}
 $Mx=x$ 只有三条要求，$x_2=x_1/u,\ x_3=x_2/u,\ x_1=u^2x_3$。前两步累积的衰减由最后一次放大全部补回。若单独留 $L$，误差很小时 $I_3-L$ 可逆。若单独留 $G$，$I_3-G$ 模二仍是单位阵，行列式是奇数，也可逆。两者凑在一起却能使行列式中两个大小为一的项正好抵消。要跟踪的量因此是 $q$ 和 $b$ 的比例。
