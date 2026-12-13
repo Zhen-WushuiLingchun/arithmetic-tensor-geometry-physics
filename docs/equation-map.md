@@ -75,3 +75,10 @@
 | 11.10–11.12 原塔 | `Parameters.linear_count`、`Moments.fixed` 核验线性无关输入下的一般下界，形式证明走权的线性张成 | 零化多项式、尾项修正和正权消元为纸面与复算。见[第一轮专题审读](claude-deep/string-moments-review-2026-12-14.md) |
 | 11.13–11.16 混合位置、公共标度 | `Parameters.rank_bound`、`parameter_count`、`equality_case`，`Moments.generated`、`budget`、`mixed`、`scaled`。以代数无关为输入，用代数拟阵的闭包秩处理任意有限族 | 下界另有初等单项式计数。混合位置的导数可逆、压缩迭代、公度逼近及可达性在正文，见[第二轮复核](claude-deep/string-moments-followup-2026-12-14.md)。未接入上游无关性证明 |
 | 11.17 级数夹逼 | `ZetaBox.adjacent`、`rem_limit`、`bracket`、`s3`、`s5`、`s7`、`s9`。对正整数 p 由 Bernoulli 不等式双向望远镜，从 32 项夹住四个无穷和 | 纸面用积分比较，位置有理与原塔的闭包之别用紧性。参看 `notes/resolution.md` 中二进制区间的另一种算法 |
+| 12.1–12.7 两条角曲线 | `Channels.symmetric`、`cubic`、`recurrence`、`collision`、`tenth`、`twelfth`、`two_angles`。`near_integers` 从四个 Dirichlet 级数的有理包围直接严格排除 9、3 | Gamma 对数换序、分拆和误差传播为纸面。`checks/check_channels.py` 从 Gamma 函数的圆周积分独立算出 A、B、P、Q |
+| 12.8–12.10 级数及多重值 | `Angular.logTerm`、`power`、`ep` 实现形式对数的指数化，各项与原文符号对照在正文。`Channels.six_words` 验证已给出和式恒等式和偶值之后的消元 | 无穷乘积、卷积递推、双和的望远镜证明为纸面。Hoffman 基为引用。Zagier–Zerbini 式 (11)–(13) 及第 2.2 节 |
+| 12.11–12.14 圆盘与球面 | `Channels.open_six` 验证两种直角六次值，给定对数各阶 | 有序积分、Gamma 的消去及一般单值构造的背景见正文和所引文献。数值复算用积分、Gamma 比与系数三路 |
+| 12.15–12.17 IIB 的四项 | `Channels.solve_source`、`zero_mode`、`four_terms`、`iib`。最后一条显式输入 `OddInput`，对四个单项式给线性无关结论 | 模方程、非零模的衰减、齐次项来自 GMV (2.55) 和 Chester 等 (1.7)、(2.10)。只比较幂次项 |
+| 12.18–12.21 全息系数 | `Channels.undetected`、`holography` 核验核方向和三条约束的双向等价 | 物理输入采 Chester 等 (4.3)–(4.13)，注意表 1 的支持范围。半径和围道积分在正文，符号脚本先求有限半径的留数再取极限 |
+
+`ZetaInterface` 与上游的对应另记如下。`OddInput` 只对齐固定版 `lean/ComparatorChallenges/HoffmanBasis.lean` 第 56–59 行的结论。`series` 把 Mathlib 的解析 zeta 和第十一章使用的实级数接通。`over_pi`、`read_independent`、`tower`、`mixed` 证明以此输入可推第十一章的代数节点和混合模型下界。`Jacobian`、`Angular` 和 `ZetaInterface.rational_dimension` 一般结论另见 [固定权研究札记](../notes/angular.md)，专题复核前未纳入正文。

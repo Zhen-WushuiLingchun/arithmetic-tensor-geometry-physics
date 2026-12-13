@@ -1,0 +1,138 @@
+\section{四项里有一项不能靠微分方程求出}\label{sec:iib}
+
+前面从六次项中算出了 $2Z_3^2Y^2$。乘回 $1/(stu)$，留下 $2Z_3^2 stu$。若再乘回四个引力子带来的线性化曲率张量的缩并，常把这类相互作用简写成 $D^6R^4$。$R^4$ 说明有四个曲率，$stu$ 还要六个动量。在位置空间，作用在平面波上的导数会给出一个动量，因而写六个 $D$。这里省略了指标如何缩并，也固定了整体归一化。
+
+以上来自树图。弦的世界面多长一个把手，就多一阶圈修正。这些修正对同一个局部相互作用有什么影响？这一节把能量固定在这一阶，改看耦合常数。令 $g_s>0$ 为弦耦合，$y=1/g_s$。IIB 型理论用复参数 $\tau=\chi+\ii y$，$\chi$ 是周期为一的轴子背景。我们只取对 $\chi$ 从零到一平均后，在 $y\to\infty$ 时按幂次展开的部分。把它记作 $\mathcal F_{\rm pert}(y)$。完整系数写作 $\mathcal F(\tau)$。下面使用 Green、Miller、Vanhove 的归一化\cite{GMV}。与本章开头的树图比较，需要恢复张量、耦合和弦长因子，不能把 $\mathcal F$ 直接加在 $G_6$ 上。
+
+\stephead{先看外部输入}
+在上述约定下，$\mathcal F$ 满足的方程为\cite{GMV,HoloMod}
+\begin{equation}\label{eq:iib-ode}
+       \big[y^2(\partial_\chi^2+\partial_y^2)-12\big] \mathcal F
+                =-E(3/2,\tau)^2 .
+\end{equation}
+这里 $E(s,\tau)=\sum_{(m,n)\ne(0,0)} y^s/|m+n\tau|^{2s}$。它在 $s=3/2$ 处收敛。把 $\chi$ 加一只会重排求和项。微分方程是来自弦论的输入。知道它便能用初等积分算前三个系数。
+
+先求 $E$ 的平均。$n=0$ 给 $2Z_3 y^{3/2}$。固定 $n\ne0$，将 $m+n\chi$ 换成实变量 $v$。当 $m$ 遍历整数，长度为 $|n|$ 的各段把实轴覆盖 $|n|$ 次，正好抵掉换元的 $1/|n|$。于是
+\[
+ \sum_m \int_0^1\frac{y^{3/2}\dd\chi}
+      {((m+n\chi)^2+n^2y^2)^{3/2}}
+     =y^{3/2}\int_{\R}\frac{\dd v}{(v^2+n^2y^2)^{3/2}}
+     =\frac{2}{n^2\sqrt{y}}.
+\]
+最后一步用 $(v/\sqrt{v^2+a^2})'=a^2/(v^2+a^2)^{3/2}$。相加得
+\[
+              E_0=2 Z_3 y^{3/2}+4 Z_2 y^{-1/2}.
+\]
+平均平方通常大于平均值的平方。这里也一样，$E$ 的第 $n$ 和第 $-n$ 个 Fourier 模相乘，平均后还能留下来。由 $E$ 的 Fourier 展开\cite[式 (2.10)]{HoloMod}，非零模含有随 $y$ 指数衰减的 Bessel 函数。具体说，对 $y\ge1$ 可用关于 $|n|$ 的多项式乘 $e^{-2\pi |n|y}$ 一致控制，因而相反模的贡献在大 $y$ 时不留下任何幂次。只求幂次时可用 $E_0^2$。
+
+对式~\eqref{eq:iib-ode} 取平均，$\partial_\chi^2 \mathcal F$ 在整周期上积分为零。把 $y^\nu$ 代入剩下的一维算子，得到 $[\nu(\nu-1)-12]y^\nu$。现在逐行相除。
+\tighttable{\begin{tabularx}{.97\linewidth}{@{}ccYY@{}}
+ \toprule
+ $\nu$ & 乘数 & $-E_0^2$ 的系数 & $\mathcal F_{\rm pert}$ 的系数\\
+ \midrule
+ $3$ & $-6$ & $-4 Z_3^2$ & $2Z_3^2/3$\\
+ $1$ & $-12$ & $-16 Z_2 Z_3$ & $4Z_2 Z_3/3$\\
+ $-1$ & $-10$ & $-16 Z_2^2$ & $8 Z_2^2/5=4 Z_4$\\
+ $-3$ & $0$ & $0$ & 还不知道\\
+ \bottomrule
+\end{tabularx}}
+第四行是 $0=0$。两个齐次解分别是 $y^4,y^{-3}$。物理边界条件 $\mathcal F=O(y^3)$ 排除前者，却允许后者。求它的系数要知道弱耦合展开以外的信息。借用全局模不变解的零模\cite[式 (2.55)]{GMV}，补上最后一项，得
+\begin{equation}\label{eq:iib-power}
+ \mathcal F_{\rm pert}(y)=\frac23 Z_3^2 y^3+\frac43 Z_2 Z_3 y
+                  +\frac{4Z_4}{y}+\frac{4 Z_6}{27 y^3}.
+\end{equation}
+相邻的 $y$ 的幂次相差二，恰好相差一个 $g_s^2$。四项分别对应没有把手、一个、两个和三个把手。完整的零模中还有指数小的贡献。它们在对 $\chi$ 平均之后仍在。
+
+\subsection{耦合固定了还能分辨四阶吗}
+
+若可以连续改变 $y$，只须把式~\eqref{eq:iib-power} 乘以 $y^3$，再以 $y^2$ 为自变量。所得是三次多项式，取四个不同的正耦合就可插值。下面只许一个耦合。
+
+\begin{prop}[在固定耦合处辨认代数系数]\label{prop:fixed-y}
+使用第五章引用定理~\fromfirst{in:odd}{5.6} 中 $\pi,Z_3$ 在 $\CZ$ 上代数无关的结论。给定正代数数 $y$，若 $\mathcal F_{\rm pert}(y)$ 的精确表达式限于
+\[
+          a Z_3^2+b\pi^2 Z_3+c\pi^4+d\pi^6,\qquad a,b,c,d\in\CZ,
+\]
+则只有一组可能的系数。按式~\eqref{eq:iib-power} 的归一化，它们是
+\begin{equation}\label{eq:iib-coeff}
+         \left(\frac{2 y^3}3,\ \frac{2 y}9,\ \frac{2}{45y},\
+                     \frac4{25515y^3}\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+把三个偶值换成 $\pi$ 的幂便得到这一组。若有第二组，相减，用形式变量 $p,q$ 暂代 $\pi,Z_3$，则得到在 $(\pi,Z_3)$ 取零的多项式。它的单项式分别是 $q^2,p^2q,p^4,p^6$，两两不同。任何一个系数不为零，多项式就非零，与代数无关矛盾。
+\end{proof}
+只需把已知的 $y$ 取为代数数，就能保证这四个系数在同一底域内。若允许未知的任意实数作系数，可以给第一项加一份，再从第二项减去 $Z_3/\pi^2$ 份。总值不变。即使系数只许是有理数，在分母没有上限时，有限小数也排除不了所有其他候选。命题给出检查两个精确公式的依据，不能从一次带误差的测量中分离四个不同亏格的贡献。
+
+\section{从引力散射回到边界上的四个点}\label{sec:holo-mellin}
+
+同一个函数 $\mathcal F$ 还出现在另一个问题里。十维弦在 $\mathrm{AdS}_5\times S^5$ 上传播，按全息对应，可以用四维边界上的一套场论来描述。边界理论取规范群为 $\mathrm{SU}(N)$ 的 $\mathcal N=4$ 超对称 Yang--Mills 理论。此处只借用该对应中一组已有的具体公式\cite[第 4 节]{HoloMod}。我们来算哪几个系数能从两边互相补足。
+
+\stephead{为什么又有三个动量}
+在边界上选四个分离的点 $x_i$，每处插入同一种受超对称保护的标量算符。算符在共形变换下的尺度由理论固定，并不意味着四点函数已经知道。拿掉对称性确定的因子后，未知部分取决于两个无量纲比值
+\[
+       r=\frac{x_{12}^2 x_{34}^2}{x_{13}^2 x_{24}^2},\qquad
+       v=\frac{x_{14}^2 x_{23}^2}{x_{13}^2 x_{24}^2},\qquad
+       x_{ij}^2=|x_i-x_j|^2 .
+\]
+以 $r^{S/2} v^{J/2-2}$ 为波形分解这个函数，就像用复指数分解信号一样。令 $r=e^a$，沿固定实部的竖线改变 $S$ 的虚部，$r^{S/2}$ 对 $a$ 的依赖正是一个固定包络乘平面波。做两次这样的分解，按原文再提出已知的 Gamma 函数，留下的系数函数叫 Mellin 振幅。具体地，取 $J=4-S-T$，分解为
+\[
+ \int\frac{\dd S\,\dd T}{(4\pi\ii)^2}\,r^{S/2}v^{J/2-2}
+    \left[\prod_{a=S,T,J}\Gamma(2-a/2)^2\right]\mathcal M(S,T).
+\]
+积分沿原文式 (4.3) 的竖直路径。$S,T,J$ 像三个通道一样互换，和却为四。它们是 Mellin 变量，别把它们代入满足和为零的式~\eqref{eq:p-recur}。
+
+令 $C=(N^2-1)/4$。在大 $C$、复耦合固定的展开中，只抽出对应 $D^6R^4$ 的那一阶。在该文的物理输入和展开假设下，待定的部分形如
+\begin{equation}\label{eq:mellin-poly}
+      \mathcal M_{\rm here}=\frac{1}{C^{5/2}}
+          \left[\gamma_3 STJ+\gamma_2(S^2+T^2+J^2)+\gamma_1\right].
+\end{equation}
+这三个系数可以随耦合变。把平直时空的四粒子振幅给你，能把它们都求出来吗？
+
+\subsection{平直极限只留最高次}
+
+让曲率半径 $L$ 增大，弦长 $\ell_s$ 保持固定。在尺度远小于 $L$ 的区域里可以和十维平直时空的散射比较。本小节的 $s,t,u$ 恢复动量平方的量纲。在文献所用的极限中，对照式为\cite[式 (4.7)–(4.9)]{HoloMod}
+\begin{equation}\label{eq:mellin-flat}
+ \frac{stu}{2^{11}\pi^2 g_s^2\ell_s^8}
+  \lim_{L/\ell_s\to\infty} L^{14}
+    \int_{\kappa-\ii\infty}^{\kappa+\ii\infty}\!
+       \frac{\dd\alpha}{2\pi\ii}
+       \frac{e^\alpha}{\alpha^6}
+       \mathcal M_{\rm here}\!\left(\frac{L^2s}{2\alpha},
+                              \frac{L^2t}{2\alpha}\right)
+   =\frac{3(stu)^2}{2^{12}}g_s^3\ell_s^{12} \mathcal F(\tau) ,
+\end{equation}
+其中 $\kappa>0$，两边都只取指定阶次，$u=-s-t$。使用的字典为
+$L^4/\ell_s^4=4\pi g_s\sqrt{4C+1}$。因此
+\[
+       C^{-5/2}\sim (8\pi g_s)^5\ell_s^{20} L^{-20}.
+\]
+半径前面的 $L^{14}$ 只补了十四次，还差六次。每个 Mellin 变量最多给两次。事实上 $J=4+L^2u/(2\alpha)$，连 $STJ$ 中由那个四带来的部分都只给四次。于是只有 $\gamma_3$ 乘的三次首项留下来。
+
+代入这个首项再算数字。$STJ$ 的最高次是 $L^6stu/(8\alpha^3)$。沿竖线积分 $e^\alpha/\alpha^9$ 并除以 $2\pi\ii$，得 $1/8!$。将竖线在左侧以大半圆封口即可，弧长随半径一次增长，指数至多 $e^\kappa$，分母按九次增长。零点留数是 $e^\alpha$ 的八次系数。其余较低次也逐项收敛，故这个有限多项式可以逐项算完再取极限。约去两边的 $(stu)^2 g_s^3\ell_s^{12}$，得
+\[
+       \frac{2\pi^3}{8!}\,\gamma_3=\frac{3}{2^{12}} \mathcal F(\tau),\qquad
+       \gamma_3=H,\qquad H:=\frac{945}{64\pi^3} \mathcal F(\tau).
+\]
+约分时可取一般的非零 $stu$，再用多项式恒等延拓。若把 $J$ 从开始就误当成 $-S-T$，这一步的最高次仍会算对，却算不出有限曲率下的完整表达式。
+
+\subsection{边界场论给另外两行}
+
+将边界理论放在四维球面上，加一个质量形变 $m$。配分函数记为 $Z$。对 $\ln Z$ 求导会插入与形变耦合的算符，并把插入点积遍球面。可以先从普通积分 $Z(m)=\int e^{-S_0-mB}$ 理解。一次求导是 $-\langle B\rangle$，两次是 $\langle B^2\rangle-\langle B\rangle^2$。继续求导得到更高的连通关联。实际场论有接触项和规范化，所用的两种组合由超对称局域化计算。它把一些场的积分化为较少变量上的积分。
+
+Chester 等人取 $\partial_\tau\partial_{\bar\tau}\partial_m^2\ln Z$ 和 $\partial_m^4\ln Z$ 的规范化组合，最后置 $m=0$。采用该文式 (4.11)–(4.12) 的局域化结果和模函数表达，提出各自共同因子后，有
+\begin{equation}\label{eq:mellin-loc}
+ \begin{aligned}
+      7\gamma_1+16\gamma_2+32\gamma_3 &=0,\\
+    112\gamma_1+272\gamma_2+512\gamma_3 &=-4H .
+ \end{aligned}
+\end{equation}
+原文为大 $N$ 展开中的模函数给出了微扰和瞬子计算的支持，见该文表 1。这些物理输入的地位要与接下来的消元区分。
+
+若只有这两行，把 $(\gamma_1,\gamma_2,\gamma_3)$ 加上 $t(-32,0,7)$，两行的结果都不变。再有平直极限的 $\gamma_3=H$，这个自由度消失。用第二行减去第一行的十六倍，得 $16\gamma_2=-4H$，再回第一行，$7\gamma_1=4H-32H$。合起来
+\begin{equation}\label{eq:mellin-final}
+ \mathcal M_{\rm here}=\frac{H}{C^{5/2}}\left[
+      STJ-\frac{S^2+T^2+J^2}4-4\right].
+\end{equation}
+这就复原了原文式 (4.13) 的一整项。树图的两个散射角，边界上的两次加权积分，都可以看作矩阵的两行。知道每一行的核，才知道该到哪里去找下一行。
+
+\aside{全息对应与本书工具各做了什么？上面的多项式形状、平直极限和局域化约束来自物理文献。算出三个 $\gamma$ 的比例只用线性代数。若只取 $H$ 的零模里的幂次部分，在代数 $y>0$ 处再问，整个边界系数能否有另一组代数权重的四项分解，乘回 $64\pi^3/945$ 就回到命题~\ref{prop:fixed-y}。那里才用到周期的算术性质。这个推论不涉及非零 Fourier 模，也不验证全息对应本身。}

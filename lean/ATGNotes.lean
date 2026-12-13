@@ -32,3 +32,4 @@ public import ATGNotes.Resolution
 public import ATGNotes.Jacobian
 public import ATGNotes.Angular
 public import ATGNotes.ZetaInterface
+public import ATGNotes.Channels

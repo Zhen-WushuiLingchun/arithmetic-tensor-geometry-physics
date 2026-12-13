@@ -1,0 +1,85 @@
+\section{从角度回到有序积分}\label{sec:virasoro}
+
+前面的算法先列 $p_n$，再找十和十二的分拆。算到几十阶时，有没有办法直接挑出 $X^aY^b$ 的系数？这件事还能让我们看到第五章中一串零和一的积分怎样进入散射。
+
+\subsection{先求对数中一项的系数}
+
+仍从第十一章的乘积开始。把每一层的三个分子、三个分母先各自相乘。三次方程给出
+\[
+         \mathcal V=\prod_{\ell\ge1}
+                  \frac{\ell^3-\ell X+Y}{\ell^3-\ell X-Y}.
+\]
+先在 $|X|+|Y|<1$ 处理。分子与分母提去公共因子 $\ell^3-\ell X$ 后，剩下 $1+v$ 与 $1-v$，其中 $v=Y/(\ell^3-\ell X)$。先按 $v$ 展开对数之差，再用
+\[
+   (1-q)^{-b}=\sum_{a\ge0}\binom{a+b-1}{a}q^a\qquad (b=1,2,\ldots).
+\]
+这个二项式数来自 $b$ 个几何级数相乘。要让总次数等于 $a$，就在 $a$ 颗同色小球之间及两端放 $b-1$ 块隔板，允许空组。第 $\ell$ 层给出
+\[
+   2\sum_{b\ \text{正奇数}}\frac{Y^b}{b\ell^{3b}}
+       \sum_{a\ge0}\binom{a+b-1}{a}\frac{X^a}{\ell^{2a}} .
+\]
+全部换成绝对值时，内和把 $|Y|/\ell^3$ 改为 $|Y|/(\ell^3-\ell|X|)$。它至多是 $r/\ell^3$，其中 $r=|Y|/(1-|X|)<1$。故每层绝对和至多 $2r/((1-r)\ell^3)$。现在可以先对 $\ell$ 求和。所得展开正是 Zagier 和 Zerbini 的公式\cite[命题 1]{ZZ}。
+\begin{equation}\label{eq:zz-log}
+ \begin{aligned}
+     \ln\mathcal V&=\sum_{\substack{a\ge0,\ b\ge1\\ b\ {\rm odd}}}
+      \frac2b\binom{a+b-1}{a} Z_{2a+3b}\,X^aY^b,\\
+     \mathcal V&=1+\sum_{a\ge0,\ b\ge1} e_{a,b}X^aY^b .
+ \end{aligned}
+\end{equation}
+\aside{原文把每个 $\Gamma(1+v)$ 放在分子。本书的 $s,t,u$ 对应原文的 $-s,-t,-u$。原文用 $T=-stu$，所以它的 $S,T$ 恰好对应本书的 $X,Y$。这是两次换号。只改其中一次会让 $e_{a,1}$ 的符号错掉。}
+
+\stephead{把卷积限制在需要的范围}
+记 $l_{a,b}$ 为对数中的系数，没写出的项取零，约定 $e_{0,0}=1$，$a>0$ 时 $e_{a,0}=0$。令
+$Y\partial_Y\mathcal V=\mathcal V(Y\partial_Y \ln\mathcal V)$
+两边同次项的系数相等，得到
+\begin{equation}\label{eq:zz-rec}
+          b\, e_{a,b}=\sum_{i=0}^a\sum_{j=1}^b
+                   j\,l_{i,j}\,e_{a-i,b-j}.
+\end{equation}
+右边用到的 $e$ 的第二个下标都比 $b$ 小。这就是一张用纸笔也能往下填的表。第一行 $e_{a,1}=2Z_{2a+3}$。第二行 $l_{i,2}$ 全为零，于是
+\[
+         e_{a,2}=2\sum_{i=0}^a Z_{2i+3}Z_{2(a-i)+3}.
+\]
+令 $a=2$，三项的首尾相等，正好给出式~\eqref{eq:angle-ten} 的系数。还可用 $Y=0$ 检查前向极限。先在 $\mathcal V-1$ 中约去一个 $Y$，再令它为零，保留下来的只有第一行，正好给出式~\eqref{eq:odd-moments} 的两倍。
+
+\subsection{一个闭弦系数为什么会有几种写法}
+
+取第二行开头 $e_{0,2}=2Z_3^2$。另一位同学沿着有序积分算，得到了 $3Z_6-4\zeta(1,5)$\cite[第 2.2 节]{ZZ}。偶数六怎么又出现了？先用第五章的约定
+\[
+     \zeta(a,b)=\sum_{1\le m<n}\frac1{m^a n^b}.
+\]
+相同的 $\zeta(a,b)$ 也可由先后有序的微分 $\dd x/(1-x),\dd x/x$ 积出，对应词是 $1\,0^{a-1}1\,0^{b-1}$。先不用猜任何超越常数间的关系，直接分区域求和。
+
+对固定 $m<n$ 求四项等比和，得
+\[
+ \sum_{a=1}^4\frac1{m^a n^{6-a}}
+      =\frac1{n-m}\left(\frac1{m^4 n}-\frac1{n^5}\right).
+\]
+左边的相邻项之比是 $n/m$。右边第一项先固定 $m$，令 $n=m+k$，则
+\[
+     \sum_{k\ge1}\frac1{k(k+m)}
+        =\frac1m\sum_{k\ge1}\left(\frac1k-\frac1{k+m}\right)=\frac{H_m}{m},
+ \qquad H_m=\sum_{k=1}^m\frac1k.
+\]
+第二项先固定 $n$，得 $H_{n-1}/n^5$。两边都绝对收敛，因为 $H_m\le1+\ln m$。将两列相减，只剩 $1/m^6$，故
+\[
+          \zeta(1,5)+\zeta(2,4)+\zeta(3,3)+\zeta(4,2)=Z_6 .
+\]
+把 $Z_2Z_4$、$Z_3^2$ 的求和方格各切成两个三角形和对角线。得到
+\[
+  \zeta(2,4)+\zeta(4,2)=Z_2Z_4-Z_6,\qquad
+  \zeta(3,3)=\tfrac12(Z_3^2-Z_6).
+\]
+代入 $Z_2=\pi^2/6$、$Z_4=\pi^4/90$、$Z_6=\pi^6/945$ 这三个经典值\cite{SpecialZeta}，有 $Z_2Z_4=7Z_6/4$。故
+\begin{equation}\label{eq:zz-six}
+       \zeta(1,5)=\tfrac34 Z_6-\tfrac12 Z_3^2,\qquad
+       3Z_6-4\zeta(1,5)=2Z_3^2.
+\end{equation}
+在第二种写法里，偶值藏在一项多重和里，展开才抵消。若凭肉眼把所有显式的偶值删去，就会破坏等式。
+
+\stephead{还可不可以再少写一个数}
+第五章引用的 Hoffman 基定理\cite{Odd} 说，在权六，指标只用二和三写出的两项 $\zeta(2,2,2),\zeta(3,3)$ 正好构成一组基。习题给出 $\zeta(2,2,2)=\pi^6/5040$ 的推导。因此
+\[
+              e_{0,2}=\frac{32}3\zeta(2,2,2)+4\zeta(3,3).
+\]
+求这个等号不需要基定理。基定理的用途是排除另有一对代数系数，能把这件事也做成。这里给数值求了坐标，不能按分解式中加号的个数来数新的散射通道。

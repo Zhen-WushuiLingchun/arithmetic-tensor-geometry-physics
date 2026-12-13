@@ -1,0 +1,128 @@
+\section{绕着质心转一圈}\label{sec:turn}
+
+设实验者已从若干低能读数拟合出振幅随能量变化的各阶系数。她帮我们从第七次幂里挑出了两种来源，各自的强度还待定。能不能把探测器从正前方移到两个好位置，分别定出这两个数？
+
+先说明她交来的是什么。沿用式~\eqref{eq:stu} 的无量纲动量，设
+$c=\cos\theta$，$z=c^2$。交换两束出射粒子把 $c$ 变号。在本章研究的对称标量中，$\theta$ 和 $\pi-\theta$ 提供同一份信息。记
+\begin{equation}\label{eq:sym-invariants}
+ \begin{aligned}
+   X&=\tfrac12(s^2+t^2+u^2)=s^2 U,\qquad &U=U(z)&=(3+z)/4,\\
+   Y&=stu=s^3 V,&V=V(z)&=(1-z)/4.
+ \end{aligned}
+\end{equation}
+例如 $t^2+u^2=s^2(1+z)/2$，$tu=s^2(1-z)/4$。$V$ 只是一个角函数，带花体的 $\mathcal V$ 仍指式~\eqref{eq:virasoro} 的 Gamma 函数之比。把 $s,t,u$ 一起乘上 $\lambda$，某项恰乘上 $\lambda^w$，便说它的\term{权为 $w$}。于是 $X,Y$ 的权为二和三。权数的是无量纲动量平方的次数，$s$ 本身正比于质心能量的平方。
+
+把实验者交来的函数写为
+\begin{equation}\label{eq:angle-def}
+     \mathcal A-\frac1{stu}=\frac{\mathcal V-1}{Y}
+                   =\sum_{w\ge3}s^{w-3}G_w(z).
+\end{equation}
+分母使次数降了三，因而要找 $G_{10}$。式~\eqref{eq:forward-g} 中为平均两通道而除的二，这里先保留。读到最后可拿 $G_w(1)$ 与 $2g$ 的系数互相校验。我们始终假定已给出标量振幅的系数。截面通常涉及振幅的绝对值平方和极化求和，只给截面时，多项式间的干涉另需处理。
+
+\subsection{一个三次方程代替三堆幂}
+
+把 $(s+t+u)^2=0$ 展开，得 $st+tu+us=-X$。因此
+\[
+             (v-s)(v-t)(v-u)=v^3-Xv-Y .
+\]
+三个根都满足 $v^3=Xv+Y$。乘以 $v^{n-3}$ 再相加，便得
+\begin{equation}\label{eq:p-recur}
+ p_n=s^n+t^n+u^n=Xp_{n-2}+Yp_{n-3},\qquad
+ p_0=3,\ p_1=0,\ p_2=2X\quad(n\ge3).
+\end{equation}
+特别写到第九次，留意第二种形状第一次从哪一步进来。
+\tighttable{\begin{tabularx}{.96\linewidth}{@{}cYcY@{}}
+\toprule
+$n$ & $p_n$ & $n$ & $p_n$\\
+\midrule
+3 & $3Y$ & 4 & $2X^2$\\
+5 & $5XY$ & 6 & $2X^3+3Y^2$\\
+7 & $7X^2Y$ & 8 & $2X^4+8XY^2$\\
+9 & \multicolumn{3}{l}{$X(7X^2Y)+Y(2X^3+3Y^2)=9X^3Y+3Y^3$}\\
+\bottomrule
+\end{tabularx}}
+第六次留下的 $3Y^2$ 到了第九次乘上 $Y$，才在奇数这一列里多出一种形状。
+
+\stephead{两种来源从何而来}
+在式~\eqref{eq:forward-poles} 以前，我们把三个 Gamma 比值相乘，对每一层的对数取了一次导数。现在留着全部的角度，直接把
+$\ln(1+v/\ell)-\ln(1-v/\ell)$ 展成幂级数。线性项相加为零，偶次项在相减时消失。记 $Z_n=\zeta(n)$，便有
+\begin{equation}\label{eq:angle-log}
+    L=\ln\mathcal V=\sum_{\substack{n\ge3\\n\ {\rm odd}}}\frac2n Z_n p_n .
+\end{equation}
+若三变量的绝对值不超过 $\rho<1$，去掉一次项以后，第 $\ell$ 层的绝对和至多 $6\rho^3/\bigl(\ell^3(1-\rho^2)\bigr)$，可以交换两次求和。记 $L_n=2Z_n p_n/n$ 为权 $n$ 的一项。要在 $e^L$ 中凑成十，只有 $3+7$ 和 $5+5$。因为每个加数为奇数，三个相加不行，四个又至少是十二。第一种在 $L^2/2$ 中出现两次，第二种只出现一次。于是
+\[
+   [\mathcal V]_{10}=L_3L_7+\tfrac12 L_5^2
+         =4 Z_3 Z_7 X^2Y^2+2 Z_5^2 X^2Y^2 .
+\]
+即使沿用原来的 $p_n$，也有 $25p_3p_7=21p_5^2$。除以 $Y$ 后
+\begin{equation}\label{eq:angle-ten}
+          G_{10}(z)=\bigl(4 Z_3 Z_7+2 Z_5^2\bigr)U^2V .
+\end{equation}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \d/\w in {0/10,6.45/12}{
+ \begin{scope}[xshift=\d cm]
+  \draw[->,Muted](0,0)--(4.55,0)node[right]{$z$};
+  \draw[->,Muted](0,0)--(0,2.72);
+  \draw[Light,dashed](0,2.22)--(4.2,2.22);
+  \node[left]at(0,2.22){$1$};\node[below]at(0,0){$0$};
+  \node[below]at(4.2,0){$1$};
+  \node[Ink]at(3.15,2.64){权 $\w$};
+ \end{scope}}
+\draw[wire,line width=2.7pt] plot[domain=0:1,samples=70](4.2*\x,{2.22*(1+\x/3)^2*(1-\x)});
+\draw[hot,dashed] plot[domain=0:1,samples=70](4.2*\x,{2.22*(1+\x/3)^2*(1-\x)});
+\node[Ink]at(1.57,.76){$U^2 V$};
+\begin{scope}[xshift=6.45cm]
+ \draw[wire] plot[domain=0:1,samples=70](4.2*\x,{2.22*(1+\x/3)^3*(1-\x)});
+ \draw[hot,dashed] plot[domain=0:1,samples=70](4.2*\x,{2.22*(1-\x)^3});
+ \node[Sea] at(3.43,1.81){$U^3V$};
+ \node[Rust] at(1.07,.44){$V^3$};
+\end{scope}
+\end{tikzpicture}
+\illust{每条曲线按直角散射时的值归一。左边是两种来源重叠的曲线。两图最右端都是前向极限，前一章根本看不到这两阶。}
+\end{minipage}\end{center}
+
+假如把 $Z_3Z_7,Z_5^2$ 当成需要从这项数据重新拟合的实数 $\alpha,\beta$，那么 $(\alpha+\delta,\beta-2\delta)$ 给出完全一样的曲线。可以取很小的 $\delta$，让两者都保持正数。知道振幅在所有角度的精确值也无济于事。
+
+\aside{这里有个相反方向的问题。假设 $Z_3Z_7,Z_5^2$ 已由理论指定，只想核对它们前面的两个有理数是否抄对了。两个不同的答案若给出同一个精确数，相减将得到 $aZ_3Z_7+bZ_5^2=0$，其中 $a,b$ 为有理数且不全为零。引用定理~\ref{in:odd-again} 的第二句排除了这种可能。前一个问题求连续的强度，这一个问题认出算式里的有理乘数。两问的未知量不同。}
+
+\subsection{把能量的次数再升两级}
+
+权十二时可用的分拆是 $3+9$、$5+7$、$3+3+3+3$。$L_9=2Z_9(X^3Y+Y^3/3)$，于是
+\[
+ \begin{aligned}
+   \relax[\mathcal V]_{12}
+    &=L_3L_9+L_5L_7+L_3^4/24\\
+    &=4Z_3Z_9(X^3Y^2+Y^4/3)+4Z_5Z_7 X^3Y^2+\tfrac23 Z_3^4Y^4.
+ \end{aligned}
+\]
+照原样提出 $s^9Y$，得到
+\begin{equation}\label{eq:angle-twelve}
+ \begin{aligned}
+   G_{12}(z)&=A U^3V+B V^3,\\
+   A&=4 Z_3Z_9+4 Z_5Z_7,\qquad
+   B=(4 Z_3Z_9+2 Z_3^4)/3 .
+ \end{aligned}
+\end{equation}
+选 $\theta=90^\circ,60^\circ$，对应 $z=0,1/4$。两次读数记为 $P,Q$，便有
+\begin{equation}\label{eq:angle-pq}
+ \begin{pmatrix}256P\\65536Q\end{pmatrix}
+       =\begin{pmatrix}27&4\\6591&432\end{pmatrix}
+        \begin{pmatrix} A\\B\end{pmatrix}.
+\end{equation}
+第二行是把 $U=13/16$、$V=3/16$ 代回去的结果。用第二行减第一行的 $108$ 倍，右边只剩 $(6591-2916)A=3675A$。求得 $A$ 后再从第一行求 $B$。有误差时情况如何？若 $P,Q$ 各变动不超过 $\eta$，那么
+\[
+    |\delta A|\le \frac{65536+108\cdot256}{3675}\eta,\qquad
+    |\delta B|\le 64\eta+\frac{27}4|\delta A|.
+\]
+第二个界超过 $230\eta$。右图的砖红色曲线已按自身峰值放大，原来的 $V^3$ 在直角只有 $1/64$。精确解得出和实验中好不好测，隔着这一步。
+
+\begin{ex}[两个险些被当成整数的读数]
+用 Gamma 函数在小圆周上直接取 Taylor 系数，得
+\[
+     P\simeq0.99608419,\quad Q\simeq0.92492013,\qquad
+     A\simeq9.00022583,\quad B\simeq2.99786408 .
+\]
+若把 $A,B$ 取成 $9,3$，则在直角会预报 $255/256=0.99609375$，前四位小数仍对。两个近似整数造成的偏差，恰巧在这里部分抵消。用前章的级数尾界可以确定两者都偏离所猜的整数。若有人提议改试分母更大的有理数，引用定理~\ref{in:odd-again} 的代数无关性一次排除全部。因为让 $A$ 或 $B$ 等于一个有理数，就得到关于奇值的非零多项式关系。
+\end{ex}
