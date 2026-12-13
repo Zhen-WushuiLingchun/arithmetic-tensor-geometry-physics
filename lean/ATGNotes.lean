@@ -37,3 +37,4 @@ public import ATGNotes.SpinBlocks
 public import ATGNotes.EnergyGrowth
 public import ATGNotes.Temperatures
 public import ATGNotes.Boson
+public import ATGNotes.Modular

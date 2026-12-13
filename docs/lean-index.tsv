@@ -137,6 +137,15 @@ ATGNotes.Matching	77	parameters	c39548159c9f29224a6ca0c32bc11c704eb435bb0cab8ed5
 ATGNotes.Matching	86	dparam	c39548159c9f29224a6ca0c32bc11c704eb435bb0cab8ed5e12c906ac8309158	propext, Classical.choice, Quot.sound
 ATGNotes.Matching	102	at_four	c39548159c9f29224a6ca0c32bc11c704eb435bb0cab8ed5e12c906ac8309158	propext, Classical.choice, Quot.sound
 ATGNotes.Matching	108	response	c39548159c9f29224a6ca0c32bc11c704eb435bb0cab8ed5e12c906ac8309158	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	26	matrix_units	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	33	fixed	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	37	echo	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	44	never_locked	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	54	window	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	74	no_wrap	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	91	echo_window	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	107	echo_scale	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
+ATGNotes.Modular	126	inner_test	f6a79c84ad61a000bdc94060e00d5c7275b0f03e274212ad898b789559e2ac90	propext, Classical.choice, Quot.sound
 ATGNotes.Moments	20	fixed	0e50538762519f7593609123131ded61b17b46e9c84ac79b3b76a2b63ffe71f8	propext, Classical.choice, Quot.sound
 ATGNotes.Moments	30	generated	0e50538762519f7593609123131ded61b17b46e9c84ac79b3b76a2b63ffe71f8	propext, Classical.choice, Quot.sound
 ATGNotes.Moments	41	budget	0e50538762519f7593609123131ded61b17b46e9c84ac79b3b76a2b63ffe71f8	propext, Classical.choice, Quot.sound
