@@ -1,0 +1,189 @@
+\section*{课后补充　两个负号能买到多少保真度}
+\addcontentsline{toc}{section}{课后补充　两个负号能买到多少保真度}
+\label{sec:pair-opt}
+
+例~\ref{ex:twodimers} 中，两个量子比特对制成后，四次实验平均有三次通过控制测量，其中一次再通过目标测量。现在把问题倒过来。能不能少让几次实验通过，使通过的那一次\emph{一定}给出目标？这一问不必等到许多副本才有答案。
+
+\subsection{把不想要的格子消掉}
+
+四个实验室各持一个比特。目标要 $A,C$ 同号，$B,D$ 同号。让水平一支仍取等号配对，竖直一支的每一对都换成
+$(\ket{01}-\ket{10})/\sqrt2$。记两支的单位向量为 $U,V$，按 $A,B,C,D$ 排列，
+\begin{align*}
+ 2U &=\ket{0000}+\ket{0011}+\ket{1100}+\ket{1111},\\
+ 2V &=\ket{0101}-\ket{0011}-\ket{1100}+\ket{1010}.
+\end{align*}
+这里竖直两对按 $A,D$ 与 $C,B$ 的次序取。把其中一对的顺序反过来会把整支乘上负号。上式的两个负号恰好消掉了水平一支中不满足目标的两格。于是 $U+V=\widehat Y$。等幅制备、向等幅方向投影，得到的是 $(U+V)/2$，所以 $p=1/4,\ F=1$。每次制备通过两道测量的概率仍然是 $1/4$。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.45cm,y=1.25cm]
+ \foreach \x/\s in {0/U,3/V,6/{U+V}}{
+   \begin{scope}[shift={(\x,0)}]
+   \draw[Light,step=.43] (0,0) grid (1.72,1.72);
+   \foreach \j/\lab in {0/00,1/01,2/10,3/11}{
+       \node[font=\scriptsize] at (.215+.43*\j,1.91){$\lab$};
+       \node[font=\scriptsize] at (-.24,1.505-.43*\j){$\lab$};}
+   \node at (.86,-.32){$\s$};
+   \end{scope}}
+ \foreach \x/\a/\b in {0/0/0,0/0/3,0/3/0,0/3/3,3/1/1,3/2/2,6/0/0,6/1/1,6/2/2,6/3/3}
+  {\fill[Sea] (\x+.43*\b,1.29-.43*\a) rectangle ++(.43,.43);
+   \node[white] at (\x+.43*\b+.215,1.505-.43*\a){$+$};}
+ \foreach \a/\b in {0/3,3/0}{
+    \fill[Rust] (3+.43*\b,1.29-.43*\a) rectangle ++(.43,.43);
+    \node[white] at (3+.43*\b+.215,1.505-.43*\a){$-$};}
+ \node at (2.22,.86){$+$};\node at (5.22,.86){$=$};
+\end{tikzpicture}
+\illust{行按 $AB$ 排列，列按 $CD$ 排列。每个正负号的大小都是 $1/2$。中间这张表在图中有四个非零奇异值，重排成 $AD|CB$ 后却只有一个。}
+\end{minipage}\end{center}
+
+\subsection{把两支都交给实验者自由选择}
+
+把第一根线的标号数写为 $d_1$，第二根为 $d_2$，记
+\[
+     D=d_1d_2,\qquad k=\min(2,d_1)\min(2,d_2).
+\]
+这里用小写 $a,b,c,d$ 标分量。目标表与允许的表分别是
+\begin{equation}\label{eq:rankonefree}
+ Y_{abcd}=\delta_{ac}\delta_{bd},\qquad
+ X_{abcd}=A_{ab}C_{cd}+B_{ad}H_{cb} .
+\end{equation}
+四个矩阵都是 $d_1\times d_2$，字母 $H$ 留给最后一个矩阵，以免和维数的乘积混淆。所有分量允许取复数。先把四个因子、两项的相对大小和相位全放开，只问和的方向。
+
+\begin{prop}[两条路径各只有一项]\label{prop:onepair}
+对所有非零的式~\eqref{eq:rankonefree} 中的 $X$，
+\[
+      F=\frac{|\ip{Y}{X}|^2}{D\|X\|^2}\le \frac{k}{D}.
+\]
+每一对正整数 $d_1,d_2$ 都能取到等号。
+\end{prop}
+
+\begin{proof}
+若 $d_1=1$，把惟一的 $a,c$ 略去，$Y$ 就是单位阵，$X$ 是两项秩一矩阵的和。按前面单路径的投影证明，最多保住 $\min(2,d_2)$ 个方向，取前两个可用的对角格就达到。若 $d_2=1$，交换两根线作同一计算。特别地，$(d_1,d_2)=(1,3)$ 只能到 $2/3$。
+
+以下两维均至少为二。把刚才四比特实验中的所有表补零，和仍只在那四格非零。它与整个目标的重叠模方为 $4/D$。余下要证明，\emph{即使每一对都可占满所有能级，也不能做得更好}。
+
+\stephead{第一步 \quad 先固定两张小表}
+将 $A,B$ 的模长吸收到 $C,H$ 中，使 $\|A\|_{\fro}=\|B\|_{\fro}=1$。若一支为零，把它的后一个因子置零，前一个因子任选单位表。固定 $A,B$，再固定一个 $c$。把 $a,b,d$ 合并看成一个长向量的指标。$X_c$ 可以取遍下列两个子空间的和，
+\[
+ \mathcal U=\{A_{ab}\,z_d:z\in\C^{d_2}\},\qquad
+ \mathcal V=\{B_{ad}\,w_b:w\in\C^{d_2}\}.
+\]
+这是因为 $C,H$ 的第 $c$ 行都可以任意指定。记和空间的正交投影为 $P$。两向量的内积约定在第一项取共轭。则
+\[
+ |\ip YX|^2
+ =\left|\sum_c\ip{P Y_c}{X_c}\right|^2
+ \le\left(\sum_c\|P Y_c\|^2\right)\|X\|^2 .
+\]
+所需的上界变成了 $\sum_c\|P Y_c\|^2\le4$。
+
+\stephead{第二步 \quad 让每个向量只和一个伙伴重叠}
+两边各自取标准正交基不难，难在两组基合起来不正交。作一次奇异值分解
+\[
+ A^\dagger B=L\diag(s_1,\ldots,s_{d_2})R^\dagger .
+\]
+记 $L,R$ 的列为 $l_i,r_i$。取
+\[
+ u_i(a,b,d)=A_{ab}\overline{r_i(d)},\qquad
+ v_i(a,b,d)=B_{ad}\overline{l_i(b)} .
+\]
+第一组内积是 $\sum_{a,b}|A_{ab}|^2\sum_d r_i(d)\overline{r_j(d)}=\delta_{ij}$，第二组同理。两组之间
+\[
+ \ip{u_i}{v_j}
+  =\sum_{a,b,d}\overline{l_j(b)}\,\overline{A_{ab}}B_{ad}r_i(d)
+  =l_j^\dagger A^\dagger B r_i=s_i\delta_{ij}.
+\]
+因此不同 $i$ 给出正交的块。由于都是单位向量，有 $0\le s_i\le1$。同一块里 $u_i+v_i$ 与 $u_i-v_i$ 正交，模方各为 $2(1+s_i),2(1-s_i)$。后一个若为零，直接略去。
+
+\stephead{第三步 \quad 两根几乎相同的向量相减会不会出问题}
+写 $x_i=A\overline{r_i},\ y_i=B\overline{l_i}$。由于 $Y_c$ 只在 $a=c,\ b=d$ 时为一，$\ip{Y_c}{u_i}=x_i(c)$，$\ip{Y_c}{v_i}=y_i(c)$。所以第 $i$ 块对投影模方和的贡献恰为
+\[
+ f_i=\frac{\|x_i+y_i\|^2}{2(1+s_i)}
+      +\frac{\|x_i-y_i\|^2}{2(1-s_i)} .
+\]
+按刚才的约定，$s_i=1$ 时不写第二项。若 $s_i$ 接近一，第二项的分母很小，必须同时估计分子。
+
+把 $u_i-v_i$ 在 $a=c$ 处的切片记为 $M_c$，行列取 $b,d$。它是两个列向量与行向量的外积之差，秩至多二，迹恰是 $x_i(c)-y_i(c)$。若 $Q_c$ 是到它像空间的正交投影，则 $Q_cM_c=M_c$，且 $\|Q_c\|_{\fro}^2=\rank M_c$。于是
+\[
+ |\tr M_c|^2=|\tr(Q_c^\dagger M_c)|^2
+       \le 2\|M_c\|_{\fro}^2.
+\]
+对 $c$ 求和，各切片正好用完全部分量，从而
+\begin{equation}\label{eq:trace-small}
+ \|x_i-y_i\|^2\le 2\|u_i-v_i\|^2=4(1-s_i).
+\end{equation}
+
+\stephead{第四步 \quad 算清全部块共能拿走多少}
+令 $p_i=\|x_i\|^2+\|y_i\|^2$。第一项用 $1+s_i\ge1$。第二项若在，拆成
+\[
+ \frac{\|x_i-y_i\|^2}{2}
+   +\frac{s_i\|x_i-y_i\|^2}{2(1-s_i)}
+ \le \frac{\|x_i-y_i\|^2}{2}+2s_i .
+\]
+相加，再用平行四边形恒等式，得 $f_i\le p_i+2s_i$。$s_i=1$ 时单用第一项就已足够。因共轭后的列仍是标准正交基，
+$\sum_i p_i=\|A\|_{\fro}^2+\|B\|_{\fro}^2=2$。另有
+\[
+ \sum_i s_i=\sum_i\ip{Al_i}{Br_i}
+ \le \left(\sum_i\|Al_i\|^2\right)^{1/2}
+      \left(\sum_i\|Br_i\|^2\right)^{1/2}=1 .
+\]
+所以 $\sum_i f_i\le2+2=4$。这给出所求上界。
+\end{proof}
+
+\subsection{把通过率也定下来}
+
+\begin{prop}[控制位上的一次单位投影]\label{prop:pfcurve}
+按式~\eqref{eq:pf} 的实验，允许两条路径各制备任一单位的秩一分支，允许改变控制位的制备与投影方向。只保留这个投影结果，之后不再丢弃数据。指定 $0<p\le1$，则
+\begin{equation}\label{eq:onepf}
+               F_{\max}(p)=\frac{\min(k,1/p)}{D}.
+\end{equation}
+\end{prop}
+\begin{proof}
+上一个命题给 $F\le k/D$。两根线的维数不等时，按这两种割看，单位目标仍有 $D$ 个相等的 Schmidt 系数 $1/\sqrt D$。故式~\eqref{eq:pf} 给 $pF\le1/D$。现在要在\emph{指定的} $p$ 上达到较紧的一条。
+
+$k=4$ 时取前述带符号的两支并补零。$k=2$ 时取两个不同的单格对角单位向量。$k=1$ 时两支都取那个惟一的单位格。逐一取内积，得
+\[
+ \ip{\widehat Y}U=\ip{\widehat Y}V=1/\sqrt D,\qquad
+ \ip UV=2/k-1.
+\]
+例如第一种情形有两项重合，符号相反，各贡献 $-1/4$。用实振幅 $a=\sqrt r,\ b=\sqrt{1-r}$ 制备 $a\ket0 U+b\ket1 V$，$0\le r\le1/2$。
+
+若要求 $0<p\le1/k$，将控制位投到 $(b,a)$，得到 $X=ab(U+V)$。代入重叠值，
+\[
+   \|X\|^2=\frac{4r(1-r)}k,\qquad
+   |\ip{\widehat Y}X|^2=\frac{4r(1-r)}D.
+\]
+取 $r=(1-\sqrt{1-kp})/2$ 即可。这一段始终保留同一个方向。
+
+若要求 $1/k\le p\le1$ 且 $k>1$，改投到 $(a,b)$。此时
+\[
+ X=rU+(1-r)V,\qquad
+ \|X\|^2=1-4(1-1/k)r(1-r),\qquad
+ |\ip{\widehat Y}X|^2=1/D .
+\]
+取 $r=(1-\sqrt{(kp-1)/(k-1)})/2$ 即可。$k=1$ 时第一段已经包含全部通过率。
+\end{proof}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=8.2cm,y=3.8cm,>=stealth]
+ \draw[->] (0,0)--(1.13,0) node[right]{$p$};
+ \draw[->] (0,0)--(0,1.14) node[above]{$F$};
+ \foreach \i/\l in {.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+  {\draw[Muted] (\i,0)--(\i,-.02) node[below]{\small $\l$};
+   \draw[Muted] (0,\i)--(-.01,\i) node[left]{\small $\l$};}
+ \draw[cut](.25,0)--(.25,1);
+ \draw[cut](.75,0)--(.75,.33333)--(0,.33333);
+ \draw[wire] (0,1)--(.25,1);
+ \draw[wire,domain=.25:1,samples=80] plot(\x,{.25/\x});
+ \draw[Sea,fill=white,thick] (0,1)circle(2.2pt);
+ \fill[Rust] (.25,1)circle(2.6pt) node[right=5pt]{带符号的等幅制备};
+ \fill[Rust] (.75,.33333)circle(2.6pt) node[above right=3pt]{全取正号};
+ \fill[Sea] (1,.25)circle(2.1pt);
+\end{tikzpicture}
+\illust{两根线各传一个比特。纵坐标是通过之后的最佳保真度。左端为空心，因为没有通过的样本就没有条件态。}
+\end{minipage}\end{center}
+
+若随机选择一条路径、抹掉记录，只能把两条重叠概率作加权平均，仍至多 $1/D$。相干叠加能提高的是通过之后的保真度。曲线的转折点告诉我们，继续减少通过次数从哪里起已经无益。若将控制位测量拆成多个结果，每个单位投影可分别计算。把多个结果合并、允许按结果作反馈，是另一个实验，式~\eqref{eq:onepf} 没有给它的最优曲线。
+
+\lead{与几何方法对照}
+当 $d_1=d_2=2^n$ 时，这一节把全部两支秩一的情形算到了 $F_{\max}=2^{2-2n}$。式~\eqref{eq:cross-exp} 在同一处只给出指数 $\sqrt2-1$。几何方法的用处在秩能随 $n$ 指数增长时才充分显现。等式分解的剩余秩是另一个有关问题\cite{Bulgaru}，那里追问的是一项用去若干秩后另一项至少还需多少秩。本节允许误差并计入投影概率，证明只用了有限维线性代数，不作首创性判断。
+
+\readingnote{本章的核查文件在 \texttt{lean/ATGNotes}。模五相位与三阶例见 \texttt{ThreeTables}，任意阶的循环矩阵秩见 \texttt{Cycle}。两种配对的收缩、带符号的二值等式见 \texttt{Pairing}。\texttt{Frontier} 核查块估计的标量步骤和给定内积后的整条等号构造。一般复矩阵到分块的过程采用上面的纸面证明。}

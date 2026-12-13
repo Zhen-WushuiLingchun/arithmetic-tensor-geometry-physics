@@ -19,20 +19,20 @@
 所以实际周期为 $4\sqrt{\ell/g_0}\,K(m)$。在小角度极限，$K(0)=\pi/2$。本书的 $m$ 是参数，有些书以 $k=\sqrt m$ 为自变量\cite{DLMF}。
 
 \stephead{改变一次初始能量}
-若只测一个最大偏角下的周期，一个 $K$ 就够了。还想知道周期对能量有多敏感，便要算导数。$0<m<1$ 内任意小闭区间上，根号内都有统一的正下界，可以在积分号下求导。令 $D=1-m\sin^2u$，直接得
+若只测一个最大偏角下的周期，一个 $K$ 就够了。还想知道周期对能量有多敏感，便要算导数。$0<m<1$ 内任意小闭区间上，根号内都有统一的正下界，可以在积分号下求导。令 $R=1-m\sin^2u$，直接得
 \[
-       E'(m)=-\tfrac12\int_0^{\pi/2}\frac{\sin^2u}{\sqrt D}\dd u
+       E'(m)=-\tfrac12\int_0^{\pi/2}\frac{\sin^2u}{\sqrt R}\dd u
              =\frac{E(m)-K(m)}{2m}.
 \]
 为算 $K'$，先用一个两端都为零的函数
 \[
- \frac{\dd}{\dd u}\frac{\sin u\cos u}{\sqrt D}
-     =\frac{1-2\sin^2u+m\sin^4u}{D^{3/2}} .
+ \frac{\dd}{\dd u}\frac{\sin u\cos u}{\sqrt R}
+     =\frac{1-2\sin^2u+m\sin^4u}{R^{3/2}} .
 \]
-由 $D^2-(1-m)=m(1-2\sin^2u+m\sin^4u)$，两端积分相减得
-$(1-m)\int_0^{\pi/2}D^{-3/2}\dd u=E(m)$。因 $m\sin^2u=1-D$，
+由 $R^2-(1-m)=m(1-2\sin^2u+m\sin^4u)$，两端积分相减得
+$(1-m)\int_0^{\pi/2}R^{-3/2}\dd u=E(m)$。因 $m\sin^2u=1-R$，
 \begin{equation}\label{eq:elliptic-deriv}
- K'(m)=\tfrac12\int_0^{\pi/2}\frac{\sin^2u}{D^{3/2}}\dd u
+ K'(m)=\tfrac12\int_0^{\pi/2}\frac{\sin^2u}{R^{3/2}}\dd u
        =\frac{E(m)}{2m(1-m)}-\frac{K(m)}{2m}.
 \end{equation}
 这样，一次灵敏度测量便在原来一列外引入了另一列。反过来可由 $K,K'$ 求 $E=(1-m)(2mK'+K)$。
@@ -65,14 +65,14 @@ $y$ 有两个符号，在 $0,1,1/m$ 处汇合，添上无穷远点后还有第�
 \illust{横轴只画投影的实区间。实线、虚线分别表示两张曲面上的去程与回程。两圈都经过分支点 $1$。}
 \end{minipage}\end{center}
 
-第二圈从 $1$ 到 $1/m$，取 $y=-\ii\sqrt{x(x-1)(1-mx)}$，回程换符号。令 $n=1-m$，$x=(1-n\sin^2u)^{-1}$，记 $D_c=1-n\sin^2u$。逐项代入，
+第二圈从 $1$ 到 $1/m$，取 $y=-\ii\sqrt{x(x-1)(1-mx)}$，回程换符号。令 $n=1-m$，$x=(1-n\sin^2u)^{-1}$，记 $R_c=1-n\sin^2u$。逐项代入，
 \[
- x-1=\frac{n\sin^2u}{D_c},\quad
- 1-mx=\frac{n\cos^2u}{D_c},\quad
- \dd x=\frac{2n\sin u\cos u}{D_c^2}\dd u .
+ x-1=\frac{n\sin^2u}{R_c},\quad
+ 1-mx=\frac{n\cos^2u}{R_c},\quad
+ \dd x=\frac{2n\sin u\cos u}{R_c^2}\dd u .
 \]
-所以 $\dd x/y=2\ii\,\dd u/\sqrt{D_c}$。记 $K_c=K(1-m),E_c=E(1-m)$。对 $\eta$ 还要减去 $mx\,\dd x/y$，刚才证明的积分式给
-$m\int_0^{\pi/2}D_c^{-3/2}\dd u=E_c$。合并来回两程，得到
+所以 $\dd x/y=2\ii\,\dd u/\sqrt{R_c}$。记 $K_c=K(1-m),E_c=E(1-m)$。对 $\eta$ 还要减去 $mx\,\dd x/y$，刚才证明的积分式给
+$m\int_0^{\pi/2}R_c^{-3/2}\dd u=E_c$。合并来回两程，得到
 \begin{equation}\label{eq:legendre-matrix}
              \Pi_m=4
                 \begin{pmatrix}K&E\\

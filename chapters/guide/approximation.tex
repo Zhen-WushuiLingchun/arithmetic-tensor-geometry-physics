@@ -16,10 +16,10 @@
 记 $\mathscr F$ 为在 $\CZ$ 上由以下数生成的域。在代数数上定义的光滑仿射曲线上，沿分段连续可微、两端为代数点的路径，取由正则函数 $f,g$ 构成的微分 $\sum f\,\dd g$ 的迭代积分。允许有限次加、减、乘和除以非零数。比如删点平面可写成 $xy=1$，$\dd x/x=y\,\dd x$ 完全正则。代数数 $z\ne0$ 的任一支 $\log z$ 与 $2\pi\ii$ 都在域里，故角度 $\log z/(2\pi\ii)$ 也在。上一节的端点若恰是微分的极点，需要另作论证，不能因为同样叫积分就自动放进来。
 
 \begin{inputthm}[曲线周期系数的子空间定理，整数版本的特例{\cite{Scope}}]\label{in:subspace}
-令 $D\ge2$。给 $D$ 个关于 $D$ 个变量的复线性型 $L_i$，全部系数在 $\mathscr F$ 中，系数矩阵可逆。任给 $\eta>0$，所有满足
+令 $n\ge2$。给 $n$ 个关于 $n$ 个变量的复线性型 $L_i$，全部系数在 $\mathscr F$ 中，系数矩阵可逆。任给 $\eta>0$，所有满足
 \begin{equation}\label{eq:subspace}
-        \prod_{i=1}^{D}|L_i(x)|\le\|x\|_\infty^{-\eta},\qquad
-        0\ne x\in\Z^D,\quad \|x\|_\infty=\max_j|x_j|
+        \prod_{i=1}^{n}|L_i(x)|\le\|x\|_\infty^{-\eta},\qquad
+        0\ne x\in\Z^n,\quad \|x\|_\infty=\max_j|x_j|
 \end{equation}
 的 $x$，包含在有限多个有理真线性子空间的并中。
 \end{inputthm}
@@ -29,23 +29,23 @@
 
 写 $\distZ{x}=\min_{p\in\Z}|x-p|$，它量以周为单位的最短角度差，介于零与 $1/2$ 之间。先取 $\alpha_1,\ldots,\alpha_r\in\mathscr F\cap\R$，$r\ge1$，假设 $1,\alpha_1,\ldots,\alpha_r$ 在 $\Q$ 上线性无关。令
 \[
-         D(q)=\max_{1\le i\le r}\distZ{q\alpha_i},\qquad
-         \tau(\delta)=\min\{q\ge1:q\in\Z,\ D(q)\le\delta\}.
+         \Delta(q)=\max_{1\le i\le r}\distZ{q\alpha_i},\qquad
+         T(\delta)=\min\{q\ge1:q\in\Z,\ \Delta(q)\le\delta\}.
 \]
 
 \begin{lemma}[抽屉给出上界]\label{lem:box}
-任取正整数 $M$，存在 $1\le q\le M^r$ 使 $D(q)<1/M$。
+任取正整数 $M$，存在 $1\le q\le M^r$ 使 $\Delta(q)<1/M$。
 \end{lemma}
 \begin{proof}
 取 $n=0,1,\ldots,M^r$。每个 $n$ 给一个点
 $(\{n\alpha_1\},\ldots,\{n\alpha_r\})$，花括号为小数部分。在 $[0,1)^r$ 中每一边分成 $M$ 个等长半开区间，形成 $M^r$ 个小盒。点数多一个，至少两个点落在同一盒。用较大编号减较小编号得 $q$。每一坐标之差的绝对值小于 $1/M$，而这个差就是 $q\alpha_i$ 减去相应两个整数部分之差。取最近整数只会更好。
 \end{proof}
-取 $M=\lceil1/\delta\rceil$，便有 $\tau(\delta)\le\lceil1/\delta\rceil^r$。此步没有要求任何代数性。
+取 $M=\lceil1/\delta\rceil$，便有 $T(\delta)\le\lceil1/\delta\rceil^r$。此步没有要求任何代数性。
 
 \begin{lemma}[异常快的同时逼近只有有限次]\label{lem:subreturn}
 在引用定理~\ref{in:subspace} 下，任给 $\xi>0$，只有有限多个正整数 $q$ 满足
 \[
-                      D(q)\le q^{-1/r-\xi}.
+                      \Delta(q)\le q^{-1/r-\xi}.
 \]
 \end{lemma}
 \begin{proof}
@@ -55,7 +55,7 @@ $(\{n\alpha_1\},\ldots,\{n\alpha_r\})$，花括号为小数部分。在 $[0,1)^r
 \]
 这是一个下三角矩阵作用在 $x$ 上，对角线为 $1,-1,\ldots,-1$，行列式非零。系数满足域的要求。于是
 \[
-       \prod_{i=0}^r|L_i(x)|\le q\,D(q)^r\le q^{-r\xi}.
+       \prod_{i=0}^r|L_i(x)|\le q\,\Delta(q)^r\le q^{-r\xi}.
 \]
 因 $|p_i|\le q|\alpha_i|+1/2$，有 $q\le\|x\|_\infty\le Cq$，其中 $C=1+\max_i|\alpha_i|$。取 $\eta=r\xi/2$。当 $q\ge C$ 时，$q^2\ge Cq\ge\|x\|_\infty$，故 $q^{-r\xi}\le\|x\|_\infty^{-\eta}$。注意取负次幂会使不等式反向。
 
@@ -70,18 +70,18 @@ $(\{n\alpha_1\},\ldots,\{n\alpha_r\})$，花括号为小数部分。在 $[0,1)^r
 上述角度满足
 \begin{equation}\label{eq:tau}
         \lim_{\delta\downarrow0}
-               \frac{\ln\tau(\delta)}{\ln(1/\delta)}=r .
+               \frac{\ln T(\delta)}{\ln(1/\delta)}=r .
 \end{equation}
 \end{prop}
 \begin{proof}
-上极限由抽屉界不超过 $r$。对每个固定 $Q$，前 $Q$ 个 $D(q)$ 都严格为正，有限个正数的最小值仍正。所以 $\delta\downarrow0$ 时 $\tau(\delta)\to\infty$。固定 $\xi>0$，最终 $q=\tau(\delta)$ 越过引理~\ref{lem:subreturn} 中所有例外。于是
+上极限由抽屉界不超过 $r$。对每个固定 $Q$，前 $Q$ 个 $\Delta(q)$ 都严格为正，有限个正数的最小值仍正。所以 $\delta\downarrow0$ 时 $T(\delta)\to\infty$。固定 $\xi>0$，最终 $q=T(\delta)$ 越过引理~\ref{lem:subreturn} 中所有例外。于是
 \[
-             q^{-1/r-\xi}<D(q)\le\delta,\qquad
+             q^{-1/r-\xi}<\Delta(q)\le\delta,\qquad
              q>(1/\delta)^{1/(1/r+\xi)}.
 \]
 先对 $\delta$ 取下极限，再令 $\xi\downarrow0$，下极限至少为 $r$。
 \end{proof}
-也写作 $\tau(\delta)=\delta^{-r+o(1)}$。这行记号只说明对数之比，不保证 $\delta^r\tau(\delta)$ 趋于某个常数。
+也写作 $T(\delta)=\delta^{-r+o(1)}$。这行记号只说明对数之比，不保证 $\delta^rT(\delta)$ 趋于某个常数。
 
 \subsection{有约束的角度和有限维量子系统}
 
@@ -114,10 +114,10 @@ $(\{n\alpha_1\},\ldots,\{n\alpha_r\})$，花括号为小数部分。在 $[0,1)^r
 \begin{equation}\label{eq:chord}
           4x\le|\lambda_j^q-1|=2\sin(\pi x)\le2\pi x.
 \end{equation}
-左边用正弦函数在 $[0,\pi/2]$ 上凹，图像在端点连线之上。右边用 $\sin y\le y$。因此若 $\tau_{\rm all}$ 量全部角度的共同逼近，
+左边用正弦函数在 $[0,\pi/2]$ 上凹，图像在端点连线之上。右边用 $\sin y\le y$。因此若 $T_{\rm all}$ 量全部角度的共同逼近，
 \[
-     \tau_{\rm all}(\eps/4)\le T_U(\eps)
-              \le\tau_{\rm all}(\eps/(2\pi)).
+     T_{\rm all}(\eps/4)\le T_U(\eps)
+              \le T_{\rm all}(\eps/(2\pi)).
 \]
 两端给出同一指数。若 $U$ 的分量为代数数，特征多项式的根仍为代数数，$\theta_j=\log\lambda_j/(2\pi\ii)$ 属于 $\mathscr F$，任意换支只加整数。
 \end{proof}
@@ -136,6 +136,9 @@ $T_U$ 要求算子本身回来。若只要求存在单位复数 $w$ 使 $\|U^q-w
                  =\delta^{-1/2+o(1)} .
 \end{equation}
 这条预测不用命题~\ref{prop:phase-orbit} 的代数无关。它只用 $\theta$ 无理、$\theta$ 属于上述域和子空间定理。
+
+\lead{一只钟时还可怎样算}
+上游也单列了 $\mathscr F$ 中无理实数的无理性指数为二这一结论\cite{Scope}。这说的是，对任意 $\xi>0$，$|\theta-p/q|\le q^{-2-\xi}$ 只有有限多个解，而把指数改成小于二就有无穷多个。若从只计既约分数的定义出发，固定一个分数，放大分母后右端趋于零，仍只有有限个倍数可能满足不等式。于是两边乘 $q$，对 $p$ 取最近整数，得到引理~\ref{lem:subreturn} 在 $r=1$ 时的结论。再用抽屉界和弦长估计就能推出式~\eqref{eq:one-phase}。这条短路和前面使用的是同一批上游结果。
 
 算几项看看。令 $a_q+b_q\ii=(3+4\ii)^q$，$c_q=5^q$，则
 \[
