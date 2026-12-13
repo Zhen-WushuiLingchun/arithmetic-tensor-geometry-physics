@@ -118,6 +118,8 @@ $$\sum_{j=0}^nc_jm_j=\sum_iw_iP(x_i)=0 ,$$
 
 命题 U 用到的是代数无关，比命题 2 的线性无关强。对一般的 $n_{\rm free}$，这个界能否达到没有核对。[推测]
 
+> 更新（同日）：这个界对每个 $n_{\rm free}$ 都能达到，质量单位未知时的 $d-1$ 对一切 $d\ge2$ 也能达到，见 [string-moments-followup-2026-12-14.md](string-moments-followup-2026-12-14.md)。
+
 ---
 
 ## 5. "节点为代数数"自然吗
