@@ -53,7 +53,7 @@ $$
 $$
 个中间坐标，$D_M(t<0)=0$。第二界还可少一个能级。第一次序按 $(a,\text{出})|(b,\text{入})$ 展平，第二次序按 $(a,\text{入})|(b,\text{出})$ 展平。负号及二项式系数放在任一侧即可。整张表是两根单位线，维数是所选的 $V_h,M_e$ 子基大小，左对偶在 $V_h$ 里取。若一支为空，速率计算用 $1$ 作它的秩上界。
 
-证明借自 ETG `交叉构造的移位系数法。精确层省去模式坐标见 S. Pokutta, [Exact-energy crossing decompositions and balanced fusion](https://lemmata.iol.berlin/energy-shell-crossings/), Thm 1，那里是整系数费米构造。此处一般 $V,M$ 不需其整性，模上的 (1) 由 VOA 公理得到。对 $V^{\otimes n},M^{\otimes n}$ 重复完全相同的论证；总能量是各坐标之和，模的共同底能为 $n\Delta_M$，不被中间相对能量计入。
+证明借自 ETG 交叉构造的移位系数法。精确层省去模式坐标见 S. Pokutta, [Exact-energy crossing decompositions and balanced fusion](https://lemmata.iol.berlin/energy-shell-crossings/), Thm 1，那里是整系数费米构造。此处一般 $V,M$ 不需其整性，模上的 (1) 由 VOA 公理得到。对 $V^{\otimes n},M^{\otimes n}$ 重复完全相同的论证；总能量是各坐标之和，模的共同底能为 $n\Delta_M$，不被中间相对能量计入。
 
 ## 三、把自由能放进秩的上、下界
 
