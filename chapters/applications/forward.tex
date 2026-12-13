@@ -1,0 +1,116 @@
+\section{还没撞出新粒子，怎么知道它在那里}\label{sec:forward}
+
+以一个带弹簧的振子为例。单位质量，固有角频率 $\Omega$，无阻尼。用频率 $\omega$ 的外力缓慢接入，远离共振时，位移中同频分量与外力之比为
+\[
+       \frac1{\Omega^2-\omega^2}
+       =\frac1{\Omega^2}\left(1+\frac{\omega^2}{\Omega^2}
+          +\frac{\omega^4}{\Omega^4}+\cdots\right),
+       \qquad |\omega|<\Omega .
+\]
+只需知道常数项和二次项的比值，就能算出还没有扫到的共振频率。但这个推断默认了一个振子。若有许多耦合的质量块，先变到简正坐标。记第 $i$ 个单位简正向量在施力方向的投影为 $b_i$，投影一次得到力，投影回来又乘一次 $b_i$。在原方向上测位移，响应变成
+\[
+                    \sum_i\frac{b_i^2}{\Omega_i^2-\omega^2}.
+\]
+现在二次项除以常数项，只给出 $1/\Omega_i^2$ 以 $b_i^2/\Omega_i^2$ 为权的平均数。平均数所在的地方很可能根本没有振子。
+
+在散射里也有类似问题。低能下，还不能在质心系造出一个真正的重粒子，振幅却已有虚中间态留下的贡献。对某个通道，树图中的传播子有形如 $1/(M^2-s)$ 的分母。质量为 $M$ 的态给出 $s=M^2$ 的极点，离它还很远时只看到一串幂级数。上一章是把很多回路的贡献相加得到一个函数。现在从函数开头的几项，倒推它有几种不同的分母。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.51cm,y=1cm,>=stealth]
+ \fill[Sea!9](-.65,-.34)rectangle(.65,1.24);
+ \draw[->,Muted](-3.68,0)--(3.84,0)node[right]{$s$};
+ \foreach \j in {1,2,3}{
+    \foreach \sg in {-1,1}{
+      \draw[hot]({\sg*\j},0)--({\sg*\j},{1.25/sqrt(\j)});
+      \fill[Rust]({\sg*\j},{1.25/sqrt(\j)})circle(1.8pt);
+      \node[below]at({\sg*\j},0){$\ifnum\sg<0 -\fi\j$};}}
+ \node[below]at(0,0){$0$};
+ \draw[wire,thick] plot[domain=-.6:.6,samples=40](\x,{.4+.44*\x*\x+.39*\x^4});
+ \node[Sea]at(0,1.55){低能区};
+ \node[Rust]at(2.34,1.55){$s$ 道};
+ \node[Rust]at(-2.34,1.55){$u$ 道};
+\end{tikzpicture}
+\illust{前向时 $u=-s$。一对极点只算作一层，在展开中共同给出偶次幂。竖线标位置，高度不表示留数。中心已扣除无质量交换。}
+\end{minipage}\end{center}
+
+\subsection{把极点和角度说清楚}
+
+我们看两个无质量粒子入射、两个无质量粒子出射。入射动量记为 $p_1,p_2$，出射为 $p_3,p_4$，用时间分量为正的内积。记
+\[
+    s=(p_1+p_2)^2,\quad t=(p_1-p_3)^2,\quad u=(p_1-p_4)^2 .
+\]
+把三项展开，利用 $p_i^2=0$，和为 $2p_1\cdot(p_2-p_3-p_4)=-2p_1^2=0$。质心系中每个粒子能量是 $\sqrt s/2$。若 $p_1$ 和 $p_3$ 的空间夹角为 $\theta$，则
+\begin{equation}\label{eq:stu}
+    t=-\frac s2(1-\cos\theta),\qquad
+    u=-\frac s2(1+\cos\theta).
+\end{equation}
+向前散射就是 $t\to0$。这个极限恰好碰到无质量粒子的交换奇点，要先把它扣掉。
+
+以下以超弦中四个引力子的球面散射为例。读到这里不需要会算弦的路径积分。我们从一条已知的振幅出发，对其中的函数做分析。选单位使 $\alpha'/4=1$，即此后 $s,t,u$ 分别是物理不变量乘 $\alpha'/4$ 后的无量纲数。去掉张量极化和动量组成的运动学因子，以及统一耦合常数。剩下的标量函数取为\cite[式 (4.1)–(4.3)]{GreenWen}
+\begin{equation}\label{eq:virasoro}
+ \mathcal A(s,t)=\frac{\mathcal V(s,t)}{stu},
+ \qquad \mathcal V(s,t)=
+ \prod_{v=s,t,u}\frac{\Gamma(1-v)}{\Gamma(1+v)} .
+\end{equation}
+连乘按三个位置各取一次，即使其中两个值相等。$\Gamma$ 是把阶乘延拓到连续变量的函数。$\mathcal V$ 在三个变量都小时趋于一，$1/(stu)$ 是无质量交换项。若采用相反整体符号，下面的扣除和最后的除数也要一起变号。
+
+\begin{equation}\label{eq:forward-g}
+ g(s)=\frac12\lim_{t\to0}\left(\mathcal A(s,t)-\frac1{stu}\right)
+     =\lim_{t\to0}\frac{\mathcal V(s,t)-1}{2stu} .
+\end{equation}
+这里的二用来平均交叉的一对通道。只扣掉写出的极点。剩余的常数项也算数据，不另外加一项自由调节的接触相互作用。下面先取 $0<|s|<1$，最后延拓到零。
+
+\subsection{求一次导数，整座谱塔都出现了}
+
+为避免在 $t=0$ 遇到 $0/0$，先算 $\ln\mathcal V$ 在这一点的一阶导数。可以直接使用 Gamma 函数的对数展开。为了看清楚每一层从哪里来，我们从有限乘积开始。
+
+\stephead{为什么可以把阶乘换成乘积}
+对实 $v>-1$，用 $\Gamma(1+v)=\int_0^\infty y^v e^{-y}\dd y$。把 $e^{-y}$ 换成 $0\le y\le N$ 上的 $(1-y/N)^N$，以外取零。它逐点趋向指数函数，且被 $e^{-y}$ 控制，因为 $\ln(1-u)\le-u$。令 $y=Nq$，分部积分 $N$ 次，得到
+\[
+ N^{1+v}\int_0^1 q^v(1-q)^N\dd q
+   =\frac{N^{1+v}N!}{(v+1)(v+2)\cdots(v+N+1)}.
+\]
+每次把 $q^v$ 积分，$(1-q)^N$ 求导，新的分母多一个 $v+j$，分子多一个下降的整数，最后对 $q^{v+N}$ 积分。由控制收敛，左式趋向 $\Gamma(1+v)$。右式末尾的 $N/(v+N+1)$ 趋向一，因而
+\[
+     \Gamma(1+v)=\lim_{N\to\infty}
+                 N^v\prod_{\ell=1}^N(1+v/\ell)^{-1}.
+\]
+把 $+v,-v$ 相除，再乘起三个位置，$N^{-2(s+t+u)}=1$。取对数，得
+\[
+  \ln\mathcal V=\sum_{\ell\ge1}
+       \big[h_\ell(s)+h_\ell(t)+h_\ell(-s-t)\big],
+  \qquad h_\ell(v)=\ln(1+v/\ell)-\ln(1-v/\ell).
+\]
+在 $|v|\le r<1$ 上，$h_\ell(v)=2v/\ell+O_r(\ell^{-3})$，来自对数的 Taylor 级数。三项的线性部分之和恰为零。导数的常数部分也抵消，余项一致可求和。
+
+\stephead{让两条通道相遇}
+$h_\ell$ 为奇函数，$t=0$ 时每个方括号都为零，故 $\mathcal V=1$。在此处 $\partial_t\mathcal V=\partial_t\ln\mathcal V$，而
+\[
+   h_\ell'(0)-h_\ell'(-s)=\frac2\ell-\frac{2\ell}{\ell^2-s^2}
+                       =\frac{-2s^2}{\ell(\ell^2-s^2)} .
+\]
+分母 $2stu$ 在零处对 $t$ 的导数也是 $-2s^2$。消掉这一因子后，我们得到
+\begin{equation}\label{eq:forward-poles}
+  g(s)=\sum_{\ell\ge1}\frac{1}{\ell(\ell^2-s^2)}
+      =\sum_{\ell\ge1}\frac{1}{2\ell^2}
+            \left(\frac1{\ell-s}+\frac1{\ell+s}\right).
+\end{equation}
+极点成对出现。式子左边一个分母，右边是原来两个通道的分母。在 $|s|\le r<1$，每一层再按几何级数展开，所有项绝对值之和不超过 $\zeta(3)/(1-r^2)$。两重求和可以交换。于是
+\begin{equation}\label{eq:odd-moments}
+ g(s)=\sum_{k\ge0}m_k s^{2k},\qquad
+ m_k=\sum_{\ell\ge1}\underbrace{\ell^{-3}}_{w_\ell}
+                   (\underbrace{\ell^{-2}}_{x_\ell})^k
+       =\zeta(2k+3).
+\end{equation}
+
+\aside{对照原文时有一处值得亲手检查。\cite{GreenWen} 的 arXiv 版式 (4.2) 第一行给出式~\eqref{eq:virasoro}，第二行把 $\zeta(2k+1)$ 的求和写成从 $k=2$ 起。由上面的乘积，三次项应从 $k=1$ 起。因为 $s^3+t^3+u^3=3stu$，它恰给 $\ln\mathcal V$ 的 $2\zeta(3)stu$。漏掉它，$g(0)$ 就会从所有权的总和 $\zeta(3)$ 变成零。}
+
+\subsection{这个实验究竟能分开什么}
+
+$\ell$ 是无量纲的质量平方。节点 $x_\ell=1/\ell^2$ 是质量的负四次方，来自两个通道合并后按 $s^2$ 展开。权 $w_\ell$ 已经包含了分母中提出的 $\ell$。同一质量上有不同自旋和简并态，前向的这一项只保留它们合起来的权。要把它们拆开，必须取别的通道或恢复角度。
+
+从现在起，称一个分母 $w/(1-xs^2)$ 为\term{一条谱线}，它指定一对极点和一个总权。拟合到 $d$ 项，指找到 $N$ 个互异位置和相应的非零权，使
+\begin{equation}\label{eq:moments-agree}
+     \widehat m_k=\sum_{i=1}^N w_i x_i^k=m_k,\qquad 0\le k<d .
+\end{equation}
+同位置的两项可以相加，权为零的删去。实模型优先要求 $0<x_i\le1$、$w_i>0$，这样第一条质量不会低于原来的第一层。允许移动整体质量标度时另行说明。这里的 $g$ 是由理论给出的精确函数。实际测的是带极化、通量和相空间因子的散射量，从实验拟合到 $m_k$ 还需要振幅信息。以下在这些系数已给定的条件下研究逆问题\cite[第 5.5.4 节]{WanZhou}。解出这样的模型，也还没有构造出对所有角度都满足交叉和幺正性的完整振幅。

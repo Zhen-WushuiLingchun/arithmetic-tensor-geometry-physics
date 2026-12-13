@@ -70,3 +70,8 @@
 | 10.1–10.3 两段时间和闭路 | `Matching.invert`、`steps`、`closed` 核验步数与两行符号的等价及计数 | 单摆、二项式展开和换元为纸面。`checks/check_period_match.py` 直接积分到转向点，枚举至 32 步并另从带尾界的级数复算 |
 | 10.4–10.7 质量壳与三体相空间 | `Matching.momentum`、`four_points`、`substitution`、`parameters` 核验判别式、三个一次因子与参数 | Lorentz 不变测度、方向数、积分的拆合、微分与根号的选择及阈值在正文。脚本另用线性插值换元核验 |
 | 10.8–10.10 两处数值及斜率 | `Matching.dparam`、`at_four`、`response` 核验参数导数、数值与读数的线性互换 | 互补能量、严格单调性、非复乘、换底域与 Wronskian 在正文。依赖命题 5.4。独立微分及无量纲常数另以 48 位计算 |
+| 11.1–11.6 动量、Gamma 比和奇矩 | 物理输入和解析推导为纸面。后续 `Moments.agrees` 用从零起的幂次 | Green–Wen arXiv 版式 (4.2) 第一行取正 $1/(stu)$，第二行 k 下限按展开修正为 1。`checks/check_moments.py` 直接求 Gamma 导数、极点和、幂级数，并对照三次项 |
+| 11.7–11.9 正定性与 Gauss | `Parameters.equality_case`、`Moments.even_parameters` 以无关性输入核验偶数项最小解的参数联合独立 | Hankel 正定性、正交多项式、变号根、插值和唯一性为纸面。独立复算用 Cholesky 变换解广义本征值 |
+| 11.10–11.12 原塔 | `Parameters.linear_count`、`Moments.fixed` 核验线性无关输入下的一般下界，形式证明走权的线性张成 | 零化多项式、尾项修正和正权消元为纸面与复算。见[第一轮专题审读](claude-deep/string-moments-review-2026-12-14.md) |
+| 11.13–11.16 混合位置、公共标度 | `Parameters.rank_bound`、`parameter_count`、`equality_case`，`Moments.generated`、`budget`、`mixed`、`scaled`。以代数无关为输入，用代数拟阵的闭包秩处理任意有限族 | 下界另有初等单项式计数。混合位置的导数可逆、压缩迭代、公度逼近及可达性在正文，见[第二轮复核](claude-deep/string-moments-followup-2026-12-14.md)。未接入上游无关性证明 |
+| 11.17 级数夹逼 | `ZetaBox.adjacent`、`rem_limit`、`bracket`、`s3`、`s5`、`s7`、`s9`。对正整数 p 由 Bernoulli 不等式双向望远镜，从 32 项夹住四个无穷和 | 纸面用积分比较，位置有理与原塔的闭包之别用紧性。参看 `notes/resolution.md` 中二进制区间的另一种算法 |
