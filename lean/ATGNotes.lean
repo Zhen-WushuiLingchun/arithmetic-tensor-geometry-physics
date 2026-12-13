@@ -43,3 +43,6 @@ public import ATGNotes.SunsetOrbit
 public import ATGNotes.Boundaries
 public import ATGNotes.Sunrise
 public import ATGNotes.Franel
+public import ATGNotes.Pendulum
+public import ATGNotes.Transmon
+public import ATGNotes.Instanton
