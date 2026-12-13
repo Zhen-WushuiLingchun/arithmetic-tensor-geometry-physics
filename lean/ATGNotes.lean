@@ -33,3 +33,7 @@ public import ATGNotes.Jacobian
 public import ATGNotes.Angular
 public import ATGNotes.ZetaInterface
 public import ATGNotes.Channels
+public import ATGNotes.SpinBlocks
+public import ATGNotes.EnergyGrowth
+public import ATGNotes.Temperatures
+public import ATGNotes.Boson
