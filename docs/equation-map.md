@@ -82,3 +82,14 @@
 | 12.18–12.21 全息系数 | `Channels.undetected`、`holography` 核验核方向和三条约束的双向等价 | 物理输入采 Chester 等 (4.3)–(4.13)，注意表 1 的支持范围。半径和围道积分在正文，符号脚本先求有限半径的留数再取极限 |
 
 `ZetaInterface` 与上游的对应另记如下。`OddInput` 只对齐固定版 `lean/ComparatorChallenges/HoffmanBasis.lean` 第 56–59 行的结论。`series` 把 Mathlib 的解析 zeta 和第十一章使用的实级数接通。`over_pi`、`read_independent`、`tower`、`mixed` 证明以此输入可推第十一章的代数节点和混合模型下界。`Jacobian`、`Angular` 和 `ZetaInterface.rational_dimension` 一般结论另见 [固定权研究札记](../notes/angular.md)，专题复核前未纳入正文。
+
+## 第三编
+
+| 公式与对象 | 本地 Lean 覆盖 | 其余证明与证据 |
+| --- | --- | --- |
+| 13.1–13.5 自旋与换序 | `SpinBlocks.recouple`、`second`、`third`、`first_column` 验证换基、交换子、二阶和三阶系数的矩阵运算 | KZ 方程为 WZW 输入。四自旋基的计算、端点解的存在唯一性及递推为纸面。`checks/check_chiral.py` 用两端递推在中点相接 |
+| 13.6–13.9 两通道的周期 | `SpinBlocks.eliminate`、`involution`、`normalize`，`odd_factors` 以 `OddInput` 为条件处理全体奇次因子 | Gauss 连接、端点幂的选择、Gamma 展开及模的物理归一化见正文。五个不同的 k 另以高精度核对 |
+| 13.10–13.17 局域性与极点 | `Boson.top_unit` 证明剥去符号的最高极点矩阵 $I+D^*D$ 可逆，`Temperatures.shift`、`Boson.discard` 验证能级移动和秩不等式中的标量步骤 | 场的公理与不变型为输入，最高极点的提取、两次因式分解、一般交叉秩界由正文证明，见[专题复核](claude-deep/chiral-shell-review-2026-12-14.md) |
+| 13.18–13.19 振子 | `Boson.stress`、`two_cuts`、`minors` 验证差分恒等式、交换两块及子式 | 复算脚本直接在占据数基上生成模式矩阵。检查电荷零和 2/3、输入层 0 至 4 的不同平移 |
+| 13.20–13.26 温度 | `Temperatures.sum_rate`、`equal_rate`、`linear`、`tilt`、`sup_pair`、`orthogonal`、`shifted` 从全部有限样本的区域条件与 Gibbs 上确界推出两式。`uncovered` 核验习题末步的有理数下界 | 型计数、平移后某通道为空的处理、变分式及温度极限为纸面。脚本用交错级数夹住两个低能和，复算截断表与完整热迹 |
+| 13.27–13.30 两种增长结论 | `EnergyGrowth.count_seed`、`bracket`、`log_step`、`recurrence`、`growth` 从单通道递推和种子态给出全范围常数 | 超可加极限与熵的变分对偶、导数态非零、张量积计数为纸面。脚本用多项式卷积独立核对十二份的态数 |

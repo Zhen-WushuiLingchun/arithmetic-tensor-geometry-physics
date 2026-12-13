@@ -153,6 +153,23 @@ def partition(max_n=200):
         for i in range(j,max_n+1):
             coeff[i]+=coeff[i-j]
     assert coeff[:11]==[len(basis(i)) for i in range(11)]
+    # A rational certificate for the missing probability in the last exercise.
+    from fractions import Fraction as Q
+    def partial(x,n):
+        return sum((-x)**j/math.factorial(j) for j in range(n+1))
+    def horner(x):
+        y=0
+        for c in coeff[100::-1]:
+            y=y*x+c
+        return y
+    assert Q(140,99)**2 < 2 < Q(1414214,10**6)**2
+    assert horner(partial(Q(1,6),11)) > 2934
+    assert horner(partial(Q(10**6,6*1414214),12)) < 64936
+    assert 2934**140*811**99 > (1000*64936)**99
+    X,Y=mp.mpf(6),mp.sqrt(2)*6
+    a,b=horner(mp.exp(-1/X)),horner(mp.exp(-1/Y))
+    print("prefix, lower and actual tail",*(mp.nstr(x,10) for x in
+          (a,b,1-b/a**mp.sqrt(2),1-b/mp.exp(boson(Y)/Y))))
     for N in (1,10,50,100,200):
         def cut(T):
             return T*mp.log(mp.polyval(coeff[N::-1],mp.exp(-1/T)))

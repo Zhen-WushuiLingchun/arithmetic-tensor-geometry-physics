@@ -1,0 +1,107 @@
+\section{不等式能查出截断吗}\label{sec:chiral-growth}
+
+自由玻色子的真空态由一列占据数 $n_j\ge0$ 指定。能量是 $\sum_{j\ge1} j n_j$。固定能量 $N$，就是将 $N$ 写成正整数之和，不计次序。逐个振子求几何级数，
+\[
+    Z_V(\beta)=\prod_{j\ge1}\frac1{1-q^j}
+       =1+q+2q^2+3q^3+5q^4+\cdots,\qquad q=e^{-\beta}.
+\]
+把乘积在第 $J$ 只振子处截断，与把总能量在第 $J$ 层截断，是不同的操作。前者仍允许第一只振子占据任意多次。后者只保留一个有限维空间。
+
+以 $M=V$ 检验命题~\ref{prop:temperatures}，在第一式取 $x=y=T$，第二式取 $a=2T,b=T$。定义两个余量
+\[
+    A(T)=f_V(\sqrt2 T)-2f_V(T),\quad
+    B(T)=f_V(2T)+f_V(T)-4f_V(\sqrt5 T/2).
+\]
+都应非负。下面的自由玻色子数值用无穷乘积算。取对数后，$j>J$ 的余项不超过
+\[
+        T\sum_{j>J}\frac{q^j}{1-q^j}
+             \le\frac{T q^{J+1}}{(1-q)(1-q^{J+1})}.
+\]
+这是用 $-\ln(1-v)=\sum_{n\ge1}v^n/n\le v/(1-v)$ 得到的。计算每一个 $f_V$ 时用其自己的温度确定 $q$。
+
+\tighttable{\begin{tabular}{@{}rrr@{\hspace{12mm}}rr@{}}
+\toprule
+\multicolumn{3}{c}{完整谱}&\multicolumn{2}{c}{总能量截断}\\
+\cmidrule(r){1-3}\cmidrule(l){4-5}
+$T$&$A(T)$&$B(T)$&最高保留层 $N$& $A_N(T)$ 变负处\\
+\midrule
+0.5&0.08678&0.28280&1&0.73894\\
+1&0.33490&0.99247&10&1.83814\\
+2&1.03418&2.92201&50&3.98751\\
+5&3.86482&10.55230&100&5.63227\\
+10&9.71815&26.12330&200&7.97661\\
+\bottomrule
+\end{tabular}}
+\noindent 右半表独立列出截断级数的一处变号点，温度指较低的 $T$。以 $N=100$ 为例，算到 $T=6$，截断谱已不能通过检验，而真实的振子谱仍满足不等式。这里故意拿近似表检验精确恒等式。出现负号可能只是漏掉高能态。反过来，在几处都通过也不能从一张计数表重建场。
+
+\subsection{把温度收起来，只数能量以下的态}
+
+还可以不先引入热迹。把 $n$ 个互不作用的系统放在一起，每份平均至多分到能量 $E$。记
+\[
+            s_W(E)=\lim_{n\to\infty}
+                \frac{\ln D_{W^{\otimes n}}(nE)}{n}.
+\]
+这个极限的对象要看清楚。$n$ 增大时，系统份数也增大。它与单个系统在能量 $nE$ 以下的态数通常不同。前 $m$ 份和后 $n$ 份各满足自己的能量限制，它们合起来一定合格，故对数序列超可加。把大整数分为若干个固定长度的块，再留一段余数，用式~\eqref{eq:chiral-limit} 同样的证明，极限存在且等于上确界。
+
+假定 $V,M$ 各至少有一个有限热迹，这保证有限 $E$ 处的 $s_W(E)$ 有限。因为之前的指数估计给
+$s_W(E)\le\beta E+\ln Z_W(\beta)$。当 $h>0,e\ge0$ 时，还有
+\begin{equation}\label{eq:chiral-entropy}
+            s_M(e+h)^2\ge s_V(h)^2+s_M(e)^2 .
+\end{equation}
+为什么仍是平方？在 $V^{\otimes n}$ 的能量 $1,\ldots,\lfloor nh\rfloor$ 中取维数最大的一层，令它的能量为 $H_n$。该层至少有
+$(D_{V^{\otimes n}}(nh)-1)/\lfloor nh\rfloor$ 个态。$V$ 非平凡时，只在每份选真空或一个正能态，就能在少量份数中任选两者，故对固定 $h>0$，态数至少指数增长。具体地，若正能态的能量是 $d$，在头 $\min(n,\lfloor nh/d\rfloor)$ 份上任意选，其余都取真空。减一和除以层数都不改变指数。$M^{\otimes n}$ 在 $0,\ldots,\lfloor ne\rfloor$ 中同样取最大层，层数至多 $ne+1$。两条线的速率就是 $s_V(h),s_M(e)$。
+
+对这两层使用 $s=0$ 的命题~\ref{prop:chiral-cross}。两道中间能量都不超过 $n(h+e)$，故两道秩都可用速率 $s_M(e+h)$ 控制。式~\eqref{eq:thermal-cross} 在等速率时便给出式~\eqref{eq:chiral-entropy}。若第二根线的速率为零，单取模的一个基态，直接用普通矩阵秩即得。若 $V$ 平凡或 $h=0$，结论由单调性成立。
+
+\subsection{一份系统也不能太稀}
+
+最后回到单个系统。这次连热迹收敛都不需要。我们只问局域性和正定性是否迫使高能处出现许多态。以下估计宁可让常数小一些，也要能写出它从哪一层开始成立。
+
+\begin{prop}[单份累计态数]\label{prop:voa-count}
+若酉 CFT 型 $V$ 除真空以外还有别的态，则对每个整数 $H\ge2$，
+\begin{equation}\label{eq:chiral-grow}
+                  \log_2 D_V(H)\ge \frac{\sqrt H}{8}.
+\end{equation}
+\end{prop}
+\begin{proof}
+\stephead{第一步，关掉一条路径}
+对任一这样的代数 $W$，在式~\eqref{eq:pole-ranks} 两边都用 $W$，固定 $h\ge1,e\ge0$，取 $s=e+h$。第二道中间能量为负，故第一张表单独等于两根线的单位表。在它的分组上，行列一一配对，秩是两个维数的乘积。所以
+\[
+             (\dim W_h)(\dim W_e)\le D_W(2e+2h).
+\]
+对 $1\le h\le H,0\le e\le H$ 求和，右边至多 $H(H+1)D_W(4H)$。左边恰为 $(D_W(H)-1)D_W(H)$。若 $D_W(H)\ge2$，就有
+\begin{equation}\label{eq:chiral-grow-step}
+              D_W(4H)\ge\left(\frac{D_W(H)}{2H}\right)^2 .
+\end{equation}
+能量从 $H$ 变到 $4H$，对数大约翻倍，平方根律已经露面。但初值太小时，分母 $2H$ 足以把这个结论变成空话。
+
+\stephead{第二步，给出一个够大的初值}
+非平凡时 $\omega\ne0$，否则 $L_0=0$，只剩零能层。它本身就是一个权二态。若 $v$ 是任意正权 $h$ 的非零态，
+\[
+       \|L_{-1}v\|^2
+        =\langle v,L_1 L_{-1}v\rangle
+        =\|L_1 v\|^2+2h\|v\|^2>0.
+\]
+所以权 $2,3,4,\ldots$ 每层至少一个态。取 $W=V^{\otimes12}$。我们只准每一份使用真空及各正层刚挑出的一个态。总能量不超过 $64$ 时，若 $j$ 份有激发，先有 $\binom{12}{j}$ 种位置选法。扣掉每个激发必需的二，其余 $64-2j$ 单位分给 $j$ 份，允许剩余。加一个盒子装剩余，用隔板计数，有 $\binom{64-j}{j}$ 种。于是
+\[
+       D_W(64)\ge\sum_{j=0}^{12}\binom{12}{j}\binom{64-j}{j}
+                     =5\,053\,491\,824\,239>2^{42}.
+\]
+
+\stephead{第三步，解一个整数递推}
+令 $H_k=64\cdot4^k$，$x_k=\log_2 D_W(H_k)$。式~\eqref{eq:chiral-grow-step} 成为
+\[
+         x_{k+1}\ge 2x_k-14-4k .
+\]
+试着找 $A+Bk$ 抵消后两项。要求 $A+B(k+1)=2(A+Bk)-14-4k$，比较系数得 $B=4,\ A=18$。所以 $x_k-18-4k$ 每步至少翻一倍，而开头至少是 $42-18=24$。于是
+\[
+                    x_k\ge24\cdot 2^k+18+4k .
+\]
+取 $H_k\le H<H_{k+1}$。总能量不超过 $H$ 时，各份能量都不超过 $H$，故 $D_W(H)\le D_V(H)^{12}$。从而
+\[
+           \log_2 D_V(H)\ge x_k/12\ge2\cdot 2^k>\sqrt H/8.
+\]
+最后一步用 $\sqrt{H_{k+1}}=16\cdot 2^k$。当 $2\le H<64$，仅真空和 $\omega$ 已给至少一比特，而 $\sqrt H/8<1$。
+\end{proof}
+
+这一次只用了一条路径，所以普通秩就足够了。式~\eqref{eq:chiral-entropy} 允许把两类不同的能量相加，且两条路径同时工作，才显示欧氏谱给出的平方相加。许多已知模型可从特征标精确求出远强于式~\eqref{eq:chiral-grow} 的渐近式。这个证明的用处是从场的局域性和一张有限维秩表直接走到数量级。

@@ -1,0 +1,114 @@
+\section{只留下最高的极点}\label{sec:positive}
+
+第七章把两个费米场的乘积按收缩次数整理，取最后一项得到了两根交叉线。现在不再假设每个场都能拆成自由粒子。最高的极点还能记住所有输入态吗？
+
+取 $h>0$，$a,b\in V_h$。由能量规则，$a_{(j)}b$ 落在 $V_{2h-j-1}$。当 $j>2h-1$，这一层为空。$j=2h-1$ 时，只可能留下真空的一个倍数。如果这个系数把不同的 $a$ 完全混在一起，我们就只得到一根很细的线。下面证明酉性可以防止这种事。
+
+\subsection{为什么连导数场也不会丢掉}
+
+取 $V$ 的内积第一格反线性，令 $\|\mathbf1\|=1$。采用酉 VOA 的如下性质\cite{CKLW}。有一个反线性对合 $\Theta$，保持真空，与 $L_j$ 交换，$L_j^\dagger=L_{-j}$。双线性型 $\mathcal B(a,b)=\langle\Theta a,b\rangle$ 对称，且满足
+\begin{equation}\label{eq:voa-inv}
+ \mathcal B(Y(u,z)b,d)=
+ \mathcal B\left(b,Y\left(e^{zL_1}(-z^{-2})^{L_0}u,z^{-1}\right)d\right).
+\end{equation}
+这是把一个场从配对的一侧移到另一侧时要用的公式。换坐标 $z\mapsto1/z$ 后，导数给 $-z^{-2}$，对权 $h$ 取 $h$ 次幂。若 $L_1u$ 不为零，还必须带上使能量逐级下降的指数。$L_0$ 自伴，不同能量层互相正交，$\Theta$ 也不改变能量。
+
+将左边的场取为 $\Theta a$，定义 $G(a,b)$ 为
+\[
+              (\Theta a)_{(2h-1)} b=G(a,b)\mathbf1 .
+\]
+它对 $a$ 反线性、对 $b$ 线性。令式~\eqref{eq:voa-inv} 的 $d=\mathbf1$。用上节最后的真空展开，右边变为
+\[
+       (-1)^h z^{-2h}\mathcal B\left(
+         b,e^{z^{-1}L_{-1}}e^{zL_1}\Theta a\right).
+\]
+左边取 $z^{-2h}$ 的系数便是 $G$。右边两个指数分别取 $i,j$ 次幂，净增的次数为 $j-i$，所以必须 $i=j$。$L_1$ 每次降一级，至多取 $h$ 次。移过 $L_{-1}$，用
+$\mathcal B(L_{-1}v,w)=\mathcal B(v,L_1w)$，得到
+\[
+ \begin{aligned}
+ \mathcal B(b,L_{-1}^i L_1^i\Theta a)
+   &=\mathcal B(L_1^i\Theta a,L_1^i b)
+    =\langle L_1^i a,L_1^i b\rangle .
+ \end{aligned}
+\]
+于是
+\begin{equation}\label{eq:voa-Gram}
+           (-1)^h G(a,b)=\sum_{i=0}^h
+                   \frac{\langle L_1^i a,L_1^i b\rangle}{(i!)^2}.
+\end{equation}
+令 $a=b\ne0$，第零项严格为正，其余项非负。等价地，在正交归一基中把 $L_1^i/i!$ 的所有 $i\ge1$ 的输出上下叠成矩阵 $D$，右边就是 $I+D^\dagger D$。所以 $G$ 在整个能层上可逆。
+
+\begin{ex}[一次导数把二变成六]
+取 $\|v\|=1$，$v\in V_1$，$L_1 v=0$。令 $a=L_{-1}v$。由式~\eqref{eq:vir-comm}，
+$L_1a=L_{-1}L_1v+2L_0v=2v$，故 $\|a\|^2=\langle v,L_1a\rangle=2$，且 $L_1^2a=0$。代入上式，
+$G(a,a)=2+4=6$。若把所有场都当作被 $L_1$ 杀掉的初级场，只会剩下二。这样的误差会直接改变下一节的矩阵。
+\end{ex}
+
+\aside{如果从生成元和关系先造一个大空间，再去掉零范数态，以上论证用的是取商后带正定内积的空间。若内积仍有零方向，不能只因矩阵写成了 Gram 型就说它可逆。}
+
+\subsection{用一个整数调节两条路径}
+
+将式~\eqref{eq:voa-jacobi} 中的第一个场换成 $\Theta a$，两边乘 $(z-w)^{2h-1}$。由于 $(z-w)\delta=0$，第 $j$ 项至多能挨过 $j$ 次乘法。只有最高项恰好剩下，
+\begin{equation}\label{eq:pole-cross}
+  (z-w)^{2h-1}[Y_M(\Theta a,z),Y_M(b,w)]
+       =G(a,b)\,\delta(z,w) I_M .
+\end{equation}
+这条式子里已经有两根线了。第一根令 $a,b$ 的标号相同，第二根让 $M$ 的进出态相同。还差一个换基和一次取系数。
+
+固定 $e\ge0$，取 $V_h$ 的一组基 $b_j$，用 $G$ 的逆矩阵取左对偶 $a_i$，令 $G(a_i,b_j)=\delta_{ij}$。这里可以先对每个 $i$ 解复共轭系数的方程，因为 $G$ 对第一格反线性。取 $M_e$ 的基 $\beta$ 和对偶基 $\alpha^*$，在式~\eqref{eq:pole-cross} 两侧取 $\langle\alpha^*|\,\cdot\,|\beta\rangle$。这个记号表示坐标函数的作用，并不要求 $M$ 带有内积。再取
+\[
+                         [z^{-s-1}w^s],\qquad s\in\Z .
+\]
+右边总是 $\delta_{ij}\delta_{\alpha\beta}$，因为 $\delta(z,w)$ 对每个整数 $s$ 的这一项系数都是一。左边将随 $s$ 改变。
+
+把 $(z-w)^{2h-1}$ 展开。第 $j$ 个基标已被使用，以下用 $\ell$ 表示取了多少个 $-w$。乘子为
+$(-1)^\ell\binom{2h-1}{\ell}z^{2h-1-\ell}w^\ell$。
+两个场还需给出 $z^{-s-2h+\ell},w^{s-\ell}$。先作用的场决定中间态的能量。用 $[z^p]$ 改变 $h+p$ 这条规则，得
+\begin{equation}\label{eq:pole-mid}
+  \begin{array}{c|c|c}
+       \text{先作用的场} & \text{中间相对能量} & \text{最高可达}\\ \hline
+       Y_M(b_j,w)& e+h+s-\ell & e+h+s\\
+       Y_M(\Theta a_i,z)& e-h-s+\ell & e+h-s-1 .
+  \end{array}
+\end{equation}
+第二次操作恰把能量送回原层。注意 $\ell=0,\ldots,2h-1$。对一个既定中间态和一个既定次序，可以从中间能量反求出 $\ell$。因此求和里无需再为 $\ell$ 添一维。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.81cm,y=.61cm,>=Stealth]
+ \foreach \a in {0,...,5}{
+  \draw[Light] (.9,\a)--(5.85,\a) (7.4,\a)--(12.35,\a);}
+ \foreach \a in {0,...,5}\node[Muted,left] at (.85,\a){$\a$};
+ \foreach \d/\s in {1/0,7.5/1}{
+  \fill[Ink](\d,2)circle(2pt);
+  \fill[Ink](\d+4.7,2)circle(2pt);
+  \foreach \i in {0,...,3}{
+   \draw[Sea] (\d,2)--({\d+1.75},{4+\s-\i})--({\d+4.7},2);
+   \fill[Sea]({\d+1.75},{4+\s-\i})circle(2pt);
+   \ifnum\i<\s\else
+   \draw[Rust,dashed] (\d,2)--({\d+2.96},{\i-\s})--({\d+4.7},2);
+   \fill[Rust]({\d+2.96},{\i-\s})circle(2pt);
+   \fi}
+  \node[Ink]at({\d+2.35},-.8){$s=\s$};}
+\end{tikzpicture}
+\illust{$e=h=2$。实线先作用右场，虚线先作用左场。$s$ 增加一，前一组上移一级，后一组下移一级。落入负能的项没有中间态。点只标允许的能量，具体矩阵元还可能为零。}
+\end{minipage}\end{center}
+
+把第一种次序中标号为 $\gamma$ 的中间态插入乘积。这一项除了标量外，形如
+\[
+       \langle\alpha^*|A_i|\gamma\rangle\,
+       \langle\gamma^*|B_j|\beta\rangle .
+\]
+把 $(i,\alpha)$ 当行，$(j,\beta)$ 当列，它就是秩至多一的外积。第二种次序要改用 $(i,\beta)$ 作行和 $(j,\alpha)$ 作列。符号和二项式系数都可以放入其中一个向量。写
+\[
+          D_M(L)=\sum_{0\le e\le L}\dim M_e,\qquad D_M(L)=0\quad(L<0).
+\]
+我们得到了本章在几何一侧的出发点。
+
+\begin{prop}[在一个能层上交叉分解]\label{prop:chiral-cross}
+让两根线各有 $\dim V_h$ 和 $\dim M_e$ 个标号。对每个整数 $s$，所得单位表都能精确分成两项。按各自的分组，它们的秩满足
+\begin{equation}\label{eq:pole-ranks}
+       R_+\le D_M(e+h+s),\qquad R_-\le D_M(e+h-s-1).
+\end{equation}
+也可从这两个能层中各只选部分基标。
+\end{prop}
+\noindent 最后一句只要对相应行列作限制即可。这里把第七章的移位方法用于一般酉场的最高极点。只用精确能层以免重复计数的思想也见 \cite{Pokutta}。左对偶和场的矩阵元允许是复数，本章没有从正定性推出整系数。

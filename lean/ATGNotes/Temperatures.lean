@@ -117,4 +117,19 @@ theorem shifted (ha : 0 < a) (hb : 0 < b) (hT : 0 < T) (he : T^2=a^2+b^2)
     linarith
   linarith
 
+/-- Final rational certificate for the missing Gibbs weight. The lower
+    bound on Y^99 follows from the first two-temperature inequality and
+    the prescribed low-energy degeneracies. -/
+theorem uncovered {Y b : ℝ} (hy : 0 < Y) (hb : b < 64936)
+    (hh : (2934:ℝ)^140 ≤ Y^99) : 0.189 < 1-b/Y := by
+  have h : ((64936:ℝ)*1000)^99 < 2934^140 * 811^99 := by norm_num
+  have hm := mul_le_mul_of_nonneg_right hh (show (0:ℝ) ≤ 811^99 by positivity)
+  rw [← mul_pow] at hm
+  have hx : (64936:ℝ)*1000 < Y*811 := by
+    by_contra! h'
+    have hp := pow_le_pow_left₀ (show (0:ℝ) ≤ Y*811 by positivity) h' 99
+    exact (not_lt.mpr (hm.trans hp)) h
+  have hv : b/Y < 1-0.189 := (div_lt_iff₀ hy).mpr (by linarith)
+  linarith
+
 end ATGNotes.Temperatures

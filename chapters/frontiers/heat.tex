@@ -1,0 +1,151 @@
+\section{给配分函数做一次交叉检验}\label{sec:temperature}
+
+把一套局域场论交给一个只会数能级的人。告诉他每层的简并度，把场的矩阵元都收走。他还能检查有人给的谱表是否有问题吗？下面的检验只需把同一张表在几个温度下加权求和。
+
+\subsection{先把答案写成热力学量}
+
+对 $W=V,M$，记
+\begin{equation}\label{eq:chiral-Z}
+     Z_W(\beta)=\sum_{e\ge0}(\dim W_e)\exp(-\beta e),\qquad
+     f_W(T)=T\ln Z_W(1/T).
+\end{equation}
+$e$ 从各自基态起算，故 $f_W$ 是减去基态能量后的自由能的相反数。为方便看清各个温度，本节用自然对数计熵。速率区域式~\eqref{eq:relay-region} 中的四个数同时乘上 $\ln 2$，不等式不变。以下温度均为正，只在用到的各个热迹有限处陈述。
+
+\begin{prop}[两个温度的限制]\label{prop:temperatures}
+在第~\ref{sec:voa}~节的假设下，设 $V$ 酉，并使用第一编的欧氏谱存在定理。则
+\begin{equation}\label{eq:chiral-A}
+        \boxed{\quad f_M\bigl(\sqrt{x^2+y^2}\bigr)
+                         \ \ge\ f_V(x)+f_M(y).\quad}
+\end{equation}
+另取 $a,b>0$，记 $m=\sqrt{a^2+b^2}/2$，有
+\begin{equation}\label{eq:chiral-B}
+        \boxed{\quad f_M(a)+f_M(b)\ \ge\ 2f_V(m)+2f_M(m).\quad}
+\end{equation}
+特别地，取 $M=V$，第二式右边为 $4f_V(m)$。
+\end{prop}
+
+先看根号的含义。$M=V$、$x=y$ 时，第一式要求 $f_V(\sqrt2 x)\ge2f_V(x)$。一个只有两层、各一个态的完整系统有 $Z=1+\exp(-1/T)$。温度很高时，$f$ 大约等于 $T\ln2$，左边只放大了 $\sqrt2$ 倍。这个谱表不可能是上述非平凡真空代数的完整谱。但 $f(T)=C T^2$ 能同时使两个式子取等号。从哪里能看见平方？要回到第六章给两根线定价时画的那个矩形。
+
+\subsection{把许多份系统关在同一能层}
+
+先假定 $V$ 有正能态。取一套齐次基给态编号，同一能层有几个基态矢量就写几个不同字母。在 $V$ 的有限多个字母上指定有理概率 $p_i$，在 $M$ 上另指定有理概率 $q_j$。平均相对能量为 $h,e$，熵为
+\[
+                  t=-\sum_i p_i\ln p_i,\qquad u=-\sum_j q_j\ln q_j .
+\]
+先取 $h>0$，约定 $0\ln0=0$。将系统独立复制 $n$ 份，$n$ 取两个概率表分母的公倍数。只看第 $i$ 个字母恰出现 $np_i$ 次的序列。尽管每个字母的能量不同，所有这些序列的能量却严格等于 $nh$。另一张表同样给出 $ne$。
+
+举例，字母 $\mathbf1,v_1,v_2$ 的能量为 $0,2,2$，取概率 $(1/2,1/4,1/4)$。在四份系统中，有两次真空和各一次激发，故每个序列的能量恰为四，序列数是 $4!/(2!1!1!)=12$。只按平均能量选一条宽带，会把不同能量混进来，丢掉式~\eqref{eq:pole-mid} 中从能量反推 $\ell$ 的便利。
+
+一般的序列数满足
+\[
+         \ln d_1=\ln\frac{n!}{\prod_i(np_i)!}=nt+O(\ln n),\qquad
+         \ln d_2=nu+O(\ln n).
+\]
+例如用 $\int_1^N\ln s\,\dd s$ 从两边夹住 $\ln(N!)$，相差至多 $\ln N$，得 $N\ln N-N+O(1+\ln N)$。代入后各个 $n\ln n$ 和 $-n$ 都抵消，字母表固定，余项仍是 $O(\ln n)$。
+
+因为 $V^{\otimes n}$ 的场在各份上分别作用，真空是各真空的张量积，$L_0$ 是各份 $L_0$ 之和，$\Theta$ 也是逐份作用的。取 $M^{\otimes n}$ 作模，最低能量成为 $n\Delta_M$，相对能量仍相加。这些张量积保持所用的场恒等式和 $V$ 的酉性\cite{CKLW,VOAModules}。于是刚才两组序列就是命题~\ref{prop:chiral-cross} 允许的两个标号集。
+
+\stephead{从上面估计需要多少个中间态}
+在温度 $a$ 下，能量不超过 $L$ 的每个态，至少为配分函数贡献 $\exp(-L/a)$。因此
+\[
+       D_{M^{\otimes n}}(L)\le
+          \exp(L/a)\, Z_M(1/a)^n .
+\]
+取 $s=\lfloor n\delta\rfloor$，$\delta$ 为任何实数。在另一种次序用温度 $b$。由式~\eqref{eq:pole-ranks}，两道秩取自然对数再除以 $n$，可用下列两个数作渐近上界，
+\begin{equation}\label{eq:thermal-caps}
+     r_+=\frac{h+e+\delta+f_M(a)}a,\qquad
+     r_-=\frac{h+e-\delta+f_M(b)}b .
+\end{equation}
+这里选择使 $r_\pm\ge0$ 的 $\delta$。取整无害。第一种次序有 $s\le n\delta$，第二种有 $-s-1\le -n\delta$。若一边的能量上限落到负数，那一项为零，用一作秩上界即可。
+
+\stephead{从下面估计需要多少个中间态}
+由第六章式~\eqref{eq:relay-region} 的必要性，
+\begin{equation}\label{eq:thermal-cross}
+     \max(r_+,r_-)\ge t+u\quad\text{或}\quad
+                     r_+^2+r_-^2\ge2(t^2+u^2).
+\end{equation}
+取分母公倍数的子序列不影响那一证明。若 $t=0$ 或 $u=0$，一个字母占满其中一张表，对应维数正好是一。两种分组于是变成相同的矩阵分组，至多相差一次转置。由普通矩阵秩的次可加性，$d_1d_2\le R_++R_-$，取极限就得到第一个条件。
+
+\aside{这里用的是精确和。第六章先给 $Y$ 的两根线定价，再用普通和的上界。如果两个秩都低于所需的价格，右边的两项会同时指数变小，不可能等于目标。精确情形只需欧氏谱存在、线定价和普通和规则。若场恒等式只在某个低能近似里成立，这一步必须重做，需要定量控制相对误差。}
+
+\subsection{把两个温度选对}
+
+\stephead{先不移动}
+取 $\delta=0$、$a=b=T=\sqrt{x^2+y^2}$。此时 $r_+=r_-=r$，式~\eqref{eq:thermal-cross} 的两种可能都给 $r\ge\sqrt{t^2+u^2}$。又有
+\[
+       T^2(t^2+u^2)-(xt+yu)^2=(xu-yt)^2\ge0 .
+\]
+所以
+\begin{equation}\label{eq:chiral-A-finite}
+        f_M(T)\ge (xt-h)+(yu-e).
+\end{equation}
+先固定 $x,y$，再各自调整两张概率表，使两项同时尽量大。
+
+\stephead{配分函数为何是上确界}
+取有限个能量 $E_i$。令 $q_i^*=\exp(-E_i/x)/Z_{\rm fin}$，其中 $Z_{\rm fin}$ 是分子的和。直接写成
+\[
+     xH(p)-\sum_i p_i E_i
+        = x\ln Z_{\rm fin} - x\sum_{p_i>0}p_i\ln\frac{p_i}{q_i^*}.
+\]
+最后的和非负。用 $\ln z\le z-1$ 于 $q_i^*/p_i$，将各项乘上 $p_i$ 再相加，右边至多为零，移项即可。取 $p=q^*$ 达到等号。尽管最好的概率通常不全是有理数，可以在概率和保持一的条件下用有理概率逼近。$-p\ln p$ 在零处按连续性定义，所以最好的上确界不变。不断增加有限字母表，$Z_{\rm fin}$ 递增到 $Z_W(1/x)$，故
+\begin{equation}\label{eq:chiral-vari}
+       \sup_p\left(xH(p)-\sum_i p_i E_i\right)=f_W(x).
+\end{equation}
+取 $V$ 时，字母表从一开始便纳入一个正能态，再取严格正的有理概率，足以保证 $h>0$。对式~\eqref{eq:chiral-A-finite} 两项分别用这一公式，得到式~\eqref{eq:chiral-A}。
+
+\stephead{再让两道秩分别用不同的温度}
+无论式~\eqref{eq:thermal-cross} 哪个条件成立，都有
+\[
+                r_+^2+r_-^2\ge(t+u)^2 .
+\]
+第一个条件只要把较大的那项平方。第二个条件用 $2(t^2+u^2)-(t+u)^2=(t-u)^2$。式~\eqref{eq:thermal-caps} 又固定了一个加权和，
+\[
+       a r_+ + b r_- = 2(h+e)+f_M(a)+f_M(b)=:N .
+\]
+在这条直线上，离原点最近的点与法向量 $(a,b)$ 平行。要让下界尽可能有约束力，就让实际使用的上界到达这一点。令
+\[
+       \lambda=\frac N{a^2+b^2},\qquad
+       \delta=\lambda a^2-h-e-f_M(a).
+\]
+代回第一式有 $r_+=\lambda a$，第二式的分子为 $N-\lambda a^2=\lambda b^2$，故 $r_-=\lambda b$。两个上界都非负，因为 $N\ge0$。现在得到
+\[
+           N\ge\sqrt{a^2+b^2}\,(t+u).
+\]
+把 $2(h+e)$ 移到右边。以 $m=\sqrt{a^2+b^2}/2$ 计，右边变成 $2(mt-h)+2(mu-e)$。再次独立取上确界，就得到式~\eqref{eq:chiral-B}。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.42cm,y=1.42cm,>=Stealth]
+ \draw[Muted,->](0,0)--(4.1,0)node[right]{$r_+$};
+ \draw[Muted,->](0,0)--(0,2.77)node[above]{$r_-$};
+ \fill[Cloud](0,0)--(1.85,0)arc(0:90:1.85)--cycle;
+ \draw[wire] (1.85,0)arc(0:90:1.85);
+ \draw[hot](0,2.55)--(3.825,0);
+ \draw[Ink,->,thick](0,0)--(1.1769,1.7654);
+ \fill[Rust](1.1769,1.7654)circle(1.8pt);
+ \draw[Muted](1.066,1.599)--(1.232,1.488)--(1.343,1.655);
+ \node[above right]at(1.18,1.77){$\lambda(a,b)$};
+ \node[Sea]at(.69,.57){$t+u$};
+ \node[Rust,align=left,right]at(3.12,1.45){$ar_++br_-=N$\\[2pt]沿直线改变移位};
+\end{tikzpicture}
+\illust{每个非负的点都由一种移位给出。整条线段都得在半径 $t+u$ 的开圆外，所以离原点最近的那个点已经够用。圆外只是一项必要条件。}
+\end{minipage}\end{center}
+
+\noindent 若 $V$ 只有真空，$f_V=0$，式~\eqref{eq:chiral-A} 由 $f_M$ 非减得到。此时 $\omega=0$，模上所有 $L_n$ 也为零，$M$ 只剩一个有限维的零能层。代入 $f_M(T)=T\ln\dim M$，第二个不等式只需 $a+b\ge\sqrt{a^2+b^2}$。这就补全了命题的证明。\hfill\qedsymbol
+
+\subsection{反过来限制态数和高温行为}
+
+在式~\eqref{eq:chiral-A-finite} 中，只让 $M$ 的一个基态出现，就有 $e=u=0$。此时其实无需画矩形。刚才关于一根线只有一个标号的讨论直接给 $r\ge t$。故对任意同样温度，
+\[
+                     Z_M(1/T)\ge Z_V(1/T).
+\]
+这里两边分别减了自己的基态能。不能从两个幂级数在正实轴上处处有大小关系，就断言它们的每一项系数也有这个大小关系。
+
+假定真空的热迹对所有正温度都收敛。令 $g(u)=f_V(\sqrt u)$，$u>0$，并取 $g(0)=0$。式~\eqref{eq:chiral-A} 给出 $g(u+v)\ge g(u)+g(v)$，且 $g\ge0$。对固定 $u>0$，把 $v$ 分成 $\lfloor v/u\rfloor$ 份 $u$ 和不足一份的余量，得 $g(v)/v\ge\lfloor v/u\rfloor g(u)/v$。令 $v\to\infty$，下极限至少为 $g(u)/u$。任取 $u$，上极限又不超过所有比值的上确界，因此
+\begin{equation}\label{eq:chiral-limit}
+      \lim_{\beta\downarrow0}\beta\ln Z_V(\beta)
+           =\sup_{\beta>0}\beta\ln Z_V(\beta)=:\mathcal C.
+\end{equation}
+允许 $\mathcal C=+\infty$。若 $V$ 非平凡，至少两个态贡献，故 $\mathcal C>0$。若还知道 $\mathcal C<\infty$，则
+$\ln D_V(H)\le\beta H+\mathcal C/\beta$。取 $\beta=\sqrt{\mathcal C/H}$，得 $\ln D_V(H)\le2\sqrt{\mathcal C H}$。要确定 $\mathcal C$ 的数值，还需要关于谱的独立信息。
+
+\aside{以上不等式是把精确交叉分解用于酉 VOA 的推论。没有用特征标的模变换。常用的真空特征标会在 $Z_V(\beta)$ 前乘 $e^{\beta c_{\rm vir}/24}$。这把 $f_V$ 整体加上 $c_{\rm vir}/24$。在 $M=V$ 的情况下，第一条不等式左边减右边的差会减少 $c_{\rm vir}/24$，第二条会减少 $c_{\rm vir}/12$。从别处抄来特征标先得把这个因子去掉。}

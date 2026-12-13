@@ -1,0 +1,134 @@
+\section{一串奇值在哪里消失}\label{sec:spin-connection}
+
+这里有个看起来奇怪的地方。第五章式（\fromfirst{eq:assoc2}{5.10}）表明，沿着区间走，到了第二阶就得付出一个 $\zeta(2)$。第三阶会有 $\zeta(3)$。可是很多教材给出的融合矩阵只有根式。下面追踪同一组解的两种归一化。
+
+\subsection{先解第一列}
+
+从 $x=0$ 的第一列开始。提出两个端点较奇异的幂，
+\[
+     f=x^{-3\nu/2}(1-x)^{-3\nu/2}\binom{u}{v},
+               \qquad u(0)=1,\quad v(0)=0 .
+\]
+前置因子的对数导数为 $-3\nu/(2x)+3\nu/(2(1-x))$。用式~\eqref{eq:kz-de} 减去这个对角量，得到
+\begin{equation}\label{eq:spin-uv}
+ \begin{aligned}
+   (1-x)u'&=-\nu(3u/2+rv),\\
+   x(1-x)v'&=2\nu(1-x)v-\nu x(ru+v/2).
+ \end{aligned}
+\end{equation}
+由第一行
+\[
+ v=-\frac{(1-x)u'+3\nu u/2}{r\nu},
+ \qquad v'=-\frac{(1-x)u''+(3\nu/2-1)u'}{r\nu}.
+\]
+将第二行乘以 $-r\nu$，代入这两个量。含 $u$ 的两项中 $3\nu^2 x u/4$ 与 $-r^2\nu^2 x u$ 抵消，剩下
+\[
+   x(1-x)\big[(1-x)u''+(3\nu/2-1)u'\big]
+      =\nu(2-5x/2)(1-x)u'+3\nu^2(1-x)u .
+\]
+约去 $1-x$，
+\begin{equation}\label{eq:spin-hyp}
+ x(1-x)u''+\big[(4\nu-1)x-2\nu\big]u'-3\nu^2u=0 .
+\end{equation}
+回忆第十章的椭圆积分。那里把微分方程变成相邻两级系数的比，这里也这样做。若 $u=\sum u_nx^n$，收集 $x^n$ 的各项得
+\[
+      (n+1)(n-2\nu)u_{n+1}=(n-\nu)(n-3\nu)u_n .
+\]
+$u_0=1$，特别有 $u_1=-3\nu/2$，正好使 $v(0)=0$。用 $(a)_n=a(a+1)\cdots(a+n-1)$，$(a)_0=1$，便可把解写成
+\[
+     u={}_2F_1(-\nu,-3\nu;-2\nu;x),\qquad
+     {}_2F_1(a,b;c;x)=\sum_{n\ge0}
+              \frac{(a)_n(b)_n}{(c)_n n!}\,x^n .
+\]
+
+\stephead{把零点的级数读到另一端}
+这里借用一次 Gauss 连接公式\cite{GaussConnection}。若 $c\notin\{0,-1,-2,\ldots\}$，$d=c-a-b$ 不是整数，以下 Gamma 函数都有限，则 $x$ 从左趋近一时
+\[
+ {}_2F_1(a,b;c;x)
+   =\frac{\Gamma(c)\Gamma(d)}{\Gamma(c-a)\Gamma(c-b)}
+             \bigl[1+O(1-x)\bigr]
+   +(1-x)^d\frac{\Gamma(c)\Gamma(-d)}{\Gamma(a)\Gamma(b)}
+             \bigl[1+O(1-x)\bigr].
+\]
+方括号来自分别在 $1-x=0$ 取值一的两条幂级数。这里 $d=2\nu\in(0,1/2]$，$c=-2\nu$，$a=-\nu$，$b=-3\nu$。代入没有碰到 Gamma 的极点，第二项还在第一项的线性修正之前。$T$ 的两列在提出公因子后，第一分量的首项依次为 $-1/2$、$r(1-x)^{2\nu}$，所以
+\[
+ -\tfrac12 C_{00}
+     =\frac{\Gamma(-2\nu)\Gamma(2\nu)}{\Gamma(-\nu)\Gamma(\nu)},\qquad
+ r C_{10}=\frac{\Gamma(-2\nu)^2}{\Gamma(-\nu)\Gamma(-3\nu)}.
+\]
+用 $\Gamma(-z)\Gamma(z)=-\pi/(z\sin\pi z)$，第一式的右边等于
+$\sin(\pi\nu)/(2\sin(2\pi\nu))=1/(4\cos(\pi\nu))$。第二式把各 Gamma 的自变量加一，用 $\Gamma(1+z)=z\Gamma(z)$，多出 $3/4$。除以 $r$ 就是 $r$。记
+\[
+       c_*=\frac1{2\cos\pi\nu},\qquad
+       b_\pm=r\,\frac{\Gamma(1\pm2\nu)^2}
+                         {\Gamma(1\pm\nu)\Gamma(1\pm3\nu)} .
+\]
+第一列为 $(-c_*,b_-)^{\mathsf T}$。$b_->0$，由 $C^2=I$，右下角必为 $c_*$，右上角应为 $(1-c_*^2)/b_-$。再用一次反射公式，
+\[
+ b_+ b_-=\frac{\sin(\pi\nu)\sin(3\pi\nu)}{\sin^2(2\pi\nu)}
+          =1-\frac{\sin^2(\pi\nu)}{\sin^2(2\pi\nu)}=1-c_*^2 .
+\]
+中间一步使用 $\sin(a-b)\sin(a+b)=\sin^2a-\sin^2 b$。至此四个数全定了。
+
+\subsection{看清楚换掉的是哪一项自由度}
+
+局部解的开头选哪个向量，除方向外还要选长度。原来两套基的首向量长度同为一。现在把两端的第二列都乘上 $d=\sqrt{b_-/b_+}$，第一列不变。记 $D=\diag(1,d)$，由 $SD=(TD)(D^{-1}CD)$ 得
+\begin{equation}\label{eq:spin-gauge}
+ \underbrace{\begin{pmatrix}-c_*&b_+\\ b_-&c_*\end{pmatrix}}_{C}
+    \quad\longmapsto\quad
+ \underbrace{\begin{pmatrix}
+       -c_* & \sqrt{1-c_*^2}\\ \sqrt{1-c_*^2}&c_*
+    \end{pmatrix}}_{D^{-1}CD} .
+\end{equation}
+右边对称，平方是一，所以为实正交矩阵。由于两种表示空间各是一维，长度的重新选择在这里是两个对角因子，不能推广成对任意微分方程都能这样做的断言。$k=10$ 的相同归一化也见 \cite[第 5.2 节]{SpinTen}。
+
+取 $k=2$，$\nu=1/4$。式~\eqref{eq:spin-gauge} 变成
+\[
+ \begin{pmatrix}-1/\sqrt2&\sqrt{2/3}\\
+                 \sqrt{3/8}&1/\sqrt2\end{pmatrix}
+       \quad\longmapsto\quad
+       \frac1{\sqrt2}\begin{pmatrix}-1&1\\1&1\end{pmatrix}.
+\]
+若在右边使用正交归一的融合基，原来指定第一通道，改测另一对也落在第一通道的概率为 $1/2$。开头四个静止自旋给的是 $1/4$。差别来自场在两个局部区域之间的演化。让 $k\to\infty$，$\nu\to0$，$c_*\to1/2$，就回到 $P$。不能把左边第一列的两个分量直接取模方当成归一化概率，它们的和只有 $7/8$。
+
+\stephead{找回第五章的计算}
+从 $\delta$ 到 $1-\delta$ 的演化是 $S(1-\delta)S(\delta)^{-1}$。去掉两端的发散幂，
+\[
+ \Phi(\nu)=\lim_{\delta\downarrow0}
+        \delta^{\nu B}S(1-\delta)S(\delta)^{-1}\delta^{\nu A}=P C .
+\]
+看右端的因子。$S(\delta)^{-1}=\delta^{-\nu A}(I+O(\delta))$，与右边的 $\delta^{\nu A}$ 相乘，误差至多 $O(\delta^{1-2\nu})$，因为 $A$ 的两个本征值相差二。左端用 $S(1-\delta)=P S(\delta)C$ 和 $\delta^{\nu B}P=P\delta^{-\nu A}$，同样的误差也消失。第五章用的 $\ln((1-\delta)/\delta)$ 与 $-\ln\delta$ 相差趋零的一项，给同一个极限。
+
+现在按 $\nu$ 展开矩阵。对数展开中，$b_+$ 是把 $b_-$ 中的 $\nu$ 换成 $-\nu$，而
+\begin{equation}\label{eq:kz-odd}
+      \ln(b_-/r)=\sum_{n\ge2}
+           \frac{2^{n+1}-1-3^n}{n}\, Z_n \nu^n ,\qquad |\nu|<1/3.
+\end{equation}
+这个系数来自 $2\ln\Gamma(1-2\nu)-\ln\Gamma(1-\nu)-\ln\Gamma(1-3\nu)$。三项中一次项的倍数是 $4-1-3=0$。前两项为 $-Z_2\nu^2-4Z_3\nu^3$。又有 $c_*=\tfrac12+\tfrac32 Z_2\nu^2+O(\nu^4)$。所以
+\[
+ \begin{aligned}
+   C&=P+Z_2\nu^2\begin{pmatrix}-3/2&-r\\-r&3/2\end{pmatrix}
+         +Z_3\nu^3\begin{pmatrix}0&4r\\-4r&0\end{pmatrix}+O(\nu^4),\\
+   PC&=I+Z_2\nu^2[A,B]+Z_3\nu^3[A-B,[A,B]]+O(\nu^4).
+ \end{aligned}
+\]
+例如 $[A,B]_{01}=(-3/2-1/2)(-r)=2r$。在 $C$ 的左上角，三阶看不到 $Z_3$。换回 $PC$，同一位置的三阶系数就是 $-3Z_3$。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm]
+ \node[Ink,align=center] (p) at (0,1.6) {$\ln(b_-/r)$};
+ \node[Ink,align=center] (m) at (0,0) {$\ln(b_+/r)$};
+ \node[Sea,align=left] (u) at (6.3,1.6) {$\ln(\sqrt{1-c_*^2}/r)$\quad 只剩偶次};
+ \node[Rust,align=left] (v) at (6.3,0) {$\ln d$\qquad 只剩奇次};
+ \draw[wire,->](p.east)--(u.west)node[above,midway]{\small $+1/2$};
+ \draw[wire,->](m.east)--(u.west);
+ \draw[hot,->](p.east)--(v.west);
+ \draw[hot,->](m.east)--(v.west)node[below,midway]{\small $-1/2$};
+\end{tikzpicture}
+\illust{上面取半和，下面取半差。所有奇次都进入局部解的相对归一化。}
+\end{minipage}\end{center}
+
+\stephead{算术结论的准确位置}
+$n\ge2$ 时 $3^n>2^{n+1}$，从 $9>8$ 开始归纳即可。所以式~\eqref{eq:kz-odd} 中每个奇次系数都是对应奇值的非零有理倍。按引用定理~\fromfirst{in:odd}{5.6}，任取有限多个这样的奇次系数，它们在 $\CZ(\pi)$ 上仍代数无关。若存在系数含 $\pi$ 的关系，先通分，再把每个变量乘上自己的非零有理数，就成了 $\pi,Z_3,Z_5,\ldots$ 之间的关系。这里逐项比较的是在 $\nu=0$ 的展开。
+
+回头看式~\eqref{eq:spin-gauge} 的右边。每个整数 $k\ge2$ 处，$e^{\ii\pi/(k+2)}$ 是单位根，因而 $\cos(\pi/(k+2))$ 是代数数，整张矩阵也只有代数数。这与刚才的无关性兼容。奇次信息在 $\ln d$ 里。即使保留原来的左矩阵，也没有由 Taylor 系数的无关性断言固定 $k$ 处的 Gamma 比值超越。

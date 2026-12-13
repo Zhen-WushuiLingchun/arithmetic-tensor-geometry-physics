@@ -1,0 +1,99 @@
+\section{四个自旋可以怎样配对}\label{sec:spins}
+
+先做一个普通量子力学实验。四个自旋均为 $1/2$，总自旋为零。依次测第 $1,2$ 个自旋加起来是多少，再测第 $2,3$ 个加起来是多少。第一对若是单态，第二对也必是单态吗？
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.22cm,y=1cm,>=Stealth]
+ \foreach \i in {0,...,3}{
+  \node[person](s\i)at(\i,0){\the\numexpr\i+1};
+  \node[person](t\i)at({\i+5.4},0){\the\numexpr\i+1};}
+ \draw[wire](s0.north)to[out=75,in=105](s1.north);
+ \draw[wire](s2.north)to[out=75,in=105](s3.north);
+ \draw[hot](t1.north)to[out=75,in=105](t2.north);
+ \draw[hot](t0.south)to[out=-60,in=-120](t3.south);
+ \draw[Muted,<->](3.6,0)--(4.8,0)node[above,midway]{$P$};
+ \node[Sea]at(1.5,-1.08){先定 $j_{12}$};
+ \node[Rust]at(6.9,-1.48){先定 $j_{23}$};
+\end{tikzpicture}
+\illust{两组完备基。每条弧只指先合并哪一对自旋，线在纸上的长度不计能量。}
+\end{minipage}\end{center}
+
+\subsection{先不用场论}
+
+把 $i,j$ 两个自旋合成单态
+$s_{ij}=(\ket{\uparrow_i\downarrow_j}-\ket{\downarrow_i\uparrow_j})/\sqrt2$，
+或者合成自旋一的三重态。总自旋要为零，$12$ 对和 $34$ 对就必须同为零，或同为一再合为零。由角动量相加，每种可能各给一个态。按 $1234$ 排列箭头，取基
+\[
+ \begin{aligned}
+     e_0&=s_{12}s_{34},\\
+     e_1&=\frac{1}{\sqrt3}\left[
+        \ket{\uparrow\uparrow\downarrow\downarrow}
+       +\ket{\downarrow\downarrow\uparrow\uparrow}
+       -\frac12\bigl(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}\bigr)
+               \otimes\bigl(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}\bigr)
+                     \right].
+ \end{aligned}
+\]
+第一行展开有四个系数 $\pm1/2$，正负各两个。第二行在这四个位置系数相同，两行正交。第二行的范数平方是 $(2+4/4)/3=1$。也可用总升算符验证它是总自旋零。翻转任意一个向下的箭头后，每种三个向上的图样都收到 $1-1/2-1/2=0$。
+
+令 $\mathbf J_i$ 为第 $i$ 个自旋，以 $\hbar=1$ 计。用
+$2\mathbf J_i\cdot\mathbf J_j=(\mathbf J_i+\mathbf J_j)^2-3/2$，
+在单态上读出 $-3/2$，在三重态上读出 $1/2$。它也等于交换两自旋的算符减去 $I/2$，因为交换在两种态上分别给 $-1,1$。记 $r=\sqrt3/2$，于是这两次测量的矩阵为
+\begin{equation}\label{eq:kz-res}
+ A=2\mathbf J_1\cdot\mathbf J_2=
+ \begin{pmatrix}-3/2&0\\0&1/2\end{pmatrix},\qquad
+ -B=2\mathbf J_2\cdot\mathbf J_3=
+ \begin{pmatrix}0&r\\r&-1\end{pmatrix}.
+\end{equation}
+来算第二张矩阵。交换 $e_0$ 的第二、三个位置后得到
+\[
+ \tfrac12\bigl(
+    \ket{\uparrow\uparrow\downarrow\downarrow}
+   -\ket{\uparrow\downarrow\downarrow\uparrow}
+   -\ket{\downarrow\uparrow\uparrow\downarrow}
+   +\ket{\downarrow\downarrow\uparrow\uparrow}\bigr).
+\]
+同 $e_0,e_1$ 分别作内积，得 $1/2,r$。交换矩阵对称、平方为一，因而另一列是 $(r,-1/2)^{\mathsf T}$。减 $I/2$ 便得到 $-B$。这里预先选了一个负号，稍后第二个分母要写成 $1-x$。
+
+把 $-B$ 按同样的本征值次序对角化，有
+\begin{equation}\label{eq:spin-P}
+       P=\begin{pmatrix}-1/2&r\\r&1/2\end{pmatrix},
+       \qquad P^2=I,\qquad PAP=-B .
+\end{equation}
+第一列是第二组的单态方向。若从 $e_0$ 出发，第二次读到单态的概率是 $|-1/2|^2=1/4$。第一列的整体负号不影响这个概率。下面固定这个取法，免得把不同书里相差一个符号的答案误判成矛盾。
+
+\subsection{现在让四个插入点也能动}
+
+二维欧氏空间的点可以写成复坐标。在共形场论里，四点函数先拿掉由变换规律固定的一些幂次，余下只依赖交比 $x$ 及其共轭。用分式线性变换把四点放到 $0,x,1,\infty$，交比就是第二点的坐标。暂时只处理随 $x$ 全纯变化的那一半。使两个点互相接近，在它们之间指定一种中间表示，便选了一个局部解。给出这种中间态贡献的函数叫\term{共形块}。完整的相关函数还要把全纯和反全纯两边按相容的系数配起来。
+
+考虑 $\mathrm{SU}(2)$ 的 Wess--Zumino--Witten 模型。它的整数参数 $k$ 称为级，取 $k\ge2$，让自旋零和一都能作中间表示。给四点各放一个自旋 $1/2$ 的初级场。自旋指标仍在上面那个二维总单态空间中。和有限个静止自旋相比，现在配对的系数随 $x$ 而变。下式是我们使用的场论输入\cite{KZSet,HST}。
+\begin{equation}\label{eq:kz-de}
+  \frac{\dd f}{\dd x}=\nu\left(\frac{A}{x}+\frac{B}{1-x}\right) f,\qquad
+        \nu=\frac{1}{k+2}.
+\end{equation}
+这是 Knizhnik--Zamolodchikov 方程，简称 KZ 方程。通常的写法在点 $x$ 处求导，对其余点 $x_j$ 求和，各项为 $2\mathbf J_2\cdot\mathbf J_j/(x-x_j)$ 再除以 $k+2$。无穷远的一项消失，余下 $1/(x-1)=-1/(1-x)$，符号便与式~\eqref{eq:kz-res} 相合。
+
+取 $x$ 很接近零。最显著的一项是 $\nu A f/x$，故两个解开头分别是
+$x^{-3\nu/2} e_0,\ x^{\nu/2}e_1$。这是选定 $12$ 配对的两种中间表示。到另一端要对角化 $-B$，对应 $23$ 配对。若只把 $x$ 绕零逆时针转一圈，$x^\lambda$ 则乘上 $e^{2\pi\ii\lambda}$。沿途还有什么修正？先把两个局部解写出来。
+
+\stephead{在零点附近选定基}
+把两列并成 $S(x)=M(x)x^{\nu A}$，$M(x)=I+\sum_{n\ge1}M_n x^n$。这里 $x^{\nu A}$ 是把上述幂分别放到对角上。令 $\lambda_0=-3/2,\lambda_1=1/2$。微分后右乘 $x^{-\nu A}$ 再乘 $x$，得
+\[
+        xM'=\nu(AM-MA)+\frac{\nu x}{1-x}B M.
+\]
+对次数 $n\ge1$ 和每个分量比较系数，取 $M_0=I$，
+\begin{equation}\label{eq:kz-iter}
+     [n-\nu(\lambda_i-\lambda_j)](M_n)_{ij}
+       =\nu\left(B\sum_{\ell=0}^{n-1}M_\ell\right)_{ij}.
+\end{equation}
+$0<\nu\le1/4$，所以分母至少为 $n-1/2$。用最大分量的绝对值作大小，得 $\|M_n\|_{\max}\le C\sum_{\ell<n}\|M_\ell\|_{\max}/n$，其中 $C$ 与 $n$ 无关。部分和按 $\prod_{j=1}^n(1+C/j)\le\exp(C\sum_{j=1}^n1/j)$ 控制，至多是 $n$ 的某个固定幂。这证明 $|x|<1$ 内收敛，$M$ 在零点附近单值。故绕零一圈确实只让两列分别乘上 $e^{-3\pi\ii\nu},e^{\pi\ii\nu}$。
+
+\stephead{在一点附近换基}
+令 $T(x)=P S(1-x)$。把它求导，由式~\eqref{eq:spin-P} 可知它满足同一个微分方程，且在 $x=1$ 附近正是需要的两列。两个解矩阵在开区间内均可逆。否则某个非零线性组合在一点为零，由常微分方程解的唯一性，该组合处处为零，与端点的构造矛盾。在 $0<x<1$ 上，
+\begin{equation}\label{eq:spin-C}
+            S(x)=T(x)C,\qquad
+            C=(P S(1/2))^{-1}S(1/2).
+\end{equation}
+因为 $(T^{-1}S)'=-T^{-1}T'T^{-1}S+T^{-1}S'=0$，$C$ 与 $x$ 无关。这个 $C$ 叫连接矩阵。它告诉我们，把按 $12$ 配对确定的解改用 $23$ 配对的语言说，各个分量是多少。用 $x\mapsto1-x$ 再换一次便回到原基，所以 $C^2=I$。
+
+\aside{换融合次序用的是 $C$。在原配对里绕奇点一整圈用的是刚求的对角矩阵。交换两点一次还要指定半圈的路径以及端点标号的对换。三件事都能用两行两列的矩阵表示，矩阵的输入、输出却不同。}
