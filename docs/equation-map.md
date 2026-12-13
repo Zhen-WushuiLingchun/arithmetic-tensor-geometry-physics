@@ -67,3 +67,6 @@
 | 9.9–9.12 七格特例 | `Seven.trace_seven`、`common` 核验迹恒等式，`table` 从位置演化核验十四步整表，`precise` 直接在采样递推上查到第 154 项。`root`、`rotate`、`reverse`、`odd_gap`、`even_gap` | 从动量到矩阵递推、非采样时刻的弦长下界在正文。[初等证明复核](../reviews/walk-elementary-claude.md) |
 | 9.13–9.17 素数环 | 七格证明见上一行。其他素数未作一般形式化 | 首一除法、模数抬升、变号和 Pell 范数在正文。排除大下标的平方引用 Ljunggren。`check_walk.py` 核验至 997 的奇素数。指数依赖同一上游输入。见[专题复核](claude-deep/prime-walk-review-2026-12-14.md) |
 | 9.18–9.19 失谐 | `Walk.seven_divides`、`thirteen_once`（清分母后余 78）、`test_four_ninths` | 望远镜求和、命中稳定性、归纳族和双环推论在正文。清分母前余 91，分母 $N^3$ 模 169 取负一 |
+| 10.1–10.3 两段时间和闭路 | `Matching.invert`、`steps`、`closed` 核验步数与两行符号的等价及计数 | 单摆、二项式展开和换元为纸面。`checks/check_period_match.py` 直接积分到转向点，枚举至 32 步并另从带尾界的级数复算 |
+| 10.4–10.7 质量壳与三体相空间 | `Matching.momentum`、`four_points`、`substitution`、`parameters` 核验判别式、三个一次因子与参数 | Lorentz 不变测度、方向数、积分的拆合、微分与根号的选择及阈值在正文。脚本另用线性插值换元核验 |
+| 10.8–10.10 两处数值及斜率 | `Matching.dparam`、`at_four`、`response` 核验参数导数、数值与读数的线性互换 | 互补能量、严格单调性、非复乘、换底域与 Wronskian 在正文。依赖命题 5.4。独立微分及无量纲常数另以 48 位计算 |

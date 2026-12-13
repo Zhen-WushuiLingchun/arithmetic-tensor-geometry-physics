@@ -1,0 +1,105 @@
+\section{把同一条能谱量两次}\label{sec:dual-energy}
+
+现在把三种实验设在同一行。取三粒子系统 $w=4$。按上节的记号，
+\[
+      t=16,\quad a=9,\quad b=25,\quad D=\sqrt{189},
+      \qquad m=\frac{125}{189}.
+\]
+方格的带外能量应调到 $z=4\sqrt{189/125}$，摆的转向角选 $2\arcsin\sqrt{125/189}$。这些设置下，实时间周期比为 $Q=1.2872804183\ldots$，带外 $zg(z)$ 也等于它，而 $\Phi_3(16)=Q/(2\sqrt{189})=0.04681793617\ldots$。要再得到另一条周期 $Q(1-m)$，并不一定非要借来单摆，原来的反应在另一个能量就能给出。
+
+\subsection{给每一个总能量配一个同伴}
+
+上节的 $m$ 是 $w$ 的函数。将分子分母各自展开相减，得
+\[
+      1-m=\frac{16w}{(w-1)^3(w+3)} .
+\]
+再对四个因子的对数求导，
+\[
+ \frac1m\frac{\dd m}{\dd w}
+  =\frac3{w+1}+\frac1{w-3}-\frac3{w-1}-\frac1{w+3}
+  =\frac{48}{(w^2-1)(w^2-9)}>0 .
+\]
+所以从阈值向上，$m$ 严格地从零走向一。对每个 $w>3$，恰有一个 $w^\sharp>3$ 使 $m(w^\sharp)=1-m(w)$。交换两次就回到原来的能量。如果 $w$ 代数，$w^\sharp$ 也是代数数，因为上式在清掉分母后是非零的多项式方程。对刚才的 $w=4$，互补的 $m^\sharp=64/189$ 给 $w^\sharp\simeq3.335323082$，$t^\sharp\simeq11.12438006$。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+ \draw[->,Muted](0,0)--(11.35,0)node[right]{$m$};
+ \foreach \x/\k in {0/0,5.25/{1/2},10.5/1}{
+    \draw[Muted](\x,.08)--(\x,-.08)node[below]{$\k$};}
+ \draw[cut](5.25,.16)--(5.25,2.22);
+ \draw[wire,<->](3.5556,.2)..controls(4.17,1.35)and(6.33,1.35)..(6.9444,.2);
+ \fill[Rust](3.5556,0)circle(2.3pt);
+ \fill[Sea](6.9444,0)circle(2.3pt);
+ \node[below,Rust]at(3.5556,-.08){$64/189$};
+ \node[below,Sea]at(6.9444,-.08){$125/189$};
+ \node[Rust]at(2.75,1.48){$w^\sharp\simeq3.3353$};
+ \node[Sea]at(7.75,1.48){$w=4$};
+ \node[Ink]at(2.75,2.04){$Q=1.105934\ldots$};
+ \node[Ink]at(7.75,2.04){$Q=1.287280\ldots$};
+\end{tikzpicture}
+\illust{在 $m$ 轴上，找另一个读数只须关于中点作镜面反射。总能量 $w$ 自身并不按等间距排列。}
+\end{minipage}\end{center}
+
+\subsection{能量提高了，相空间反倒变小}
+
+用撇号区别所求导的自变量。$Q'(u)$ 是按括号里的参数 $u$ 求导，$\Phi_3'(t)$ 是按总能量的平方 $t$ 求导。记
+\[
+ v=\frac{\dd m}{\dd t}=\frac{24m}{w(w^2-1)(w^2-9)},\qquad
+ l=\frac{\dd\ln D}{\dd t}
+       =\frac{1}{4w}\left(\frac3{w-1}+\frac1{w+3}\right).
+\]
+两处都用到了 $\dd w/\dd t=1/(2w)$。对式~\eqref{eq:sunrise-Q} 求导就有
+\begin{equation}\label{eq:sunrise-derivative}
+        Q'(m)=\frac{2D}{v}\big(\Phi_3'(t)+l\Phi_3(t)\big).
+\end{equation}
+在 $t=16$，$v=50/1323,\ l=1/14$。由 $Q'(125/189)\simeq0.8236506$ 得
+$\Phi_3'(16)\simeq-0.00221202$。单摆周期随摆幅增加，而三体相空间在此反而在减少。
+
+可以不用小数证明下降。对式~\eqref{eq:sunrise-cut} 改用 $u=4+(a-4)\sin^2v$，得到
+\[
+         \Phi_3(t)=\frac1\pi\int_0^{\pi/2}
+                          \frac{\dd v}{\sqrt{u(b-u)}} .
+\]
+对每个固定的 $v$，$u$ 随 $w$ 非减，且
+\[
+ \frac{\partial(b-u)}{\partial w}=2(w+1)-2(w-1)\sin^2v\ge4 .
+\]
+故被积函数严格减小。$w>3$ 的紧区间上可逐项求导，导数也严格为负。这样看，能量增加给末态更多可选动量，归一化的能量分母和约束的 Jacobian 却一起改变了每一种末态的权重。只看 $[4,a]$ 的长度会给出相反的判断。
+
+\subsection{到底要保留几个数}
+
+有两种方向相反的化简。相同参数下，表中三个数能互相替代。若把两行的数和斜率都列出来，还能再省掉多少？这不是从前三项的级数系数可以看出的问题。
+
+\begin{prop}[两处数值与两处斜率]\label{prop:two-energies}
+取代数总能量 $w>3$，且参数 $m$ 对应的椭圆曲线没有复乘。在第一编命题~\fromfirst{prop:ellind}{5.4} 的输入下，
+\begin{equation}\label{eq:two-energies}
+      \Phi_3(t),\quad \Phi_3'(t),\quad
+      \Phi_3(t^\sharp),\quad \Phi_3'(t^\sharp)
+\end{equation}
+在 $\CZ$ 上代数无关。这里两个导数各按自己所在点的能量平方取。若把 $\pi$ 也当作已知常数，四个读数中的独立数目减为三个。
+\end{prop}
+\begin{proof}
+先看摆。记 $K=K(m),K_c=K(1-m),E=E(m),E_c=E(1-m)$。第一编式~(\fromfirst{eq:elliptic-deriv}{5.5}) 给
+\[
+             E=(1-m)(2mK'(m)+K).
+\]
+在另一个参数处也有完全相同的等式。$m(1-m)\ne0$，两处都能在 $E$ 和 $K'$ 之间来回换。式~\eqref{eq:sunrise-Q}、\eqref{eq:sunrise-derivative} 又给出每个能量处的可逆线性换元。系数全是代数数，两个 $v$ 都非零。故所求的四个数与
+\[
+             Q(m),\quad Q'(m),\quad Q(1-m),\quad Q'(1-m)
+\]
+能用代数系数线性互换。第一编的证明用到了相容呈现的轨道下界\cite[定理 7.3]{Mono}，结论是 $K/\pi$、$K_c/\pi$、$E/\pi$ 与 $E_c/\pi$ 代数无关。上述换元保持这一性质。
+
+把两个导数公式各乘上对侧的 $K$，相加，分子恰好成为 Legendre 关系里的 $KE_c+EK_c-KK_c=\pi/2$。所以
+\begin{equation}\label{eq:wronskian-Q}
+    Q(1-m)Q'(m)+Q(m)Q'(1-m)=\frac1{\pi m(1-m)} .
+\end{equation}
+若 $\pi$ 尚未给定，右侧就不是一个代数数。这个等式由四项读数确定了 $\pi$。所以再把 $\pi$ 添入生成的域，超越次数仍为四。现在以 $\CZ(\pi)$ 为底域，超越次数便是 $4-1=3$。反过来，一旦预先知道 $\pi$，式~\eqref{eq:wronskian-Q} 就能用任意三个归一化读数求出第四个，因为这四个数都是正数。
+\end{proof}
+
+\stephead{先检查最容易用错的假设}
+在 $t=16$ 处，第一编的 $j$ 不变量公式给
+\[
+          256\frac{(1-m+m^2)^3}{m^2(1-m)^2}
+             =\frac{21302308926361}{8930250000}.
+\]
+它是非整数有理数，排除了复乘\cite{CMInt}。在 $m=1/2$ 处两个能量重合，曲线有复乘。此时即使给两台机器分别挂牌，实际也只在一个点取值。与这个例子相比，更需要警惕的是另一种误读。能把整个扫描曲线放在一条二阶微分方程中，并不表示它在两个点的读数就满足只有代数系数的多项式方程。沿曲线传播解用到的积分，本身可以包含超越数。

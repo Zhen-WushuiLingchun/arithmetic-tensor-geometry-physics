@@ -83,3 +83,14 @@ eq:pell-norm	9.17	61	chapters/applications/prime.tex	131
 in:ljung	9.5	61	chapters/applications/prime.tex	151
 eq:seven-detune	9.18	62	chapters/applications/detuning.tex	12
 eq:detuning-estimate	9.19	62	chapters/applications/detuning.tex	33
+eq:forbidden-period	10.1	66	chapters/applications/return.tex	36
+eq:square-series	10.2	67	chapters/applications/return.tex	81
+eq:three-way	10.3	67	chapters/applications/return.tex	117
+eq:phase-space	10.4	68	chapters/applications/sunrise.tex	32
+eq:two-body	10.5	69	chapters/applications/sunrise.tex	54
+eq:sunrise-cut	10.6	69	chapters/applications/sunrise.tex	76
+eq:sunrise-Q	10.7	70	chapters/applications/sunrise.tex	94
+eq:sunrise-derivative	10.8	71	chapters/applications/dual-energy.tex	52
+prop:two-energies	10.2	72	chapters/applications/dual-energy.tex	73
+eq:two-energies	10.9	72	chapters/applications/dual-energy.tex	75
+eq:wronskian-Q	10.10	72	chapters/applications/dual-energy.tex	93

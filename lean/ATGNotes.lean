@@ -24,3 +24,4 @@ public import ATGNotes.Lift
 public import ATGNotes.Border
 public import ATGNotes.Seven
 public import ATGNotes.Walk
+public import ATGNotes.Matching

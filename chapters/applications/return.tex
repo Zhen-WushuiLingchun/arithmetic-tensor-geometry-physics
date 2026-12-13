@@ -1,0 +1,121 @@
+\section{一只摆可以替哪一次积分}\label{sec:daily-period}
+
+一位同学在实验课上量过大角度单摆的周期。另一位在算一个粒子沿方格走许多步后，返回起点的各种路径怎样叠加。第三位在算一次反应产生三个粒子时，能量和动量守恒还允许多少种末态。若后两位恰好选对了能量，第一位的计时表能给他们两个问题的答案。
+
+怎样才叫选对？先把结果列在一起，后面逐个算。用小振幅周期 $T_0$ 作时间单位，晶格跃迁取一，三个粒子各自的静质量也取一。分别用 $\phi_0$ 表示摆的最大偏角，$z$ 表示晶格的带外能量，$w$ 表示反应的总质心能量。三种量各自确定一个 $0<m<1$ 的数。记
+\[
+           Q(m)=\frac{2}{\pi}K(m),\qquad
+           K(m)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-m\sin^2u}} .
+\]
+本章的 $K,E$ 都用参数 $m$，不以模数 $\sqrt m$ 为自变量。
+
+\tighttable{\begin{tabular}{lll}
+\toprule
+实验 & 应对齐的参数 $m$ & 都等于 $Q(m)$ 的读数\\
+\midrule
+单摆，$0<\phi_0<\pi$ & $\sin^2(\phi_0/2)$ & $T/T_0$\\
+方格，$z>4$ & $16/z^2$ & $z\,g(z)$\\
+三粒子，$w>3$ & $\dfrac{(w+1)^3(w-3)}{(w-1)^3(w+3)}$
+     & $2\sqrt{(w-1)^3(w+3)}\,\Phi_3(w^2)$\\[4pt]
+\bottomrule
+\end{tabular}}
+
+第三行最值得留意。三体相空间 $\Phi_3$ 本身会随总能量改变，前面的因子也在变。用单摆的周期预测另一个量的变化率时，不能把这个因子当成常数。
+
+\subsection{先从可见的运动开始}
+
+时间以 $\sqrt{\ell/g_0}$ 计，单摆的能量方程为
+\[
+       \tfrac12\dot\phi^2+1-\cos\phi=2m,\qquad
+       m=\sin^2(\phi_0/2).
+\]
+四分之一周期从 $0$ 到 $\phi_0$。令 $\sin(\phi/2)=\sqrt m\sin u$，则 $\dot\phi=2\sqrt m\cos u$，而 $\dd\phi=2\sqrt m\cos u\,\dd u/\sqrt{1-m\sin^2u}$。相除以后，转向点处的余弦消掉，得到 $K(m)$。一个来回用时 $4K(m)$，小振幅极限为 $2\pi$，所以比值是 $Q(m)$。
+
+\stephead{换到摆锤过不去的那一侧}
+对相同的能量，角度从 $\phi_0$ 到 $2\pi-\phi_0$ 时势能更高，实时间运动过不去。先纯粹把时间换成虚数 $t=-\ii\tau$，于是 $\dot\phi^2=-(\dd\phi/\dd\tau)^2$。若让 $\phi$ 随 $\tau$ 增大，这段的时间为
+\begin{equation}\label{eq:forbidden-period}
+ T_{\rm f}=\int_{\phi_0}^{2\pi-\phi_0}
+        \frac{\dd\phi}{2\sqrt{\sin^2(\phi/2)-m}}=2K(1-m).
+\end{equation}
+为看出最后一个等号，只算到 $\pi$，再乘二。令 $\cos(\phi/2)=\sqrt{1-m}\sin u$。起点对应 $u=\pi/2$，终点对应零。分母是 $2\sqrt{1-m}\cos u$，微分比它多一个负号和因子 $1/\sqrt{1-(1-m)\sin^2u}$。反转上下限就得 $K(1-m)$。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.27cm,y=1.31cm,>=stealth]
+ \fill[Sea!10](-1.9,1.32329)--plot[domain=-1.9:1.9,samples=65](\x,{1-cos(57.29578*\x)})--cycle;
+ \fill[Rust!13](1.9,1.32329)--plot[domain=1.9:4.383185,samples=60](\x,{1-cos(57.29578*\x)})--cycle;
+ \draw[->,Muted](-2.7,0)--(7.66,0)node[right]{$\phi$};
+ \draw[Muted,->](0,-.16)--(0,2.55)node[left]{$U$};
+ \draw[Ink,thick]plot[domain=-2.47:7.35,samples=145](\x,{1-cos(57.29578*\x)});
+ \draw[cut](-2.55,1.32329)--(7.45,1.32329)node[right]{$2m$};
+ \draw[wire,<->] (-1.9,1.12)--(1.9,1.12)node[midway,fill=white]{实时间};
+ \draw[hot,<->] (1.9,2.3)--(4.383185,2.3)node[midway,above]{虚时间};
+ \foreach \x/\s in {-1.9/{-\phi_0},1.9/{\phi_0},4.383185/{2\pi-\phi_0}}{
+    \draw[Light](\x,0)--(\x,1.32329);
+    \node[dot]at(\x,1.32329){};\node[below]at(\x,0){$\s$};}
+ \node[below]at(3.14159,0){$\pi$};
+ \node[below]at(6.28318,0){$2\pi$};
+\end{tikzpicture}
+\illust{实时间从左转向点到右转向点走了半个周期。虚时间按图只穿过一个禁阻区间。两段分别给 $2K(m)$ 和 $2K(1-m)$。}
+\end{minipage}\end{center}
+
+这个量可以用另一只真摆来求。将摆的最大偏角改成 $\pi-\phi_0$，参数就变成 $1-m$，取新摆半个周期便是所求。式~\eqref{eq:forbidden-period} 只给一段虚时间。要预言量子隧穿概率，还需要作用量以及两侧波函数的接合，第十六章再来处理。
+
+\section{在一块晶格上数所有的回路}\label{sec:lattice-return}
+
+把上章的二态硬币拿掉。现在每个格点只有一个振幅，与四个最近邻相连。先研究一个给定频率的稳态响应。格点 $j=(j_1,j_2)$，用 $\ket j$ 表示相应的单位向量，令
+\[
+        H\ket j=\ket{j+e_1}+\ket{j-e_1}+\ket{j+e_2}+\ket{j-e_2}.
+\]
+$H$ 是四个平移相加，所以算子范数至多四。若外源只加在原点，空间分布满足 $(z-H)\psi=\ket{0}$，原点读数是
+\[
+             g(z)=\bra0(z-H)^{-1}\ket0 .
+\]
+$z$ 在能带里时需要说明怎样接入外源。先取 $z>4$，逆矩阵可按几何级数展开。
+
+\stephead{一个回路，等价于两串各自平衡的符号}
+$H^n$ 的原点元是从原点出发走 $n$ 步再回来的路径数，每多乘一次 $H$ 就是在最后接一个邻步。将每步位移 $(\Delta x,\Delta y)$ 换成
+\[
+               (\Delta x+\Delta y,\ \Delta x-\Delta y).
+\]
+右、上、下、左四种走法依次成为 $(+,+),(+,-),(-,+),(-,-)$。两个符号可以独立选。要回到原点，两串符号的和都须为零，反过来也充分，因为原坐标是两数的半和、半差。总步数只能是 $2n$，每一串各有 $n$ 个加号。因此
+\begin{equation}\label{eq:square-series}
+             zg(z)=\sum_{n=0}^{\infty}\binom{2n}{n}^{\!2}z^{-2n}
+                 =1+\frac4{z^2}+\frac{36}{z^4}+\frac{400}{z^6}+\cdots .
+\end{equation}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.85cm,y=.85cm,>=stealth]
+ \draw[Light](-1.1,-1.1)grid(2.5,2.45);
+ \foreach \x in {-1,0,1,2}{\foreach \y in {-1,0,1,2}{\fill[Light](\x,\y)circle(1.4pt);}}
+ \draw[wire,->](0,0)--(1,0);\draw[wire,->](1,0)--(1,1);
+ \draw[wire,->](1,1)--(2,1);\draw[wire,->](2,1)--(2,2);
+ \draw[hot,->](2,2)--(0,2);\draw[hot,->](0,2)--(0,0);
+ \node[dot]at(0,0){};\node[below left]at(0,0){$0$};
+ \begin{scope}[shift={(4,.36)}]
+ \foreach \i in {1,...,8}{\node[Muted]at(\i,1.66){$\i$};}
+ \foreach \i in {1,...,4}{\node[Sea]at(\i,.85){$+$};\node[Rust]at(4+\i,.85){$-$};}
+ \foreach \i in {1,3,7,8}{\node[Sea]at(\i,0){$+$};}
+ \foreach \i in {2,4,5,6}{\node[Rust]at(\i,0){$-$};}
+ \draw[Light](.45,1.28)--(8.55,1.28);
+ \draw[Light](.45,-.44)--(8.55,-.44);
+ \node[left]at(.45,.85){$x+y$};\node[left]at(.45,0){$x-y$};
+ \end{scope}
+\end{tikzpicture}
+\illust{右、上、右、上、左、左、下、下。每种回路恰好对应右图那样的两行符号。八步时每行有七十种，合起来有 $4900$ 种。}
+\end{minipage}\end{center}
+
+\stephead{从系数认出单摆}
+对 $0\le m<1$ 展开平方根的倒数。系数递推来自 $(1-x)f'(x)=f(x)/2$ 和 $f(0)=1$，故
+\[
+           (1-x)^{-1/2}=\sum_{n\ge0}\binom{2n}{n}\frac{x^n}{4^n}.
+\]
+代入 $x=m\sin^2u$，各项不超过 $m^n$，可以逐项积分。令 $I_n=\int_0^{\pi/2}\sin^{2n}u\,\dd u$。令其中一个 $\sin u$ 与 $\dd u$ 合在一起，分部积分得 $I_n=(2n-1)(I_{n-1}-I_n)$，故
+\[
+       I_n=\frac{2n-1}{2n}I_{n-1}=\frac{\pi}{2}\binom{2n}{n}4^{-n}.
+\]
+于是
+\begin{equation}\label{eq:three-way}
+       Q(m)=\sum_{n\ge0}\binom{2n}{n}^{\!2}\frac{m^n}{16^n}
+            =z g(z),\qquad z=\frac4{\sqrt m}.
+\end{equation}
+这就是正方格 Green 函数的椭圆积分公式\cite[式 (4)]{Guttmann}。离带边 $z=4$ 越近，长回路的权重越大。它对应摆锤接近最高点时，几乎停在那里不走。

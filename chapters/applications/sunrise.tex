@@ -1,0 +1,105 @@
+\section{三粒子相空间为什么也用得上}\label{sec:sunrise}
+
+上面两次出现的 $Q$ 还可以从一幅费曼图读出。想象给一个系统注入总能量 $w$，测末态出现三个静质量相同的粒子。取一维空间加一维时间，光速和每个粒子的静质量都取一。粒子种类可区分，故不除以 $3!$。质心系的总二动量为 $P=(w,0)$，记 $t=P^2=w^2$，内积取时间分量为正的号差。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+ \draw[wire,->](-1.25,0)--(0,0)node[midway,above]{$P$};
+ \draw[wire](0,0)..controls(1.4,2)and(3,2)..(4.4,0);
+ \draw[wire](0,0)--(4.4,0);
+ \draw[wire](0,0)..controls(1.4,-2)and(3,-2)..(4.4,0);
+ \draw[wire,->](4.4,0)--(5.55,0);
+ \draw[hot,dashed](2.2,-1.92)--(2.2,1.92);
+ \node[Rust,above]at(2.2,1.92){三条线同时在壳};
+ \foreach \y/\n in {1.5/1,0/2,-1.5/3}{\fill[Rust](2.2,\y)circle(2pt);
+ \node[above left,Ink]at(2.2,\y){$p_{\n}$};}
+ \node[dot]at(0,0){};\node[dot]at(4.4,0){};
+ \begin{scope}[shift={(7.2,0)}]
+  \draw[wire,->](-.95,0)--(0,0)node[midway,above]{$P$};
+  \draw[hot,->](0,0)--(1.68,.82)node[midway,above]{$k$};
+  \draw[wire,->](0,0)--(3.28,-1.19)node[right]{$p_3$};
+  \draw[wire,->](1.68,.82)--(3.28,1.64)node[right]{$p_1$};
+  \draw[wire,->](1.68,.82)--(3.28,.19)node[right]{$p_2$};
+  \node[dot]at(0,0){};\node[dot]at(1.68,.82){};
+  \node[Rust]at(1.45,-1.84){$k^2=u$};
+ \end{scope}
+\end{tikzpicture}
+\illust{左为两圈日出图。割过三条内线，指定它们携带正能量、满足质量壳条件。右为同一批末态的分组方式，红线只代表两个粒子的总动量。}
+\end{minipage}\end{center}
+
+\stephead{先分开动力学和能取到的末态}
+在一条线上，一个粒子的能量和空间动量满足 $E_j^2=k_j^2+m_j^2$。本节用 $p_j=(E_j,k_j)$，$E_j$ 取正。选用相空间归一化
+\begin{equation}\label{eq:phase-space}
+ \Phi_N(P^2)=\int (2\pi)^2
+     \delta^{(2)}\Big(P-\sum_jp_j\Big)
+               \prod_{j=1}^N\frac{\dd k_j}{2\pi\,2E_j}.
+\end{equation}
+其中 $\delta^{(2)}$ 是能量和动量的两个 Dirac 函数之积。$1/(2E_j)$ 来自 $\delta(E_j^2-k_j^2-m_j^2)$ 在正根处的导数。保留这样的测度，作 Lorentz 变换不会改值，因为 $\dd E_j\,\dd k_j$ 的变换行列式为一，质量壳和正能条件也保持。对给定质量，它只依赖总动量的平方，因而可以随时到相应的质心系算。
+
+真实反应还要在积分里放入跃迁振幅的模平方，并计入初态的归一化。若振幅对末态近似不变，相空间就给主要的阈值形状。日出图的三线割与这个相空间只差选定的图和测度因子\cite[式 (7.2) 和附录 A]{Sunrise}。完整的图在阈值以下也有实部，第十五章会看到不同之处。
+
+\subsection{两个粒子在一条线上有几个解}
+
+先允许两粒子的质量为 $m_1,m_2$。在总能量 $\sqrt t>m_1+m_2$ 的质心系中，用动量约束消掉 $k_2$，写 $k_1=k=-k_2$。式~\eqref{eq:phase-space} 中 $2\pi$ 的幂全部相消，给
+\[
+              \Phi_2(t)=\int_{\R}\frac{\dd k}{4E_1E_2}
+                               \delta(\sqrt t-E_1-E_2).
+\]
+用 $E_1+E_2=\sqrt t$ 和 $E_1^2-E_2^2=m_1^2-m_2^2$，得 $E_1=(t+m_1^2-m_2^2)/(2\sqrt t)$。于是空间动量有两根 $\pm k_*$，其中
+\[
+      k_*=\frac{\sqrt{\lambda(t,m_1^2,m_2^2)}}{2\sqrt t},\qquad
+      \lambda(x,y,z)=(x-y-z)^2-4yz .
+\]
+约束函数在每个根处的导数绝对值为 $k_*(1/E_1+1/E_2)=k_*\sqrt t/(E_1E_2)$。按 $\delta(f(k))$ 的换元规则，每个根各给 $1/(4k_*\sqrt t)$。所以
+\begin{equation}\label{eq:two-body}
+                    \Phi_2(t;m_1,m_2)=\frac1{\sqrt{\lambda(t,m_1^2,m_2^2)}} .
+\end{equation}
+漏掉一个方向就会差一个二。
+
+\subsection{三体只剩一个可以变化的质量}
+
+把粒子一和二合起来看，$k=p_1+p_2$，记 $u=k^2$。$k$ 在这段里是二动量。二者同速时 $u$ 最小，为四。整个组合与第三个粒子至少要有能量 $\sqrt u+1$，故 $4\le u\le(w-1)^2$。这个区间存在要求 $w\ge3$。固定 $u$ 时，先在总质心系把末态分成质量 $\sqrt u$ 和一的两件，再到前一件的静止系把它分成两个质量一的粒子。这样数会不会引入多余的因子？
+
+在三体积分中插入
+\[
+  1=\int_0^\infty\frac{\dd u}{2\pi}\int
+       \frac{\dd k^1}{2\pi\,2 k^0}(2\pi)^2
+       \delta^{(2)}(k-p_1-p_2),\qquad k^0=\sqrt{u+(k^1)^2}.
+\]
+先对 $k^1$ 积分，再用 $\dd k^0/\dd u=1/(2k^0)$ 做能量的那个积分，所有因子恰好消掉。总动量约束中已可把 $p_1+p_2$ 换成 $k$。于是
+\[
+       \Phi_3(t)=
+       \int_4^{(w-1)^2}\frac{\dd u}{2\pi}
+            \Phi_2(t;\sqrt u,1)\,\Phi_2(u;1,1).
+\]
+记 $a=(w-1)^2,\ b=(w+1)^2$。两个根号中的多项式分别是 $(a-u)(b-u)$ 和 $u(u-4)$。我们得到一条有四个不同分支点的曲线，
+\begin{equation}\label{eq:sunrise-cut}
+           2\pi\Phi_3(t)=
+          \int_4^a\frac{\dd u}{\sqrt{u(u-4)(a-u)(b-u)}} ,
+                    \qquad t>9 .
+\end{equation}
+
+\stephead{四个点怎样变成一个参数}
+令 $c=(a-4)/a$，$u=4/(1-c\sin^2 v)$，把分母简记为 $D_v=1-c\sin^2 v$。$u$ 从四走向 $a$ 对应 $v$ 从零走向 $\pi/2$。逐个因子代入，得到
+\begin{align*}
+ u-4&=4c\sin^2v/D_v,& a-u&=(a-4)\cos^2v/D_v,\\
+ b-u&=(b-4)(1-m\sin^2v)/D_v,&
+ \dd u&=8c\sin v\cos v\,\dd v/D_v^2 ,
+\end{align*}
+其中 $m=b(a-4)/(a(b-4))$。四个分母开根给 $D_v^2$，刚好和微分中的抵消。区间内正弦余弦均非负。剩下的常数是
+\[
+       \frac{8c}{4\sqrt{c(a-4)(b-4)}}=\frac{2}{\sqrt{a(b-4)}} .
+\]
+定义 $D(w)=\sqrt{(w-1)^3(w+3)}=\sqrt{a(b-4)}$，回到开头的表，
+\begin{equation}\label{eq:sunrise-Q}
+        2D(w)\Phi_3(w^2)=Q(m),\qquad
+        m=\frac{(w+1)^3(w-3)}{(w-1)^3(w+3)} .
+\end{equation}
+
+\begin{ex}[阈值刚打开时]
+$w\downarrow3$ 时区间 $[4,a]$ 缩成一点，积分却不趋于零。因 $m\to0$，$Q(m)\to1$，$D(w)\to4\sqrt3$，所以 $\Phi_3\to1/(8\sqrt3)$。在原积分中也能看清。令 $u=4+(a-4)s$，则
+\[
+     \frac{\dd u}{\sqrt{(u-4)(a-u)}}=\frac{\dd s}{\sqrt{s(1-s)}} .
+\]
+区间缩小时两端各有一个开方奇性，合起来正好抵消区间的长度。余下的 $1/\sqrt{u(b-u)}$ 一致趋向 $1/\sqrt{4(16-4)}$，而右边积分为 $\pi$。若改成三维空间，角向积分和径向测度都会改变，这个有限的右极限不能直接搬过去。
+\end{ex}
