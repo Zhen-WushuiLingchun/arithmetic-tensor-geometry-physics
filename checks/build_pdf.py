@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"book": "book.tex", "blueprint": "plan/blueprint.tex", "studies": "studies.tex"}
 BAD = ("Overfull", "Missing character", "There were undefined references",
        "There were undefined citations", "There were multiply-defined labels",
-       "Label(s) may have changed", "Font shape ", "destination with the same identifier",
+       "Label(s) may have changed", "LaTeX Font Warning:", "destination with the same identifier",
        "Token not allowed in a PDF string", "Rerun to get", "LaTeX Error:")
 
 def build(job, publish=True):

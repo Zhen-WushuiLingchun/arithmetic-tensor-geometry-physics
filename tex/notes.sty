@@ -145,3 +145,38 @@
 \noindent\begin{minipage}{.94\textwidth}\sffamily\color{Muted}#3\end{minipage}
 \vspace{3mm}
 \end{titlepage}\hypersetup{pageanchor=true}}
+
+% A recurrent pair of columns. Each is an ordinary reading paragraph.
+\newcommand{\exampleguide}[6]{\par\smallskip\noindent
+\begin{minipage}{\linewidth}\small
+  {\color{Sea}\hrule height .7pt}\vspace{4pt}
+  \begin{minipage}[t]{.475\linewidth}\raggedright
+    \lead{对象}#1\par\lead{操作}#2\par\lead{检验量}#3
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.485\linewidth}\raggedright
+    \lead{工具}#4\par\lead{已知}#5\par\lead{本章}#6
+  \end{minipage}
+  \par\vspace{4pt}{\color{Light}\hrule height .6pt}
+\end{minipage}\par\medskip}
+\newcommand{\CZ}{\overline{\Q}}
+\newcommand{\tprod}{\boxtimes}
+\newcommand{\mmt}{\langle 2,2,2\rangle}
+\newcommand{\spc}{\mathfrak X}
+\newcommand{\unitT}[1]{\langle #1\rangle}
+\newcommand{\fro}{\mathrm F}
+\newcommand{\distZ}[1]{\left\|#1\right\|_{\R/\Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wire}[2]{E_{#1}(#2)}
+\newcommand{\OH}{\mathcal H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sgn}{\operatorname{sgn}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Crefeq}[1]{式~\eqref{#1}}
+\newcommand{\Btag}[1]{\textcolor{Rust}{\sffamily\bfseries #1}}
+\newcommand{\tighttable}[1]{\begin{center}\small\setlength{\tabcolsep}{4pt}#1\end{center}}
+\newcommand{\readingnote}[1]{\par\smallskip\noindent{\color{Muted}\small #1\par}\smallskip}
+\newcommand{\stephead}[1]{\par\medskip\noindent{\color{Ink}\sffamily\bfseries #1}\quad\ignorespaces}
