@@ -6,3 +6,6 @@ public import ATGNotes.ThreeTables
 public import ATGNotes.ChapterOne
 public import ATGNotes.Exterior
 public import ATGNotes.Geometry
+public import ATGNotes.Cycle
+public import ATGNotes.Pairing
+public import ATGNotes.Frontier
