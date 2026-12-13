@@ -1,0 +1,13 @@
+{
+  "files": {
+    "SKILL.md": "8766f8cba254d3c5258d58945aea5645cfee4db61a994bc39039232c8af27e8d",
+    "references/discovery.md": "426d9a174447daa53a05a2b6080463d88860037dd9f5aafc031b3d390ebaeb84",
+    "references/formalgen.md": "4d00425f0da02e8e4b5497b4a358c3ff6e0a4cfc100539ee8d9b46f33b147953",
+    "references/manuscript.md": "8280f03c60ea4e4223c084bba426076b94213a3ad95417faa891dcec5c7b4f22",
+    "references/subagents.md": "46df7144466915cde96ad73b29bca1f672f2135292d1a48e9bcf4abfc8dbabd6",
+    "references/supervision.md": "c54f2f9ad72fdf32b254d0aae69fbc014817b446cbacd012288fae88b0ae9202",
+    "references/verification.md": "4a616a2cc66d1fc185282aa3c912989db13c86a957ccc521f77c9f043eda9306",
+    "scripts/formalgen_screen.py": "7de4cde53178ee5492fe8955c85ca9fc26b6f8ce8fb8663ccdf27d2d88c0d3b4"
+  },
+  "source": "F:/学习和研究/research-workflow-kit"
+}
