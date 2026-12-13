@@ -12,3 +12,9 @@ public import ATGNotes.Frontier
 public import ATGNotes.LocalPlaces
 public import ATGNotes.Renyi
 public import ATGNotes.Periods
+public import ATGNotes.Swap
+public import ATGNotes.Relay
+public import ATGNotes.Stairs
+public import ATGNotes.Activation
+public import ATGNotes.Shell
+public import ATGNotes.Reward

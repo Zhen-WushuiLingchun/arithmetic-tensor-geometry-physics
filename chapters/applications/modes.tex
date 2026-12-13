@@ -1,0 +1,123 @@
+\section{两格占据表和两根单位线}
+
+一束粒子从左边进入装置。第一片薄膜能加一个粒子，第二片能取走一个。把两片换个次序，输出会有什么不同？对同一种费米子，刚才还空着的一格允许先加后取，满着的那格只允许先取后加。在这两种次序取和以后，原来那格空着还是满着，已经不影响结果。
+
+这句话里有一点理想化。用 $c_i$ 和 $a_i$ 分别表示第 $i$ 格的创造和湮灭。单独一个这样的矩阵可以把非零向量送到零，描述的是给定跃迁的振幅。若要做真正的相干实验，还需有粒子来源、吸收体和相位参考。以下把矩阵元当作计算对象。不会假定可以凭空改变总费米子奇偶性。
+
+\subsection{从四个基向量起步}
+
+用 $\ket{\varnothing},\ket0,\ket1,\ket{01}$ 表示空、占据第零格、占据第一格、两格都满。这里 $\ket0$ 是单粒子态。约定小标号在左。第一编第二章的 $L_i,D_i$ 在这里改写成 $c_i,a_i$。每次越过一个比它小的已占格，乘一个负号。
+\[
+\begin{array}{c|rrrr}
+          &\ket{\varnothing}&\ket0&\ket1&\ket{01}\\ \hline
+ c_0 &\ket0&0&\ket{01}&0\\
+ c_1 &\ket1&-\ket{01}&0&0\\
+ a_0 &0&\ket{\varnothing}&0&\ket1\\
+ a_1 &0&0&\ket{\varnothing}&-\ket0
+\end{array}
+\]
+例如先在 $\ket0$ 上加 $1$ 再取 $0$，得到 $-\ket1$。倒过来，先取 $0$ 再加 $1$，得到 $\ket1$。不论再加多少格，这两种次序中，恰有一次交换改变相对符号。若 $i=j$，能做的那一种次序中两次越过相同数目的粒子，符号相乘为正。因此
+\begin{equation}\label{eq:car-modes}
+             a_i c_j+c_j a_i=\delta_{ij} I .
+\end{equation}
+两个创造或两个湮灭交换时也差一个负号。同格的两个创造或两个湮灭一同作用，结果为零。
+
+把输入态记为 $\beta$，输出态记为 $\alpha$。在式~\eqref{eq:car-modes} 两边取矩阵元，
+\begin{equation}\label{eq:small-cross}
+ \delta_{ij}\delta_{\alpha\beta}=
+ \sum_\gamma (a_i)_{\alpha\gamma}(c_j)_{\gamma\beta}
+ +\sum_\gamma (c_j)_{\alpha\gamma}(a_i)_{\gamma\beta}.
+\end{equation}
+左端第一根线传模式号，第二根线传入射态。右端第一项把 $i,\alpha$ 放在一起，第二项把 $i,\beta$ 放在一起。这正好是第六章两种不同的割。中间标号 $\gamma$ 现在有了物理含义。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=.89cm,>=stealth]
+ \foreach \x in {0,6.35}{
+ \begin{scope}[xshift=\x cm]
+ \draw[->,Muted](0,-.35)--(0,2.43)node[above]{\small 能量};
+ \foreach \y/\h in {0/{E-\omega},1/{E},2/{E+\omega}}{
+  \draw[Light](.08,\y)--(5.14,\y);
+  \node[anchor=west,Muted]at(.15,\y+.23){\small $\h$};}
+ \node[dot]at(1.64,1){};\node[dot]at(4.70,1){};
+ \node[below]at(1.64,1){$\beta$};\node[below]at(4.70,1){$\alpha$};
+ \ifdim\x pt<1pt
+  \draw[wire,->](1.64,1)--(3.17,2)node[midway,above left,fill=white,inner sep=1pt]{$c_j$};
+  \draw[hot,->](3.17,2)--(4.70,1)node[midway,above right,fill=white,inner sep=1pt]{$a_i$};
+  \node[dot]at(3.17,2){};\node[above]at(3.17,2){$\gamma$};
+ \else
+  \draw[hot,->](1.64,1)--(3.17,0)node[midway,above right,fill=white,inner sep=1pt]{$a_i$};
+  \draw[wire,->](3.17,0)--(4.70,1)node[midway,above left,fill=white,inner sep=1pt]{$c_j$};
+  \node[dot]at(3.17,0){};\node[below]at(3.17,0){$\gamma$};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\illust{同格跃迁 $i=j$，能量为 $\omega$。图中画出了两种可能的路径。对一个确定的占据基态，恰有一条路径被泡利原理挡住。}
+\end{minipage}\end{center}
+
+\lead{还差在哪里}
+只用单个模式，第一根线要有 $2^n$ 个标号就得准备 $2^n$ 格。想把第一根线也换成占据表，最直接的念头是连用几个创造和几个湮灭。可是一挪次序就会出来许多额外的项。拿 $\ket0$ 作输入，$a_1a_0c_0c_1$ 和 $c_0c_1a_1a_0$ 都给零，换次序已经留不下单位阵。要找一种相消办法，专门拿走多余的项。这是整套构造中最花心思的一步\cite{ETG,Kirill}。
+
+\subsection{为什么给每格半个单位的零点}
+
+给模式 $r=0,1,\ldots$ 指定能量 $r+1/2$。占据基向量和真空的能量是
+\[
+ h(I)=\sum_{r\in I}(r+\tfrac12),\qquad h(\varnothing)=0 .
+\]
+这里的半单位属于每个被占据的模式，真空没有把无穷多个半单位加起来。这样的等间隔正半整数在反周期边界条件下会出现。设一维圆的周长为 $2\pi$，波函数绕一周变号，平面波要求 $e^{2\pi\ii k}=-1$，即 $k\in\Z+1/2$。取线性色散的一支和适当单位，便有上面的正频率表。下面仅使用这张表及费米代数。
+
+把所有矩阵暂时写在一个式子里
+\[
+       \psi(z)=\sum_{r\ge0}(c_r z^r+a_r z^{-r-1}).
+\]
+$z$ 是记录幂次的符号，$[z^b]$ 表示只取 $z^b$ 的系数。$b=r$ 时该项把能量提高 $r+1/2$。$b=-r-1$ 时把能量降低 $r+1/2$。不论哪一种，能量增量都是 $b+1/2$。现在可以用同一个整数 $b$ 来管两种过程。
+
+\stephead{用导数造出不同的字母}
+对 $i\ge0$，定义除以阶乘的导数
+\[
+ \partial_z^{(i)}z^b=\binom bi z^{b-i},
+ \qquad \binom bi=\frac{b(b-1)\cdots(b-i+1)}{i!}.
+\]
+$i=0$ 取一。$b=-r-1$ 时，分子的各项提出负号便给
+$\binom{-r-1}{i}=(-1)^i\binom{r+i}{i}$。所以连负幂也只出现整数系数。记 $\psi_i=\partial_z^{(i)}\psi$，特别是 $\psi_0=\psi$。第 $i$ 个导数把指数减少 $i$，并不改变它所乘的矩阵，故 $[z^b]\psi_i$ 的能量增量是 $b+i+1/2$。
+
+\stephead{先说明冒号}
+给一个有限的非空集合 $I=\{i_1<\cdots<i_m\}$，定义
+\[
+          Y_I(z)={:}\psi_{i_1}(z)\cdots\psi_{i_m}(z){:}.
+\]
+先展开，再把所有创造移到左边，湮灭排在右边，同类之间保留原次序。每交换一对给负号。这个约定叫作\term{正规序}。在冒号内部只用置换符号，例如 \({:}a_rc_t{:}=-c_ta_r\)。真正计算乘积 $a_rc_t$ 时还要加上 $\delta_{rt}I$。两者的差正是后面留下来的数。各个因子的能量增量能相加，得到
+\begin{equation}\label{eq:energy-rule}
+       [z^b]Y_I\quad\text{只把能量 $E$ 的态送进能量 $E+b+h(I)$ 的一层。}
+\end{equation}
+
+\subsection{一次把两种次序都算完}
+
+先不讲一般规则。取 $I=\{0,1\}$，$Y=Y_I={:}\psi\partial\psi{:}$，$h(I)=2$。两个创造项合并时，$c_rc_t$ 和 $c_tc_r$ 相反，分别带系数 $t$ 和 $r$。两个湮灭项同样合并。一个创造、一个湮灭时，后一个因素若是湮灭，系数为 $-t-1$，若是创造则移到左边给 $-r$。因此
+\begin{align*}
+ Y(z)={}&\sum_{r<t}(t-r)c_rc_t z^{r+t-1}
+       -\sum_{r<t}(t-r)a_ra_t z^{-r-t-3}\\
+       &-\sum_{r,t\ge0}(r+t+1)c_ra_t z^{r-t-2}.
+\end{align*}
+写 $Y[d]=[z^{d-2}]Y(z)$，方括号中的数是能量增量。上式各项取转置，$c_r^{\mathsf T}=a_r$，两项次序倒过来，再用反对易式，就有 $Y[d]^{\mathsf T}=Y[-d]$。例如 $c_rc_t$ 的转置是 $a_ta_r=-a_ra_t$，正好带第二项的负号。
+
+以 $\ket{01}$ 为输入。只要算下面五个增量。
+\[
+\begin{array}{c|c|r}
+ d&Y[d]\ket{01}&N_d=\|Y[d]\ket{01}\|^2\\ \hline
+  2&3\ket{12}-5\ket{03}&34\\
+  1&-4\ket{02}&16\\
+  0&-4\ket{01}&16\\
+ -1&0&0\\
+ -2&\ket{\varnothing}&1
+\end{array}
+\]
+表中 $\ket{12}$ 来自 $-3c_2a_0\ket{01}$，$\ket{03}$ 来自 $-5c_3a_1\ket{01}$。能量不变时两格各贡献 $-1,-3$。降一级时，想把第一号粒子放到第零格，可是那里已有粒子。降两级只能取走两粒，$-a_0a_1\ket{01}=\ket{\varnothing}$。升一级只能把 $1$ 换成 $2$。至此整张表只用了四个模式。
+
+现在取 $(z-w)^3(Y(z)Y(w)-Y(w)Y(z))$ 的 $z^{-1}w^0$ 项，仍看从 $\ket{01}$ 回到它自己的振幅。乘子里 $z^{3-j}w^j$ 的系数依次为 $1,-3,3,-1$。第一种次序先取 $[w^{-j}]Y(w)$，增量 $2-j$。另一种先取 $[z^{-4+j}]Y(z)$，增量 $j-2$。第二步将增量取反，回来的振幅就是表中模方。故两项各给
+\[
+ \begin{aligned}
+ N_2-3N_1+3N_0-N_{-1}&=34,\\
+ N_{-2}-3N_{-1}+3N_0-N_1&=33 .
+ \end{aligned}
+\]
+相减为一。如果在第一步后把中间能量未知的项丢掉，或只保留最大的那一项，这个一就没有了。为什么要乘三次方，为什么换成别的入射态还可用同一个乘子？现在来证明。

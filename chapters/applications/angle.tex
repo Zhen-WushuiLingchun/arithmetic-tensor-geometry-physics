@@ -1,0 +1,154 @@
+\section{把正方形拉成矩形}\label{sec:tilt}
+
+现在把目标换成 $d_1,d_2$ 个标号。设
+\[
+ X=X_++X_-\ne0,\qquad
+ \rank_{AB|CD}X_+\le R_+,\quad \rank_{AD|CB}X_-\le R_-.
+\]
+$R_+,R_-$ 是正整数。允许某项为零。$+$ 和 $-$ 只标分组，和号是普通相加，两项中的复振幅可以很大，也可以几乎互相抵消。目标仍为
+\[
+   Y_{abcd}=\delta_{ac}\delta_{bd},\qquad
+   F=\frac{|\ip YX|^2}{d_1d_2\|X\|^2}.
+\]
+取 $d_1,d_2\ge2$，这样四站都持有非平凡的指标。先只记四个实数
+\[
+ \tau=\log_2d_1,\qquad \upsilon=\log_2d_2,\qquad
+ \sigma_+=\log_2R_+,\qquad\sigma_-=\log_2R_- .
+\]
+它们分别量两根线携带的标号和两台中继能提供的标号。这里允许以非整数比特表示一个正整数维数的对数。
+
+\subsection{为什么两个秩加起来也不够用}
+
+设拿到 $X_-$ 的人只肯告诉我们它按第二种方式展平时秩为一。式~\eqref{eq:swap-residual} 表明，当两根线等长，第一道割对它仍能读到满秩。若改问 $X_+$，交换两个分组会遇到同样的事。另一个想法是用
+\[
+ |\ip YX|\le|\ip Y{X_+}|+|\ip Y{X_-}|.
+\]
+右边能分别估计，但估计各带 $\|X_+\|$ 或 $\|X_-\|$。保真度的分母只有 $\|X_++X_-\|^2$，两项相消时，拆开的估计可以任意差。
+
+需要一个\emph{在两种分组之间不换读法}的量。我们只用第一编第二、三章里的以下三条规则。把外端放在平面上的一个有限集合 $\mathcal S$，令 $\Delta$ 是它的凸包半周长。
+\begin{enumerate}
+\item 在每套相容的欧氏谱系统 $H$ 中，一条 $d$ 值线给 $|x-y|\log_2 d$。相互独立的线可以相加，站点内部的线性缩并不会增加读数。添加或删去最后只剩一维的站点不影响价格。
+\item 若各张表的外端相同，则
+\[
+  2^{H(X_++X_-)/\Delta}
+   \le 2^{H(X_+)/\Delta}+2^{H(X_-)/\Delta}.
+\]
+因为先把两支放进互相正交的两块，再把每个站点的两块映到同一输出空间，就得到普通和。零表在这条不等式中贡献零。
+\item 当 $Y$ 是独立共享标签的积，记 $w(Y)$ 为第一条给它的价格。若 $F>0$，则
+\begin{equation}\label{eq:relay-corr}
+      F\le 2^{(\sup_H H(X)-w(Y))/\Delta}.
+\end{equation}
+\end{enumerate}
+第一条中平面系统的存在用到欧氏谱定理\cite{ETG}。最后一条是相关界\cite[定理 8.3]{ATG}。它允许任意复数分量，却对目标的结构有要求。把 $Y$ 改成一个随意的四体态，就需要重新论证。稳定子秩问题里也有把近似度转成两条交叉线的做法\cite{Labib}。
+
+\subsection{改变辅助平面，实验不用动}
+
+选单位向量 $e,f$，夹角的余弦 $c=e\cdot f$ 先放着不定，取 $-1<c<1$。把外端按下表摆放。
+\[
+\begin{array}{c|cccc}
+ \text{站名}& A&B&C&D\\ \hline
+ \text{位置}&e&f&-e&-f\\
+ \text{标号数}&d_1&d_2&d_1&d_2
+\end{array}
+\]
+四点围成矩形。两条对角线都是直径，长度二。相邻两边的向量 $e-f$ 与 $e+f$ 点积为零，长度为 $\sqrt{2-2c}$ 和 $\sqrt{2+2c}$，故
+\begin{equation}\label{eq:relay-delta}
+      w(Y)=2(\tau+\upsilon),\qquad
+      \Delta=\sqrt{2-2c}+\sqrt{2+2c}.
+\end{equation}
+只改 $c$，不动目标的价格，却可改变两支各自要付的价。把四个光子拿到别处去并非这里的操作。给同一份数据画不同的矩形，是在选择用来证明不等式的坐标。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+ \foreach \x/\mode in {0/0,4.55/1,9.1/2}{
+  \begin{scope}[xshift=\x cm]
+  \coordinate(A)at(1.67,.94);\coordinate(B)at(1.67,-.94);
+  \coordinate(C)at(-1.67,-.94);\coordinate(D)at(-1.67,.94);
+  \draw[Light] (A)--(B)--(C)--(D)--cycle;
+  \ifnum\mode=0
+    \draw[wire](C)--(A);\draw[white,line width=5pt](D)--(B);\draw[hot](D)--(B);
+    \draw[->,Ink](0,0)--(.94,.53)node[above]{$e$};
+    \draw[->,Ink](0,0)--(.94,-.53)node[below]{$f$};
+    \node at(0,-1.59){两根对角线};
+  \else
+    \ifnum\mode=1
+     \coordinate(P)at(.74,.12);\coordinate(Q)at(-.74,-.12);
+     \draw[wire](A)--(P)--(B) (C)--(Q)--(D);
+     \node[above left]at (P){$p_+$};
+     \node at(0,-1.59){$AB|CD$};
+    \else
+     \coordinate(P)at(.25,.54);\coordinate(Q)at(-.25,-.54);
+     \draw[wire](A)--(P)--(D) (C)--(Q)--(B);
+     \node[above]at (P){$p_-$};
+     \node at(0,-1.59){$AD|CB$};
+    \fi
+    \draw[hot](P)--(Q);\node[dot]at(P){};\node[dot]at(Q){};
+  \fi
+  \foreach \pt in {A,B,C,D}{\node[person]at(\pt){\pt};}
+  \end{scope}}
+\end{tikzpicture}
+\illust{从同一个中心量 $p_+$ 和 $p_-$。另一头的中继各放在相反向量处。红色短段按该支的中继标号数计价。}
+\end{minipage}\end{center}
+
+先看正号一支。在 $p$ 处用一张三指标表把来自 $A,B$ 的两条线和中继标号缩在一起，在 $-p$ 处与 $C,D$ 也这样做。两张表的分量只需取自一组秩分解
+\[
+ (X_+)_{abcd}=\sum_{j=1}^{R_+} P_{ab,j}Q_{j,cd}.
+\]
+每个端点给一条线，两处中继之间还有一条，逐条相加，
+\[
+ H(X_+)\le 2\big(\tau|e-p|+\upsilon|f-p|+\sigma_+|p|\big).
+\]
+负号一支改用 $A,D$ 接到 $p$，所以把 $f$ 改成 $-f$，$\sigma_+$ 改成 $\sigma_-$。两次放中继的位置可以不同。为了只算一遍，暂时把 $f$ 或 $-f$ 写成 $g$，把相应的容量写成 $\sigma$。
+
+\subsection{往哪个方向挪一步}
+
+定义
+\[
+  \Phi(p)=\tau|e-p|+\upsilon|g-p|+\sigma|p|,\quad
+  w=\tau e+\upsilon g,\quad \kappa=|w|.
+\]
+中继全在原点时，两条外线的代价恰好为 $\tau+\upsilon$，这给不出任何节省。若改放在 $p$，由投影不长于原来的向量，
+\[
+ |e-p|\ge e\cdot(e-p)=1-e\cdot p .
+\]
+对 $g$ 作同样估计，相加得
+\[
+ \Phi(p)\ge \tau+\upsilon-w\cdot p+\sigma|p|
+          \ge \tau+\upsilon+(\sigma-\kappa)|p|.
+\]
+所以 $\kappa\le\sigma$ 时无论朝哪边挪都不能省钱。反过来，若 $\kappa>\sigma$，沿 $z=w/\kappa$ 把中继移开距离 $s$。用
+\[
+        |e-sz|\le 1-s\,e\cdot z+\tfrac12s^2 .
+\]
+这一行来自 $\sqrt{1+x}\le1+x/2$，因右端非负，平方以后多出的恰是 $x^2/4$。这里 $x=s^2-2s\,e\cdot z\ge-1$。另一条外线照算，得到
+\[
+ \Phi(sz)\le \tau+\upsilon
+          -s(\kappa-\sigma)+\tfrac12(\tau+\upsilon)s^2.
+\]
+后两项配方。取 $s=(\kappa-\sigma)/(\tau+\upsilon)$，就至少省下 $(\kappa-\sigma)^2/[2(\tau+\upsilon)]$。相反一侧的中继也省一份。
+
+\begin{prop}[有限维的重叠界，使用式~\eqref{eq:relay-corr}]\label{prop:rectangular}
+令 $\kappa_\pm=\sqrt{\tau^2+\upsilon^2\pm 2\tau\upsilon c}$。若两个 $\kappa_\pm$ 都严格大于相应的 $\sigma_\pm$，记
+\[
+      G_\pm=\frac{(\kappa_\pm-\sigma_\pm)^2}{\tau+\upsilon}.
+\]
+则
+\begin{equation}\label{eq:relay-bound}
+ F\le 2^{-G_+/\Delta}+2^{-G_-/\Delta}
+   \le 2^{\,1-\min(G_+,G_-)/\Delta}.
+\end{equation}
+\end{prop}
+\begin{proof}
+先在同一幅矩形上分别放置
+\[
+ p_\pm=\frac{\kappa_\pm-\sigma_\pm}{\tau+\upsilon}
+                     \frac{\tau e\pm\upsilon f}{\kappa_\pm}.
+\]
+刚才的估计给 $H(X_\pm)\le w(Y)-G_\pm$。这对每一套 $H$ 同时成立，故对每一套 $H$ 先在第二条规则中代入，再除以 $2^{w(Y)/\Delta}$，得到
+\[
+ 2^{(H(X)-w(Y))/\Delta}\le 2^{-G_+/\Delta}+2^{-G_-/\Delta}.
+\]
+右边已与 $H$ 无关。对左边取上确界，用第三条规则，便得到第一道界。把两项都换成较大者即得第二道界。$F=0$ 时直接成立。
+\end{proof}
+
+这里没有让两支各选一套最合适的价格。中继的位置允许分开选，是因为最后读表时它们只剩空闲指标。四个外端在两幅图中必须完全一样，普通和的价格规则才能起作用。

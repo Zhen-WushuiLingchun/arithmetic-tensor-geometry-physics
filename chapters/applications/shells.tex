@@ -1,0 +1,154 @@
+\section{从中间能量读出两道秩}\label{sec:countvia}
+
+\subsection{让一次序多走几级，另一次序少走几级}
+
+写 $D(U)=\#\{I:h(I)\le U\}$，$U<0$ 时为零。先用 $0<h,h'\le H$ 的场作第一根线的标号。起点 $\beta$ 和终点 $\alpha$ 则可取能量不超过 $E$ 的任意占据态。固定 $m,h,h'$，从式~\eqref{eq:wick-delta} 取
+\[
+                  [z^{-s-1}w^s],\qquad s\in\Z .
+\]
+右端对每个 $s$ 都给同一个 $C_{IJ}\delta_{\alpha\beta}$。这是我们可以自由调整两道秩的原因。左端取乘子中第 $j$ 项
+$(-1)^j\binom Lj z^{L-j} w^j$，尚需从两个场中取出的幂次就是
+\[
+             b_z=-s-h-h'+j,\qquad b_w=s-j .
+\]
+由式~\eqref{eq:energy-rule}，第一种次序和第二种次序中，先作用的场各把能量改成
+\begin{equation}\label{eq:via-energy}
+ \begin{array}{c|c|c}
+  \text{先取出的系数}& \gamma\text{ 的能量}&\text{上界}\\ \hline
+   [w^{s-j}]Y_J(w)& h(\beta)+h'+s-j&E+H+s\\
+   {}[z^{-s-h-h'+j}]Y_I(z)&h(\beta)-h'-s+j&E+H-s
+ \end{array}
+\end{equation}
+第一行用 $j\ge0$，第二行用 $j\le h+h'-1$，其实后者还可少一。第二步的能量增量恰好相反。若 $h(\alpha)\ne h(\beta)$，整个乘积的相应矩阵元为零。
+
+为了看清是矩阵秩，设 $A_{I,j}=[z^{b_z}]Y_I(z)$，$B_{J,j}=[w^{b_w}]Y_J(w)$，$u_j=(-1)^j\binom Lj$。第一种次序给
+\[
+ \sum_{j,\gamma}
+ \underbrace{u_j (A_{I,j})_{\alpha\gamma}}_{\text{只看 }I,\alpha}
+ \ \underbrace{(B_{J,j})_{\gamma\beta}}_{\text{只看 }J,\beta} .
+\]
+第二种次序换成 $u_j(B_{J,j})_{\alpha\gamma}$ 与 $(A_{I,j})_{\gamma\beta}$，再乘 $-(-1)^{m^2}$。这就是式~\eqref{eq:small-cross} 的大字母版本。按各自的割，至多要 $(L+1)D(E+H\pm s)$ 个秩标号。
+
+把这个块以外的位置补零，再对 $m,h,h'$ 相加。由于 $m\le 2H$，两种能量各只有至多 $\lfloor 2H\rfloor$ 种，$L+1\le2H$，用 $(2H+1)^4$ 作所有这些因子的共同上界就够了。最后在 $I$ 一侧用 $C^{-1}$，每道割上都只是行或列的线性变换，不会增加秩。于是得到
+
+\begin{prop}[整数交叉的一个有限界]\label{prop:integral-cross}
+取 $H,E\ge1$，可以把维数为 $D(H)-1$ 与 $D(E)$ 的两根交叉单位线精确地分成两项。对每个整数 $s$，两项按各自分组的秩上界为
+\begin{equation}\label{eq:fermi-bound}
+              R_\pm\le(2H+1)^4D(E+H\pm s).
+\end{equation}
+连秩分解的因子也可取整数。第一根线少一个标号，是因为造场时没有用空集。
+\end{prop}
+
+\subsection{固定进出能量能再省多少}
+
+举一个数值例子。设两根线各传 $64$ 比特，想用刚才的办法。$(2H+1)^4$ 虽然在取指数时无关紧要，在固定尺寸时却不能略去。一个改进是只选同一层的标号\cite{Pokutta}。记 $p(H)=\#\{I:h(I)=H\}$，以下 $H>0,E\ge0$ 均为整数。仍取任意整数 $s$。我们逐步说明为什么能把两道上界分别降至
+\begin{equation}\label{eq:exact-shell}
+       D(E+H+s),\qquad D(E+H-s)
+       \quad\text{而两根线的维数取 }p(H),p(E).
+\end{equation}
+
+\stephead{只在一侧先固定}
+取 $J$ 的能量严格为 $H$，而 $I$ 取所有能量为 $1,\ldots,H$ 的集合。它们的大小都是偶数。若两集合大小不同，它们至少差二。一部分不能配对的场至少带走一个单位的能量。于是引理~\ref{lem:highest-pole} 的消去仍然成立，右端为零。两种顺序之间的符号也是统一的减号。
+
+现在 $h'=H$ 固定，$h$ 随 $I$ 变化。虽然 $L$ 也变了，但 $u_j$ 和 $b_z$ 对固定的 $j,s$ 只依赖于 $I$，全部放在 $I$ 一侧即可。$b_w$ 对 $I$ 没有依赖。超过该行 $L$ 的 $j$ 补零。这样就不用再给 $h,m$ 各留一个秩坐标。
+
+\stephead{把中间态本身当作标号}
+限制 $h(\alpha)=h(\beta)=E$。表~\eqref{eq:via-energy} 中，给定中间态 $\gamma$ 后，第一行只允许 $j=E+H+s-h(\gamma)$，第二行只允许 $j=h(\gamma)-E+H+s$。对每个 $\gamma$ 和每种次序，左右因子都可直接取这个 $j$。所以整个和按 $\gamma$ 标号就够了。
+
+\stephead{再在另一侧固定}
+$C$ 在所有非空整数能层 $1,\ldots,H$ 上仍有整数逆，因为每个偶数大小的块都保留了完整的下三角消元过程。刚才得到的是这张 $C$ 的若干完整列。先左乘整张逆，得到单位阵的相应列，最后才把行也选到能量 $H$。式~\eqref{eq:exact-shell} 得证。若一开始把两边都删到 $H$，前一节的 $-5$ 就会出现。
+
+\lead{复算 $64$ 比特}
+把能量加倍，选模式 $i$ 就在总数上加奇数 $2i+1$。从 $b_0=1$，其余 $b_j=0$ 开始。每来一个正奇数 $q$，从最高截止\emph{倒着}更新 $b_j\leftarrow b_j+b_{j-q}$，$j$ 直到 $q$ 为止。前一项对应不选，后一项对应选。倒着走保证后者尚未被本轮更新，所以不会把同一个模式选两次。最后 $p(H)=b_{2H}$，$D(H)=\sum_{j\le2H}b_j$。算得
+\[
+  \begin{array}{c|r|r|c}
+    H&p(H)&D(H)&\log_2 D(H)/\sqrt H\\ \hline
+    2&1&4&1.414\\
+    4&2&9&1.585\\
+    8&5&33&1.783\\
+    16&23&224&1.952\\
+    64&11\,564&217\,054&2.216\\
+    256&8\,304\,924\,928&302\,382\,627\,362&2.384
+  \end{array}
+\]
+第一个使 $p(H)\ge 2^{64}$ 的整数是 $803$。取 $H=E=803$，$s=0$，各留前 $2^{64}$ 个标号，每道秩至多 $D(1606)$，其对数约 $100.459$ 比特。若把 $2^{64}$ 对标号直接合并，单路要 $128$ 比特。这里比较的是两张分解表的秩和单路的秩，生成表的时间、储存整数的位数以及通过率都要另算。
+
+\section{为什么是平方相加}\label{sec:fermi-entropy}
+
+选择有限模式可以逐一数出 $D(H)$，但还看不清两根线不等长时应怎样分配。我们要证明
+\begin{equation}\label{eq:fermi-entropy}
+    \log_2D(H)\sim c\sqrt H,\qquad
+    c=\frac{2\sqrt A}{\ln2},\qquad
+    A=\int_0^\infty\ln(1+e^{-x})\,\dd x .
+\end{equation}
+这里 $f\sim g$ 表示比值趋于一。上式左边是允许的全部微观态数的对数。要把它算出来，先让能量有一点涨落，最后再把它压回规定的窗口。
+
+\subsection{引入一次可以控制的涨落}
+
+给温度参数 $\lambda>0$，按 $e^{-\lambda h(I)}$ 给占据表加权，归一化分母为
+\[
+       \mathcal Z(\lambda)=\sum_Ie^{-\lambda h(I)}
+       =\prod_{r\ge0}(1+e^{-\lambda(r+1/2)}).
+\]
+因为每一格只有空和满两种可能，在有限格上乘开就得这个等号。无穷多个格时，对数和被几何级数 $\sum_r e^{-\lambda(r+1/2)}$ 控制，有限乘积取极限仍成立。给定这组权，格子是否被占据互相独立。令 $X_r\in\{0,1\}$ 表示第 $r$ 格占据数，$\omega_r=r+1/2$，则
+\[
+       p_r=\Pr(X_r=1)=\frac{1}{e^{\lambda\omega_r}+1},
+       \qquad U=\sum_r\omega_rX_r .
+\]
+这是没有另加粒子数约束的自由费米统计。$U$ 的期望有限，因而几乎必然只有有限个格子被占据。
+
+\stephead{三个尺度}
+令 $x_r=\lambda(r+1/2)$，它们是宽度为 $\lambda$ 的各小区间中点。由独立性，
+\begin{align*}
+ \lambda\ln\mathcal Z
+     &=\sum_r\lambda\ln(1+e^{-x_r})\longrightarrow A,\\
+ \lambda^2\EE U
+     &=\sum_r\lambda\,\frac{x_r}{e^{x_r}+1}
+                  \longrightarrow\int_0^\infty\frac{x\,\dd x}{e^x+1}=A,\\
+ \lambda^3\operatorname{Var}U
+     &=\sum_r\lambda x_r^2p_r(1-p_r)
+             \le\sum_r\lambda x_r^2e^{-x_r}=O(1) .
+\end{align*}
+极限取 $\lambda\downarrow0$。前两行积分相等，是对 $A$ 作分部积分，边界项 $x\ln(1+e^{-x})$ 在两端都为零。三个和在有限区间是中点求积。为保证远处也能取极限，取常数 $C$ 使 $(1+x+x^2)e^{-x}\le Ce^{-x/2}$，则 $x_r>B$ 的尾和至多
+$C\lambda e^{-B/2}/(1-e^{-\lambda/2})$。当 $0<\lambda\le1$ 时，分母至少为 $\lambda/4$，所以尾部可以一致地做小。
+
+特别地，平均能量按 $\lambda^{-2}$ 增加，而标准差至多按 $\lambda^{-3/2}$ 增加。把涨落除以平均能量，得到的比值趋于零。这个相对尺度使我们有把握回到一张硬性的能量上限表。
+
+\subsection{把热权换回态数}
+
+对任何 $\lambda>0$，能量不超过 $H$ 的每张表至少给 $e^{-\lambda H}$，所以
+\[
+    \ln D(H)\le \lambda H+\ln\mathcal Z(\lambda).
+\]
+把 $\ln\mathcal Z$ 的首项 $A/\lambda$ 代入，让两项一样大，取 $\lambda=\sqrt{A/H}$，得到上界 $(2\sqrt A+o(1))\sqrt H$。
+
+现在从窗口的内侧靠近。固定 $0<\eps<1/2$，取 $\lambda=\sqrt{A/((1-\eps)H)}$。期望是 $(1-\eps)H+o(H)$，到窗口 $[(1-2\eps)H,H]$ 的两边都至少有 $\eps H/2$ 的距离。对充分大的 $H$，落在窗外的概率由 Chebyshev 不等式控制在
+\[
+       \frac{4\operatorname{Var}U}{\eps^2H^2}
+                      =O_\eps(H^{-1/2}).
+\]
+窗口内每一态的概率又不超过 $e^{-\lambda(1-2\eps)H}/\mathcal Z$。用总概率除以单态概率上界，
+\[
+ D(H)\ge(1-o(1))\mathcal Z(\lambda)e^{\lambda(1-2\eps)H}.
+\]
+取自然对数再除以 $\sqrt H$，下极限至少
+$\sqrt A(\sqrt{1-\eps}+(1-2\eps)/\sqrt{1-\eps})$。先取完 $H$ 的极限，再令 $\eps\downarrow0$，即与上界相合。最后除以 $\ln2$ 得式~\eqref{eq:fermi-entropy}。
+
+\subsection{回到两台中继}
+
+两根单位线要容纳 $nt$ 和 $nu$ 比特。刚才证明，一根线要增加一倍比特，能量预算需增到四倍。因此取
+\[
+ H=(nt/c)^2,\qquad E=(nu/c)^2,\qquad
+ s=\lfloor \xi n^2/c^2\rfloor,\qquad |\xi|<t^2+u^2 .
+\]
+两根线的实际标号数为 $D(H)-1,D(E)$，取对数分别是 $nt+o(n),nu+o(n)$。在式~\eqref{eq:fermi-bound} 中，多项式因子取对数只给 $O(\ln n)$。而两个中间能量是
+\[
+        E+H\pm s=\frac{n^2}{c^2}(t^2+u^2\pm\xi)+O(1).
+\]
+它们都趋于正无穷，再用一次态数估计就得到
+\begin{equation}\label{eq:fermi-shift}
+      \log_2\max(1,R_\pm)\le n\sqrt{t^2+u^2\pm\xi}+o(n).
+\end{equation}
+至此已经证明上章用到的式~\eqref{eq:shift-ranks}。一开始把两个次序放在一起是为了让不想要的算符消失。留下的 $\delta(z,w)$ 给了任意移位的自由，因而我们还可以在两条路径之间分配能量。能量按普通加法合并，态数的对数却按能量开方。第六章在平面上画出来的圆，在这里又从热力学数了一遍。
+
+\aside{这里的自由费米子给出一套具体的整数振幅。圆弧的另一侧还用了对任意复振幅都成立的几何下界。只知道费米子的态密度，并不能证明别的装置没有更省的办法。反过来，若一种场代数也允许这种换序，几何下界就会限制它的态密度。第十三章再沿这个方向走。}

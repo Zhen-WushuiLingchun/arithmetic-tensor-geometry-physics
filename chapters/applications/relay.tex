@@ -1,0 +1,98 @@
+\section{怎样用四项还原九个方向}
+
+第一编第三章有一个容易重复的制备。四个比特按 $A,B,C,D$ 排列，先让 $A,B$ 成一对，$C,D$ 成一对。也可以换成 $A,D$ 和 $C,B$。如果只记录选中了哪种配对，就永远不会选出对角的那一种。可若先保留相位，最后才作控制测量，就能在成功的那部分实验中看见两对完整的对角纠缠。
+
+先用稍大一点的例子把这件事算透。把比特换成三能级粒子，每个基标号都从 $0$ 数到 $2$。目标是
+\[
+  \ket{\widehat Y}=\frac13\sum_{i,j=0}^2\ket{i,j,i,j}.
+\]
+把前两格写成行，后两格写成列，暂不管 $1/3$，就得到九阶单位阵。有人提出用两种写法拼出它来。一种写法在 $AB|CD$ 上只用三个乘积项，另一种在 $AD|CB$ 上只用一项。单看前者或后者，目标在相应割上有九个相等的 Schmidt 系数，看来都相差很远。
+
+\subsection{具体把九个方向分掉}
+
+在一对 $d$ 维寄存器上定义交换矩阵 $S\ket{i,j}=\ket{j,i}$。它的分量是 $S_{ab,cd}=\delta_{ad}\delta_{bc}$。若把 $a,d$ 留在一边，$c,b$ 留在另一边，这已经是两个向量的积。按 $AB|CD$ 看却是一个置换矩阵，每个方向都保留。
+
+设
+\[
+ e_{ij}^{\pm}=\frac{\ket{i,j}\pm\ket{j,i}}{\sqrt2},\qquad i<j.
+\]
+指标相等的 $d$ 个向量和所有 $e_{ij}^+$ 都不随交换改变，所有 $e_{ij}^-$ 在交换下变号。它们互相正交归一，数目 $d+2\binom d2=d^2$，所以没有遗漏。于是
+\begin{equation}\label{eq:swap-residual}
+ I=\underbrace{2\sum_{i<j}e_{ij}^-(e_{ij}^-)^\dagger}_{I-S}
+       +\underbrace{S}_{\text{另一个割上一项}} .
+\end{equation}
+对 $d=3$，和号里的三项正好用完第一台中继。这个分解的关键是前一支只须纠正交换后变号的方向。所有对称方向都由第二支原样送到。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.82cm,y=.80cm,>=stealth]
+\foreach \x/\head in {0/{单位阵 $I$},5/{交换 $S$},10/{剩余 $I-S$}}{
+  \begin{scope}[shift={(\x,0)}]
+  \foreach \j in {0,...,3}{
+   \draw[Light](0,\j)--(3,\j);
+   \draw[Light](\j,0)--(\j,3);}
+  \foreach \i in {0,...,2}{\foreach \j in {0,...,2}{
+   \ifnum\x=0
+    \fill[Sea!14](\j+.04,2.04-\i)rectangle++(.92,.92);
+    \node[Ink]at(\j+.5,2.5-\i){$\i\j$};
+   \else\ifnum\x=5
+    \fill[Sea!14](\j+.04,2.04-\i)rectangle++(.92,.92);
+    \node[Ink]at(\j+.5,2.5-\i){$\j\i$};
+   \else
+    \ifnum\i<\j
+    \fill[Rust!18](\j+.04,2.04-\i)rectangle++(.92,.92);
+    \node[Rust]at(\j+.5,2.5-\i){$+_{\i\j}$};
+    \else\ifnum\i>\j
+    \fill[Rust!18](\j+.04,2.04-\i)rectangle++(.92,.92);
+    \node[Rust]at(\j+.5,2.5-\i){$-_{\j\i}$};
+    \else \node[Muted]at(\j+.5,2.5-\i){$0$};\fi\fi
+   \fi\fi}}
+  \node at(1.5,-.54){\head};
+  \end{scope}}
+\node at(4,1.5){$-$};\node at(9,1.5){$=$};
+\end{tikzpicture}
+\illust{格子 $(i,j)$ 记录基向量 $\ket{i,j}$ 被送到哪里。右图的 $+_{ij}$ 表示 $\ket{i,j}-\ket{j,i}$，$-_{ij}$ 表示相反向量。六个非零输出只占三个方向。}
+\end{minipage}\end{center}
+
+\subsection{怎样把分解变成制备}
+
+要把上面的等号拿到光路上用，先要把每条路径的态归一化。这里的 $I$ 是一张四指标的振幅表，作为态的模长是 $\|I\|_{\fro}=d$。不能因为它作为算符不改变向量长度，就把这个模长写成一。
+
+下面允许两条线分别有 $d_1,d_2$ 个标号，$D=d_1d_2$。第一个维数属于 $A,C$，第二个属于 $B,D$ 两站。符号 $D$ 在式中作数时指联合维数，在站名中指第四站。若 $I_D=H+W$ 是给定的精确分解，记 $x=\|H\|_{\fro},y=\|W\|_{\fro}$。制备
+\[
+       a\ket0\,H/x+b\ket1\,W/y,\qquad |a|^2+|b|^2=1 .
+\]
+斜线表示将整张表除以模长。测控制位，保留单位方向 $v=(v_0,v_1)$，得到
+\[
+           X=a\bar v_0 H/x+b\bar v_1 W/y .
+\]
+若要按原比例合成，两个因子同为 $c$，则 $p=D|c|^2$。因
+\[
+    |c|(x+y)=|a||v_0|+|b||v_1|\le1 ,
+\]
+通过率至多为 $D/(x+y)^2$。取
+\[
+        (a,b)=v=\frac{(\sqrt x,\sqrt y)}{\sqrt{x+y}}
+\]
+就能达到。若其中一项为零，直接关掉该支。可见要在所有分解中争取最高精确通过率，只须解
+\begin{equation}\label{eq:normsum}
+       \min_{I_D=H+W}\big(\|H\|_{\fro}+\|W\|_{\fro}\big)
+\end{equation}
+并保留原有的两个割秩上界。反过来，任一精确通过的实验给出 $X=cI_D$，用 $c\ne0$ 除掉两支输出就给式~\eqref{eq:normsum} 中的一组分解。若可行，最小值确实存在。两个秩条件都由子式等于零给出，因而是闭条件。只看模长和不超过任一可行值的分解，就得到有界闭集。
+
+\begin{ex}[各用三项与一项]
+代入式~\eqref{eq:swap-residual} 的 $d=3$。有 $x=2\sqrt3,\ y=3$，归一化后的两条分支内积为
+\[
+ \frac{\tr((I-S)S)}{6\sqrt3}=\frac{3-9}{6\sqrt3}=-\frac1{\sqrt3}.
+\]
+相消留下目标，同时消耗一部分通过率。按刚才的制备方法，
+\[
+          p=\frac{9}{(3+2\sqrt3)^2}\simeq 0.2154,\qquad F=1.
+\]
+若在两条路径之间随机选择，最好的单支保真度不超过 $3/9$。前一种实验只挑通过的样本，后一种实验每次都使用。要比较原料的消耗，还应把每次的联合成功概率 $pF$ 写在一起。
+\end{ex}
+
+\subsection{目标测量如何完成}
+
+把每一条目标线对应的两个寄存器合在一起，先作模 $d_i$ 的受控减法 $\ket{r,s}\mapsto\ket{r,s-r}$，再在第一只寄存器作逆离散 Fourier 变换。等权的 $\sum_r\ket{r,r}/\sqrt{d_i}$ 依次变成 $\sum_r\ket{r,0}/\sqrt{d_i}$ 和 $\ket{0,0}$。两步幺正，因此只需记录两条线的四个寄存器是否都读到零。若接收站始终分离，这个验证需要另作安排，不能把跨站的联合测量也算成免费的局域操作。
+
+记总共制备 $M$ 次，控制通过 $M_1$ 次，随后目标测量通过 $M_2$ 次。$M_1/M$ 估计 $p$，$M_2/M_1$ 估计条件保真度 $F$，$M_2/M$ 估计 $pF$。从这里往下，我们先只问 $F$。把通过率暂时放到一边，是给任何试图减少秩的方案以尽可能宽的余地。

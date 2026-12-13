@@ -39,3 +39,19 @@
 - 对整数矩阵，从所有子式的最大公因子读有限位指数，另从实 SVD 算 Rényi 熵。最高位剪切习题用条件分布直接枚举，含剪切被模数消掉的情形。
 - 第二条椭圆路径直接对含根号的积分做高精度求积，另用特殊函数求值。相位表逐步检查整数不等式至 102281，第一个越线点再用反三角函数核对。相同算法的两次执行不算两条独立证据。
 - 另一套审读记录在 [reviews](../reviews/) 和 [专题复核](claude-deep/)。复核人已经接触证明的部分按同稿复核看待。
+
+## 第二编
+
+[第二册定位](studies-formulas.tsv)的页码按第二册正文。下表按编号保留各步用到的输入。上游定理或正文证明没有出现在“本地 Lean”栏时，不计入核验范围。
+
+| 式号与例子 | 本地 Lean 覆盖 | 纸面和外部依赖 |
+| --- | --- | --- |
+| 6.1–6.2 交换和控制测量 | `Swap.other_cut`、`id_minor`、`factorization` 给任意有限线序的两道分解。`Stairs.coefficient_upper`、`coefficient_attain` | 归一化、模长和最小化及存在性用有限维闭性，仪器有两个归一化分支和一个保留方向 |
+| 6.3–6.5 有限重叠 | `Relay.line_bound`、`quadratic_saving`、`combine` | 以第一编的相容几何谱、普通和上界及 ATG 8.3 为输入。Lean 核查几何标量步骤，没有接入相关定理 |
+| 6.6–6.11 速率区域与实验 | `Relay.angles`、`shifted`、`unequal_rays`、`exponent`、`fidelity_225` | 正向用 ETG 4.1 的构造，第七章重推。速率余量、截断、目标测试和联合概率在正文。参见[双中继复核](claude-deep/two-relay-review-2026-12-14.md) |
+| 7.1–7.3 加一格与取一格 | `Exterior.car`，`Shell.up_two` 至 `down_two` 分别从四模式矩阵计算五个振幅 | 任意占据表的场和系数换算在正文 |
+| 7.4–7.6 Wick 与整数对偶 | `Shell.amplitudes`、`two_orders` 给 34 与 33，`signed_inverse` 为二阶整数逆 | 无穷级数逐系数稳定、配对符号、Pascal 子式和一般整数消元采用 ETG 交叉附录的论证 |
+| 7.7–7.11 中间能量和热计数 | `Shell.cutoffs`、`exact_modes`、`collapse` | Pokutta 定能层法在正文按左侧先作对偶、右侧先固定能量重推。配分函数的上下界、集中及极限为纸面。`checks/check_crossing.py` 从模式乘法算两种次序，另组装 H=8,E=4 三个移位的整数分解 |
+| 7.12–7.14 单份与双份 | `Activation.singular`、`at_most_two`、`achieves_two`、`contraction`、`inverse`、`all_nine`、`unsigned`、`diagonal_readout` | Li–Qiao–Wang–Duan 定理 12 的三维情形。六个有符号振幅、局部测量约定、测量谱和通过率在正文 |
+| 7.15–7.16 共线价格 | `Activation.two_upper_bounds` 核验合并两个界的最后一步 | 复数域上最大秩子式、均匀边缘、左右对调与张量幂为纸面证明。见[独立审读](../reviews/collinear-claude.md)，整体符号按 `J-S`。`checks/check_collinear.py` 检验有符号扇区、联合矩阵和奖励 |
+| 7.17–7.19 有限最优占据与极限 | `Reward.ratio`、`mode`、`optimal_sector`、`penalty`、`six_at_two` | Lean 的非负奖励参数为 `z=exp(-μ)`，负奖励段则为 `exp(μ)`。取整与二项式极限在正文，一般带分数外幂用 ATG B.1 |

@@ -1,0 +1,166 @@
+\section{准确到哪一条边界}\label{sec:capacity}
+
+设两根线的标号数随整数 $n$ 增大，
+\[
+     \log_2 d_1=nt+o(n),\qquad \log_2 d_2=nu+o(n),
+       \qquad t,u>0.
+\]
+一例是 $d_1=2^{\lceil nt\rceil},d_2=2^{\lceil nu\rceil}$。称一列方案满足速率上界 $(\rho_+,\rho_-)$，如果两项按指定分组的秩都可用
+\[
+        \log_2 R_\pm\le n\rho_\pm+o(n)
+\]
+控制。约定 $\rho_\pm\ge0$。秩可以多出任意固定倍数，甚至多出 $2^{\sqrt n}$ 倍，因为比特数的增量除以 $n$ 后都趋零。
+
+\begin{prop}[两种分组的速率区域]\label{prop:region}
+记 $S_0=t^2+u^2$。采用前节的欧氏谱与相关界，并采用下文的移位交叉定理。有精确分解 $Y=X_++X_-$ 的速率区域为
+\begin{equation}\label{eq:relay-region}
+ \boxed{\quad\max(\rho_+,\rho_-)\ge t+u
+          \quad\text{或}\quad
+          \rho_+^2+\rho_-^2\ge2S_0 .\quad}
+\end{equation}
+在区域之外，存在与 $n$ 无关的 $E>0$，一切满足速率上界的分解都有 $F\le2^{-nE+o(n)}$。即使只求保真度长期保持在某个正数以上，也不能越过此边界。
+\end{prop}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2.42cm,y=2.42cm,>=stealth]
+ \begin{scope}
+  \fill[Cloud](0,0)rectangle (2.31,2.31);
+  \fill[white](0,0)--(2,0) arc(0:90:2)--cycle;
+  \draw[wire](0,2) arc(90:0:2);
+  \draw[->](0,0)--(2.49,0)node[right]{$\rho_+$};
+  \draw[->](0,0)--(0,2.5)node[above]{$\rho_-$};
+  \draw[cut](0,0)--(1.63,1.63);
+  \fill[Rust](1.414214,1.414214)circle(1.6pt);
+  \node[Rust]at(.73,1.40){\small $(\sqrt2,\sqrt2)$};
+  \draw[Rust,thin](1.08,1.40)--(1.414,1.414);
+  \draw[cut](1.6,0)--(1.6,1.20);
+  \fill[Rust](1.6,1.2)circle(1.6pt);
+  \fill[Rust](1.6,.56)circle(1.6pt);
+  \node[right]at(1.6,.56){\small $P$};
+  \node[right]at(1.6,1.2){\small $Q$};
+  \node at(.73,.45){\small $F\to0$};
+  \node[Sea]at(1.75,2.04){\small 可精确};
+  \node[left] at (0,2){$2$};
+  \node[below] at (2,0){$2$};
+  \node[below]at(1.08,-.27){$t=u=1$};
+ \end{scope}
+ \begin{scope}[xshift=7.15cm,x=1.21cm,y=1.21cm]
+  \fill[Cloud](0,0)rectangle(4.62,4.62);
+  \fill[white](0,0)--(4,0)--(4,2) arc(26.56505:63.43495:4.47213595)--(0,4)--cycle;
+  \draw[wire](4,0)--(4,2) arc(26.56505:63.43495:4.47213595)--(0,4);
+  \draw[->](0,0)--(4.98,0)node[right]{$\rho_+$};
+  \draw[->](0,0)--(0,5)node[above]{$\rho_-$};
+  \draw[cut](2,0)--(2,4) (0,2)--(4,2);
+  \foreach \x in {2,4}{\node[below]at(\x,0){$\x$};\node[left]at(0,\x){$\x$};}
+  \node at(1,1.03){\small $F\to0$};
+  \node[Sea]at(3.60,4.10){\small 可精确};
+  \node[rotate=90,Sea]at(4.30,1.07){\small 单路足够};
+  \node[below]at(2.16,-.54){$t=1,\ u=3$};
+ \end{scope}
+\end{tikzpicture}
+\illust{浅色区域包括绿色边界，允许次线性的比特余量。右图的圆弧只在 $(2,4)$ 与 $(4,2)$ 之间有用。再往两端，直接走较宽的一路就够了。}
+\end{minipage}\end{center}
+
+\subsection{先证不可能的一侧}
+
+前一节只差选出夹角。若能找到一个 $c$ 同时满足
+\[
+             k_\pm=\sqrt{S_0\pm 2tu c}>\rho_\pm,
+\]
+则 $\kappa_\pm=nk_\pm+o(n)$。记 $a_\pm=k_\pm-\rho_\pm>0$。当 $n$ 充分大时，$\kappa_\pm-\sigma_\pm$ 至少是 $na_\pm+o(n)$，所以式~\eqref{eq:relay-bound} 给出
+\begin{equation}\label{eq:relay-exponent}
+      E=\frac{\min(a_+^2,a_-^2)}
+                {(t+u)(\sqrt{2+2c}+\sqrt{2-2c})}>0 .
+\end{equation}
+前面的常数二只会在指数中多出一，可以并入 $o(n)$。这是这里所说的\term{强逆界}。它连近似方案的保真度也迫向零。
+
+把两个关于 $k_\pm$ 的不等式平方，移项，第二个还须将不等号反向。可用的余弦组成开区间
+\begin{equation}\label{eq:relay-angle}
+   \max\left(-1,\frac{\rho_+^2-S_0}{2tu}\right)
+     <c<
+   \min\left(1,\frac{S_0-\rho_-^2}{2tu}\right).
+\end{equation}
+左侧的两个候选值必须分别小于右侧的两个候选值。四次比较中 $-1<1$ 已经成立。另三条依次为
+\[
+     \rho_+^2<(t+u)^2,\quad \rho_-^2<(t+u)^2,\quad
+     \rho_+^2+\rho_-^2<2S_0 .
+\]
+这正是式~\eqref{eq:relay-region} 的补集。第一条和第二条都不能省。例如 $t=1,u=3,\rho_+=3.9,\rho_-=0.1$ 时，若直接取两个分式的中点，得到 $1.266\ldots$，它甚至不是一个余弦。先与 $(-1,1)$ 取交，剩下 $(0.8683\ldots,1)$，可取 $c=0.9$。
+
+\lead{圆弧从哪里来}
+在辅助平面上，$te$ 与 $uf$ 的和与差各给一种分组的受力方向。两条长度的平方和固定，
+\[
+       |te+uf|^2+|te-uf|^2=2|te|^2+2|uf|^2 .
+\]
+换角度能把一侧的余量挪给另一侧，不能改变平方和。读者还可以倒过来看。移位交叉有两条平方根速率，为什么恰好能与欧氏平面相容？在 ETG 中，这个方向的推理还用来约束一张平面上允许出现的范数\cite[第 4 节]{ETG}。
+
+\subsection{再证能做到的一侧}
+
+若 $\rho_+\ge t+u$，直接取 $X_+=Y,\ X_-=0$，第一秩为 $d_1d_2$，符合要求。负号的情况一样。这一步没用到任何大定理。
+
+假设两条路都不够宽。第一编第二章的移位交叉定理\cite[定理 4.1]{ETG} 给出以下输入。任选 $-S_0<\xi<S_0$，存在两列维数 $d'_1(m),d'_2(m)$，满足 $\log_2d'_1(m)=mt+o(m),\ \log_2d'_2(m)=mu+o(m)$。在这两列维数上有精确的两项和，两种分组的秩依次至多是
+\begin{equation}\label{eq:shift-ranks}
+       2^{m\sqrt{S_0+\xi}+o(m)},\qquad
+       2^{m\sqrt{S_0-\xi}+o(m)} .
+\end{equation}
+两张表及秩分解的因子都可取整数。下一章会算这个根号怎样从费米子中来。
+
+若 $\rho_+^2+\rho_-^2\ge2S_0$，取
+\[
+              S_0-\rho_-^2\le \xi\le \rho_+^2-S_0 .
+\]
+左端不大于右端。又 $\rho_\pm^2<(t+u)^2\le2S_0$，所以整个闭区间落在允许的开区间内。这样选，两条平方根分别不超过两项的速率上界。
+
+剩下的细节很重要。上游给了一套专门的维数，实验者可能恰好要 $2^n$ 级，少一个都不行。先固定 $\eta>0$，取 $m=\lceil(1+\eta)n\rceil$。则
+\[
+   \frac{\log_2d'_1(m)-\log_2d_1(n)}n\longrightarrow\eta t>0,
+   \qquad
+   \frac{\log_2d'_2(m)-\log_2d_2(n)}n\longrightarrow\eta u>0.
+\]
+因此充分大时可以在一根线的两端同时保留指定数目的基向量，另一根也照做。目标恰好缩成指定的两条线。每个割上的行列各自只经过线性映射，秩都不会增加。
+
+最后要同时让两项的多余速率都趋零。对 $\eta=1/j$，取一个起点 $N_j$，保证此后上述投影可做，且两个实际的每份对数秩都不超过 $(1+1/j)\rho_\pm+1/j$。这些起点可逐次增大，使 $N_{j+1}>N_j$。在 $N_j\le n<N_{j+1}$ 内用第 $j$ 种构造。这给出一列分解，同时满足两个 $o(n)$ 条件。命题得证。\hfill\qed
+
+\aside{\term{边界的意思}\quad 在圆弧上，证明给的是一列满足速率要求的精确等式。若要求每一个 $n$ 都严格卡在 $2^{\lfloor n\rho_\pm\rfloor}$ 个标号以内，刚才的投影论证不够。保留这一点并不影响外侧的强逆界。}
+
+\subsection{算一次不用大矩阵的检验}
+
+回到左图的 $P,Q$，取 $t=u=1$，固定 $\rho_+=8/5$。为了精确，第二条路至少要有
+\[
+       \rho_-\ge\sqrt{4-64/25}=6/5
+\]
+的速率。点 $Q=(8/5,6/5)$ 处，取 $\xi=14/25$，式~\eqref{eq:shift-ranks} 两个根号给出的就是这两个值。若改成 $P=(8/5,14/25)$，就越过了圆弧，落在保真度必须趋零的一侧。试一下 $c=0$，有 $k_+=\sqrt2<8/5$，所以正方形根本检验不出这一点。
+
+取 $n=225$，两根线各要 $225$ 个比特。两台中继最多各有 $360$ 和 $126$ 个比特。第一道割的矩阵有 $2^{450}$ 行。我们不写其中任何一行，只选
+\[
+       e=\frac{(2,1)}{\sqrt5},\qquad
+       f=\frac{(2,-1)}{\sqrt5}.
+\]
+则 $c=3/5$，$\kappa_+/n=4/\sqrt5$，$\kappa_-/n=2/\sqrt5$。两支都能省钱。为了看清具体数字，直接把中继放在
+\[
+  p_+=\frac{(2/3,0)}{\sqrt5},\qquad
+  p_-=\frac{(0,5/12)}{\sqrt5}.
+\]
+正号一支的两条外腿各长 $5/(3\sqrt5)$。负号一支各长 $25/(12\sqrt5)$，因为 $2^2+(1-5/12)^2=(25/12)^2$。连同中继线，代回前节的五根线估计，
+\begin{align*}
+ \frac{H(X_+)}{2n}&\le
+       \frac1{\sqrt5}\left(\frac{10}3+\frac85\frac23\right)
+             =\frac{22}{5\sqrt5},\\
+ \frac{H(X_-)}{2n}&\le
+       \frac1{\sqrt5}\left(\frac{25}6+\frac{14}{25}\frac5{12}\right)
+             =\frac{22}{5\sqrt5}.
+\end{align*}
+现在 $\Delta=6/\sqrt5$，而 $w(Y)=4n$。按式~\eqref{eq:relay-corr}，两支相加的保真度满足
+\begin{equation}\label{eq:large-example}
+ F\le 2^{\,1-225(10\sqrt5-22)/15}<0.048 .
+\end{equation}
+这个数约束的是每次通过以后，实验者才拿来比对的一组样本。即使他愿意丢掉几乎所有实验，按这个秩预算仍然不能让成功者大多通过目标测量。计算只用两个直角三角形和一个根号。之所以能从这点计算知道一张巨大复矩阵的方向，是第三章的相关界替我们排除了大幅相消后重新对准目标的可能。
+
+\subsection{换回实验次数}
+
+假设给两条归一化分支 $U_+,U_-$ 加上控制位，振幅为 $a,b$。对每一支按它自己的割看，目标的 $D$ 个 Schmidt 概率都是 $1/D$。投到任一 $R_\pm$ 维的左空间，目标只剩下不超过 $R_\pm/D$ 的模方。由控制位方向的模长为一，再用一次 Cauchy 不等式，
+\begin{equation}\label{eq:joint-rate}
+ pF\le\frac{|a|^2R_++|b|^2R_-}{D}
+        \le\frac{\max(R_+,R_-)}{D}.
+\end{equation}
+例如 $Q$ 处若精确合成，$p\le2^{-2n/5+o(n)}$。制备相互独立且每次通过率为 $p$ 时，等到第一次通过的平均次数是 $\sum_{j\ge0}(1-p)^j=1/p$。这套方案可以在中继标号上省下指数因子，同一次实验也可能在重复次数上付出指数因子。若另有测量、记忆和反馈，应用式~\eqref{eq:joint-rate} 前要重新检查实验是否仍能写成两支和一次投影。
