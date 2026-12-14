@@ -1,0 +1,296 @@
+\chapter{容许一点误差，能省下几路中继}\label{ch:rb}
+\candidate{两条路径，一次投影}
+
+把两对粒子放在桌子的两条对角线上。第一对有 $m$ 种读数，第二对有 $n$ 种，设 $1\le m\le n$。同一对的两个粒子要读出相同的数字，不同对之间没有偏好，所有允许的振幅同相。按桌子的上下两边给行列编号，目标态的振幅矩阵是 $I/\sqrt D$，其中 $D=mn$。
+
+仪器有两条相干路径。第一条沿上下方向传递一个至多有 $R$ 个取值的标号，因而按上述排法所得矩阵 $H$ 的秩不超过 $R$。第二条沿左右方向只用一个乘积项。它在原来的行列编号下有一副特别的样子，
+\begin{equation}\label{eq:rb-slice}
+ W_{ab,cd}=B_{ad}G_{bc},\qquad
+ W(u\otimes v)=Bv\otimes Gu.
+\end{equation}
+这里 $u\in \C^m$，$v\in\C^n$。$B$ 把第二种粒子的空间送到第一种，$G$ 沿反向送。两条路径相加给出 $X=H+W\ne0$。也准关掉一条路径。我们不许再选不同的分支重复投影或根据上一次失败修改仪器。
+
+\lead{两个读数}
+第一次测量只问控制位有没有通过，概率记 $p$。通过后才检验目标态。在矩阵内积 $\ip{Y}{X}=\tr(Y^\dagger X)$ 下，条件保真度是
+\begin{equation}\label{eq:rb-proj}
+ F=\frac{|\tr X|^2}{D\nn X^2},\qquad
+ D(1-F)=\min_{z\in\C}\nn{I-zX}^2.
+\end{equation}
+展开右边的平方，交叉项是 $-2\Re(z\tr X)$。配方后极小点为 $\overline{\tr X}/\nn X^2$。因此把 $H,W$ 同乘一个非零数不改变 $F$。
+
+\lead{代价藏在哪里}
+设 $h=\nn H$，$w=\nn W$。要让归一化的两支给出 $\gamma X$，选制备振幅 $(a_0,a_1)$ 和测量向量 $(v_0,v_1)$，两者长度都为一。把相位归入支路后，需要 $|\gamma|h=|a_0v_0|$，$|\gamma|w=|a_1v_1|$。两式相加用 Cauchy 不等式，得 $|\gamma|(h+w)\le1$。制备与测量都取 $(\sqrt h,\sqrt w)/\sqrt{h+w}$ 能取等。给定这一分解，最好的通过率为
+\begin{equation}\label{eq:rb-price}
+                         p=\frac{\nn X^2}{(h+w)^2}.
+\end{equation}
+若两支恰好共线，同一方向还可能有别的分解。对所有实验优化时，把每次实际用到的两个系数吸收到 $H,W$，再对分解取上确界即可。
+
+\section{准确送到和无限接近}
+令 $U$ 是能做到 $F=1$ 的最小第一秩，$L$ 是能做到 $\sup F=1$ 的最小第一秩。两个问题都不规定通过率的正下界。以下用 $x_+=\max(x,0)$。
+
+\begin{prop}\label{prop:rb-limit}
+精确门槛 $U=D-m(m+1)/2$。对于任意逼近，方形时 $L=m(m-1)/2$。长方形时记 $r=n-m>0$，$s$ 是 $m$ 除以 $r$ 的余数，则
+\begin{equation}\label{eq:rb-L}
+ L=\sum_{a\ge0}r(m-ar)_+=\frac{mn+s(r-s)}2.
+\end{equation}
+对任意 $R$ 有 $F\le1-(L-R)_+/D$。长方形的 $D-L\le R\le L$ 范围内，右端等于上确界。
+\end{prop}
+
+\tighttable{\begin{tabular}{ccrrrrl}
+\toprule
+$m$ & $n$ & $D$ & $U$ & $L$ & $D-L$ & 一次检验\\ \midrule
+2 & 4 & 8 & 5 & 4 & 4 & $R=4$ 时能逼近，不能达到\\
+3 & 3 & 9 & 3 & 3 & 6 & $R=2$ 时只断言 $F\le 8/9$\\
+3 & 5 & 15 & 9 & 8 & 7 & $R=7$ 时 $\sup F=14/15$\\
+4 & 6 & 24 & 14 & 12 & 12 & 第一支可少两个标号\\
+\bottomrule
+\end{tabular}}
+
+\stephead{先复习精确问题}
+准确制备后可把 $X$ 缩放成 $I$。于是 $\ker H$ 是 $W$ 的不动空间，至少有 $D-R$ 维。把 $B,G$ 补零成 $n$ 阶方阵，$W$ 也只在原来 $D$ 个方向上作用。设 $GB$ 的特征值为 $\lambda_i$，含重数。补齐后有
+\[
+ \det(zI-W_{\rm pad})=\prod_i(z-\lambda_i)\prod_{i<j}(z^2-\lambda_i\lambda_j).
+\]
+为看清因式，先取补齐后的 $B$ 可逆的情形，用 $B\otimes I$ 作相似变换，得到 $(I\otimes GB)S$，其中 $S$ 交换两格。将 $GB$ 化为上三角，两格同换一组基。作用在 $e_i\otimes e_j$ 上，除 $\lambda_i e_j\otimes e_i$ 以外，都使两下标之和减小。因此按和分层，留下的对角块是单个方向和两两交换的方向。行列式分别给出上述两个因式。奇异情形可先把 $B$ 换成 $B+tI$ 再令 $t\to0$。右边系数是特征根的对称多项式，故也连续。
+
+非零根至多 $m$ 个，所以 $1$ 的代数重数至多 $m+\binom m2$。将 $B,G$ 的左上 $m$ 阶块取为单位阵，其余填零。$W$ 在 $m\times m$ 个格子上就是交换，两格对称的向量恰给出这么多不动方向。取 $H=I-W$，得到 $U$。较一般的不动空间估计见 \href{https://hexagonmath.org/pdf/2612.00814v2\#page=4}{Bulgaru，\emph{Rank Costs of the Tensor Swap and Its Secant Loci}，引理 3.2}。
+
+\section{把第二条路径压到零}
+要阻止一列振幅矩阵逼近目标，不能只数精确不动方向。换一个问题。给定 $B,G$，能不能挑一组正交的输入，使第二条路径的输出完全落在这组输入之外？
+
+\begin{lemma}\label{lem:rb-null}
+有一个 $L$ 维子空间 $T$ 满足 $P_T W|_T=0$，其中 $P_T$ 为正交投影。允许 $T$ 随 $B,G$ 改变。
+\end{lemma}
+
+\begin{proof}
+先设 $m=n$。给两种空间各选正交归一基，使 $B$ 与 $G^\dagger$ 同为上三角。构造第一列时，若 $G^\dagger$ 有核，取其中单位向量 $f_1$。否则取 $(G^\dagger)^{-1}B$ 的单位特征向量 $f_1$。两种情况下 $Bf_1,G^\dagger f_1$ 都落在同一直线上。选单位向量 $e_1$ 张成这条线，两像都为零时任选。把余下的输入限制在 $f_1^\perp$，输出投影到 $e_1^\perp$，递归选完其余各列。这给出了复数情形的广义 Schur 三角化。
+
+现在 $G$ 为下三角。若 $i>j$，则 $W(e_i\otimes f_j)$ 只含 $e_a\otimes f_b$ 中 $a\le j<i\le b$ 的项。取 $T$ 为 $i>j$ 的所有格子张成的空间，维数 $m(m-1)/2$。
+
+设 $m<n$。记两种空间为 $A,E$，维数分别为 $m,n$。由于 $B:E\to A$ 的秩至多 $m$，可在核内取 $r$ 维子空间 $V$。先收下 $T_0=A\otimes V$ 的 $mr$ 个方向，它们全被 $W$ 杀掉。若 $r\ge m$，已经有式~\eqref{eq:rb-L} 中的全部方向。
+
+若 $r<m$，在 $(G^\dagger V)^\perp$ 中取 $m-r$ 维的 $A_1$，令 $E_1=V^\perp$。这样 $G A_1\subset E_1$。从 $A_1\otimes E_1$ 出发，输出与 $T_0$ 正交。反方向从 $T_0$ 出发，输出就是零。因此在这两个空间之间的两个交叉块都为零。将输入和输出限制、投影到 $A_1\otimes E_1$ 后，第二条路仍形如式~\eqref{eq:rb-slice}，新矩阵为 $P_{A_1}B|_{E_1}$ 和 $G|_{A_1}$。
+
+两维变为 $(m-r,m)$，差仍是 $r$。在小问题里找到的空间可以与 $T_0$ 作正交直和。这样依次收下 $mr,(m-r)r,\ldots$ 个方向。写 $m=qr+s$，总数为 $r(q+1)(qr/2+s)$，展开得式~\eqref{eq:rb-L}。
+\end{proof}
+
+在 $T$ 上，$P_T X|_T=P_T H|_T$ 的秩至多 $R$。取它的核里一组正交归一向量，至少有 $(L-R)_+$ 个。每个单位向量 $v$ 都满足 $P_T(I-zX)v=v$。将它们扩成全空间一组基，对每列的模长平方求和，就有 $\nn{I-zX}^2\ge (L-R)_+$。对 $z$ 取极小，用式~\eqref{eq:rb-proj} 即得命题中的保真度上界。方形情形已有精确构造，故门槛也确定了。
+
+\aside{\textbf{压缩并不要求不变子空间。} $Wv$ 可以很大。只要它与 $T$ 正交，测量 $T$ 内的矩阵元时就看不到它。用 $\ker W$ 代替这个条件会漏掉方形情形。可逆的交换算符连一个非零核向量也没有。}
+
+\section{在十五个格子上搭一台仪器}
+从零开始编号，令 $\ell(i)=\lfloor i/r\rfloor$。每 $r$ 个相邻编号为一层。只用一个可调参数 $t>1$，取
+\[
+ B f_j=\begin{cases}0&j<r,\\ t^{2\ell(j)-1}e_{j-r}&j\ge r,\end{cases}
+ \qquad Ge_i=t^{-2\ell(i)}f_i .
+\]
+这里 $j<n=m+r$ 保证 $j-r<m$。第二条路径将 $j\ge r$ 的格子 $(i,j)$ 送到 $(j-r,i)$，振幅为
+\[
+                    a_{ij}=t^{2(\ell(j)-\ell(i))-1}.
+\]
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.12cm,y=-.85cm,font=\small\sffamily]
+  \foreach \j in {0,...,4} \node[Muted] at (\j,-.84) {$\j$};
+  \foreach \i in {0,...,2} \node[Muted] at (-.86,\i) {$\i$};
+  \foreach \i/\j/\num/\a/\b in {0/2/1/0/0,0/3/2/1/0,0/4/3/2/0,1/2/4/0/1,1/3/5/1/1,1/4/6/2/1,2/4/7/2/2} {
+    \fill[Rust!12] (\j-.49,\i-.49) rectangle (\j+.49,\i+.49);
+    \node[Rust] at (\j,\i) {\textbf{\num}};
+    \fill[Cloud] (\b-.49,\a-.49) rectangle (\b+.49,\a+.49);
+    \node[Sea] at (\b,\a) {\textbf{\num}};
+  }
+  \foreach \j in {0,...,5} \draw[Light] (\j-.5,-.5)--(\j-.5,2.5);
+  \foreach \i in {0,...,3} \draw[Light] (-.5,\i-.5)--(4.5,\i-.5);
+  \draw[Muted,densely dashed] (1.5,-.5)--(1.5,2.5) (3.5,-.5)--(3.5,2.5) (-.5,1.5)--(4.5,1.5);
+  \node[Ink] at (3,2) {$*$};
+  \node[anchor=west,Rust] at (5,0) {橙色为出发格};
+  \node[anchor=west,Sea] at (5,1) {青色为到达格};
+  \node[anchor=west,Ink] at (5,2) {$*$ 留给第一条路};
+\end{tikzpicture}
+\illust{$m=3,n=5,r=2$。相同数字配对。第 3 对把 $(0,4)$ 送到 $(2,0)$，振幅是 $t^3$。}
+\end{minipage}\end{center}
+
+\stephead{为什么互不冲突}
+若 $\ell(j)>\ell(i)$，称之为大箭头，振幅至少为 $t$。到达格子的行层 $\ell(j)-1$ 不小于列层 $\ell(i)$，故它不会再发出大箭头。由 $(j-r,i)$ 又能唯一还原 $(i,j)$。这样每个格子至多参加一对。没有发出大箭头的格子在第 $i$ 行占 $r(\ell(i)+1)$ 个，它们的输出为零或振幅不超过 $1/t$。每行先算 $r$ 个，再给行号至少为 $r,2r,\ldots$ 的逐次各加 $r$ 个，正好有 $L$ 个。大箭头总数为 $K=D-L$，留下 $D-2K=L-K$ 个没有配对的格子。
+
+\stephead{一对只用一个秩}
+按到达、出发的顺序排每一对。若振幅为 $a$，就在 $H$ 里放一块
+\[
+ \begin{pmatrix}1&-a\\ -1/a&1\end{pmatrix}
+ =\binom{1}{-1/a}\begin{pmatrix}1&-a\end{pmatrix}.
+\]
+这块秩一。$-a$ 恰好抹去大箭头，反向多出的一项模长不超过 $1/t$。未配对处给一个对角元 $1$。总秩 $K+(L-K)=L$。把 $W$ 剩下的小项和反向项分别估计，得
+\begin{equation}\label{eq:rb-t}
+              \nn{H+W-I}\le(\sqrt D+\sqrt K)/t.
+\end{equation}
+可以让和趋向 $I$，两项本身却越来越大。
+
+若 $K\le R<L$，删掉 $L-R$ 个未配对位置上的 $1$。和矩阵趋向一个秩 $M=D-L+R$ 的正交投影。该投影的迹和模长平方都是 $M$，故保真度趋向 $M/D$。图中删掉星号那一格，$R$ 从八降到七，正好得到 $14/15$。这就证完了命题~\ref{prop:rb-limit}。
+
+\lead{在指定的 $t$ 停下来}
+小箭头不可能落在原格子上，因为同时有 $j-r=i$ 和 $i=j$ 会推出 $r=0$。反向项也没有对角元。令 $P$ 为刚才保留的投影，则 $X=P+E$，$\tr E=\ip{P}{E}=0$。所以
+\[
+ F=\frac{M^2}{D(M+\nn E^2)}\ge \frac MD-\frac{\nn E^2}D
+                         \ge\frac MD-\frac4{t^2}.
+\]
+最后一步用 $K\le D$ 和式~\eqref{eq:rb-t} 的同一估计。这个界只负责误差，没有说明仪器多久通过一次。
+
+\section{多等多久才能把误差减半}
+当 $L\le R<U$ 时，任何 $F\to1$ 的实验都必须有 $p\to0$。否则选取 $p$ 有统一正下界的一列。两支归一化振幅、控制位与测量方向都在有限维单位球面上，能同时取收敛子列。秩至多为给定整数的条件由子式消失刻画，在极限下保持，未归一的输出又不会趋于零。极限于是给出一次精确制备，与 $R<U$ 矛盾。
+
+固定 $n\ge2m\ge4$，用最小秩 $R=mr$。把所有满足 $F\ge1-\eps$ 的实验的通过率上确界记为 $p_\eps$。它在 $\eps>0$ 时为正，由同一紧性论证可以达到。现在只改变精度，不让 $m,n$ 跟着变。
+
+\begin{prop}\label{prop:rb-slope}
+记 $k=m^2-1$，则
+\begin{equation}\label{eq:rb-rate}
+             \lim_{\eps\downarrow0}\frac{p_\eps}{\eps}
+                   =\frac{n^2}{4k}.
+\end{equation}
+若每一轮都重新准备同一个独立实验，第一次通过所需的平均次数为 $1/p_\eps$。小误差区间内把容许误差减半，最短的平均等待次数约加倍。
+\end{prop}
+
+\stephead{先搭出达到斜率的仪器}
+在 $n$ 维空间内分出两块各 $m$ 维的空间，余下 $n-2m$ 维。令 $B=(I,0,0)$，$G=(I/m,tI,0)^{\mathsf T}$，其中转置只指块的排列。现在前两块各有 $m^2$ 个格子，$S$ 是两格交换。令 $A=I-S/m$，取
+\[
+ W=\begin{pmatrix} S/m&0&0\\tS&0&0\\0&0&0\end{pmatrix},\qquad
+ H=\begin{pmatrix} A&-AS/t&0\\-tS&I&0\\0&0&I\end{pmatrix}.
+\]
+第一块行等于第二块行左乘 $-AS/t$ 的结果，因为 $S^2=I$。另两块行在末两块列上给出单位阵，所以 $\rank H=mr$。交换矩阵有 $m$ 个不动格子，$\tr S=m$，$\nn S^2=m^2$，故 $\nn A^2=m^2-2+1=k$。选择 $1/m$ 的理由也在这里。换成实数 $a$ 后，
+\[
+          \nn{I-aS}^2=m^2-2ma+m^2a^2=k+(ma-1)^2.
+\]
+在这台仪器的所有常数 $a$ 中，$1/m$ 留给反向修正的代价最小。
+
+两支相加只多一块 $-AS/t$。令 $v=1/t$，对各块的模长平方求和，
+\[
+ \begin{aligned}
+   \nn X^2&=D+kv^2,& \tr X&=D,&1-F&=\frac{kv^2}{D+kv^2},\\
+   v^2\nn H^2&=m^2+(D-1)v^2+kv^4,&
+   v^2\nn W^2&=m^2+v^2.
+ \end{aligned}
+\]
+令 $v^2=D\eps/[k(1-\eps)]$，恰好用尽容许的误差。按式~\eqref{eq:rb-price} 分光，得到
+\begin{equation}\label{eq:rb-low}
+ \frac{p_\eps}{\eps}\ge
+ \frac{(D+kv^2)^2}{k\big(\sqrt{m^2+(D-1)v^2+kv^4}+\sqrt{m^2+v^2}\big)^2}.
+\end{equation}
+当 $v\to0$ 时右边趋于 $D^2/(4km^2)$。剩下的难题在于说明，任意改动两条支路，都不可能将这个系数再提高。
+
+\section{由秩用尽推出一条必付的代价}
+下文取 $0<\eps<1$。给任意合格分解同乘式~\eqref{eq:rb-proj} 的最优系数，仍记为 $X=H+W$。因 $F>0$，该系数非零。写
+\[
+   X=I+E,\qquad \delta=\nn E=\sqrt{D(1-F)},\qquad
+   \nn X^2=DF,\qquad b=\sqrt{D\eps}.
+\]
+设 $b<1$。从 $\ker B$ 里取 $r$ 维子空间，把它排在后面，正交补排在前面。相应地分成
+\[
+ B=(B_0,0),\qquad G=\binom{G_0}{G_1},\qquad
+ W=\begin{pmatrix}C&0\\ Y&0\end{pmatrix},
+ \quad C=(B_0\otimes G_0)S,\quad Y=(B_0\otimes G_1)S.
+\]
+这里 $B_0$ 与 $G_0$ 为 $m$ 阶方阵，$G_1$ 有 $r$ 行。$H$ 的右下块 $I+E_{22}$ 是 $mr$ 阶方阵。由于其扰动的算子范数至多 $\delta<1$，可逆且逆的算子范数不超过 $1/(1-\delta)$。这个块已用尽 $R=mr$ 个秩。
+
+\stephead{消去右上块}
+置 $P=E_{12}(I+E_{22})^{-1}$。把上块行减去 $P$ 乘下块行，右上块归零。如果此时左上块还有非零行，就会多出线性无关的行。因此
+\[
+  I+E_{11}-C=P(E_{21}-Y),\qquad I-C=-PY+Z,\qquad Z=PE_{21}-E_{11}.
+\]
+由 $\nn P\le\delta/(1-\delta)$ 和 $\nn Z\le\nn P\delta+\delta$ 得
+\begin{equation}\label{eq:rb-schur}
+       \nn P,\ \nn Z\ \le\ \eta=\frac{\delta}{1-\delta}.
+\end{equation}
+
+若 $\eta<1$，则 $B_0$ 必单射。否则取单位核向量 $v$ 放在第二格，对任意单位向量 $u$，$C$ 和 $Y$ 都杀掉 $u\otimes v$，上式要求 $Z$ 原样保留它，与 $\nn Z<1$ 矛盾。$G_1$ 也必须单射。否则在第一格放单位核向量 $u$，再取单位向量 $v$ 使 $B_0v\perp u$，这用到 $m\ge2$。此时 $Y$ 给零，$C$ 的输出与输入正交，故 $(I-C)(u\otimes v)$ 长度至少为一，仍与式~\eqref{eq:rb-schur} 矛盾。
+
+\stephead{同时逼近一整行}
+取奇异向量 $B_0v_j=b_j e_j$ 及 $G_1u_i=g_i f_i$，$b_j,g_i>0$。固定 $i$。$C$ 希望用同一个 $w=G_0u_i$ 同时适合所有 $j$。将输入 $u_i\otimes v_j$ 对应的差除以 $b_j$，要拟合的平方和是
+\[
+       \sum_j\left\|\frac{u_i\otimes v_j}{b_j}-e_j\otimes w\right\|^2.
+\]
+将每一项的内积展开。设 $z_i=\sum_j\ip{e_j}{u_i}v_j/b_j$，这个和等于
+\[
+    \sum_j b_j^{-2}+m\|w\|^2-2\Re\ip{z_i}{w}
+       =\sum_j b_j^{-2}-\|z_i\|^2/m +m\|w-z_i/m\|^2.
+\]
+利用 $v_j$ 正交，除以 $g_i^2$ 后对 $i$ 相加。于是 $(I-C)$ 在全部这些输入上除以 $b_jg_i$ 后的长度平方和，至少为
+\[
+  J=\sum_{i,j}\frac{w_{ij}}{b_j^2g_i^2},\qquad
+  w_{ij}=1-\frac{|\ip{e_j}{u_i}|^2}{m}.
+\]
+
+\stephead{右边只有一次全局误差}
+同样处理 $PY$，除法恰好抵消 $Y$ 的奇异值，剩下 $P(e_j\otimes f_i)$。这一组输入正交归一，即使没有取遍定义域，输出长度平方和也不超过 $\nn P^2$。对 $Z$ 则逐项估计。令 $c=\sqrt{1-1/m}$，所有 $w_{ij}\ge c^2$。把所有向量竖着连成一个长向量，用三角不等式，
+\[
+ \sqrt J\le\eta+\eta\left(\sum_{i,j}(b_jg_i)^{-2}\right)^{1/2}
+               \le\eta+\frac{\eta}{c}\sqrt J.
+\]
+若逐项估计 $P$，会把同一笔误差用上 $m^2$ 次，最后的斜率就不再准确。
+
+\stephead{用掉两个方向上相同的总权重}
+两组基之间的酉矩阵每行、每列的模长平方和都是一。故 $w$ 的行和与列和同为 $m-1/m$，总和 $k=m^2-1$。令 $x_j=b_j^2,\ y_i=g_i^2$，各自平均数为 $\bar x,\bar y$。对正数 $u,v$，三个正数 $u,v,1/(uv)$ 的乘积为一，故
+\[
+           \frac1{uv}+u+v\ge3.
+\]
+代入 $u=x_j/\bar x,\ v=y_i/\bar y$，乘 $w_{ij}$ 后求和。后两项各得 $k$，所以 $\bar x\bar y J\ge k$。又 $\nn Y^2=(\sum x_j)(\sum y_i)=m^2\bar x\bar y$，得到
+\[
+  \sqrt J\,\nn W\ge \sqrt J\,\nn Y\ge g=m\sqrt k.
+\]
+结合 $(1-\eta/c)\sqrt J\le\eta$，在 $\eta<c$ 时即得
+\[
+        \delta\nn W\ge g[1-\delta(1+1/c)].
+\]
+用 $\nn H\ge\nn W-\nn X\ge\nn W-\sqrt D$，并注意 $\delta\le b$。记
+\[
+ C_*(b)=2g[1-b(1+1/c)]-b\sqrt D.
+\]
+若 $C_*(b)>0$，就有 $b(1+1/c)<1$，故前面用到的 $\delta<1,\ \eta<c$ 都成立。此时
+\begin{equation}\label{eq:rb-up}
+   0<C_*(b)\le \delta(\nn H+\nn W),\qquad
+                  \frac{p_\eps}{\eps}\le\frac{D^2}{C_*(b)^2}.
+\end{equation}
+最后一步将式~\eqref{eq:rb-price} 的分子估为 $D$，并用 $\delta^2\le D\eps$。当 $\eps\downarrow0$ 时右端趋于 $D^2/(4g^2)$，与式~\eqref{eq:rb-low} 的极限相合。命题~\ref{prop:rb-slope} 得证。
+
+\clearpage
+\begin{ex}[先估一次实验要做多久]
+取 $m=2,n=4,R=4$。把式~\eqref{eq:rb-low} 和~\eqref{eq:rb-up} 变成平均轮数的上界和下界，保留到整数并向外舍入。
+\tighttable{\begin{tabular}{crrr}
+\toprule
+容许的 $1-F$ & 任何仪器至少要等 & 现有构造至多要等 & 首项估计 $3/(4\eps)$\\
+\midrule
+$10^{-3}$ & 419 & 751 & 750\\
+$10^{-4}$ & 6\,350 & 7\,501 & 7\,500\\
+$10^{-6}$ & 738\,073 & 750\,001 & 750\,000\\
+\bottomrule
+\end{tabular}}
+这些数字是期望值的界。即使已经等过表中的轮数，仍可能一轮也没通过。独立试验 $N$ 次都失败的概率是 $(1-p)^N$。若希望至少一次成功的概率达到 $95\%$，还须解出 $N\ge\ln(0.05)/\ln(1-p)$。
+例如用上表最后一行的构造，$p\ge1/750001$。用 $1-p\le\exp(-p)$ 可知，做 $2250003$ 轮，失败概率不超过 $\exp(-3)<0.05$。这里留了安全余量，不声称这是所需的最少轮数。
+\end{ex}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.43cm,y=4.1cm,font=\small\sffamily]
+   \draw[->,Ink] (-.12,0)--(5.43,0) node[right] {$j$};
+   \draw[->,Ink] (0,-.02)--(0,1.01) node[above] {$\eps/p_\eps$};
+   \foreach \x in {0,...,5}{
+     \draw[Light] (\x,0)--(\x,.88);
+     \node[below,Ink] at (\x,-.01) {\the\numexpr\x+3\relax};
+   }
+   \foreach \y in {.25,.5,.75}{
+     \draw[Light] (0,\y)--(5,\y);
+     \node[left,Ink] at (0,\y) {$\y$};
+   }
+   \fill[Cloud] (0,.7505)--(5,.75)--(5,.748803)--(4,.746218)--(3,.738073)--(2,.712611)--(1,.635033)--(0,.419125)--cycle;
+   \draw[hot] (0,.7505)--(5,.75);
+   \draw[wire] (0,.419125)--(1,.635033)--(2,.712611)--(3,.738073)--(4,.746218)--(5,.748803);
+   \foreach \x/\y in {0/.419125,1/.635033,2/.712611,3/.738073,4/.746218,5/.748803}
+     \fill[Sea] (\x,\y) circle (1.65pt);
+   \node[Rust,anchor=west] at (.13,.845) {显式构造};
+   \node[Sea,anchor=west] at (1.95,.47) {任何仪器都要付出的代价};
+   \draw[Sea,->] (2.2,.54)--(2,.69);
+\end{tikzpicture}
+\illust{令 $\eps=10^{-j}$。把平均轮数乘回误差后，在各个整数 $j$ 上比较两侧的界。线段只引导视线。}
+\end{minipage}\end{center}
+
+\lead{和渐近速率的关系}
+在 $n\ge2m$ 的例子里，省掉的第一秩为 $U-L=m(m-1)/2$。这能改变一台有限仪器需要的中继数。却不能据此断定很多份纠缠的指数代价改变了。比如 $n=2m$ 时两个门槛都与 $m^2$ 同阶。算很多份的每份比特数要先取对数再除以份数，常数倍的改善就会消失。这里的结论用到有限维线性代数，讲义中两条路径都以正速率增长时的强逆界还需要欧氏与算术张量几何的输入。
+
+\verifytext{复算程序 \texttt{checks/check\_border.py} 用 300 对复矩阵试验压缩，检验 1475 个长方形的配对，并在 34 组有限参数上用有理数计算秩与保真度。轮数表用有理数上下夹住根号并向外舍入。Lean 模块 \texttt{Border} 在给定三角基下核对压缩矩阵元与两格分解，\texttt{PairCount} 证明配对互异及余数公式，\texttt{Slope} 证明权重求和、由范数界推出的通过率界和夹逼极限。正交基的构造、长方形子空间递归、同时拟合和实验模型与矩阵的对应仍待逐项独立复核。}

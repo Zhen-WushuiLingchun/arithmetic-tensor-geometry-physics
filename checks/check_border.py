@@ -162,8 +162,44 @@ def example24():
         print(f"06g  m=2 n=4 R=4 c={c}, p/(1-F):",*(f"{a:.6f}" for a in seq))
 
 
+def waiting_times():
+    """Outward rounding for the two bounds, without floating point sqrt."""
+    from fractions import Fraction as Q
+    from math import isqrt, ceil, floor
+
+    def roots(x):
+        x = Q(x)
+        scale = 10**28
+        j = isqrt(x.numerator * scale**2 // x.denominator)
+        a,b = Q(j, scale),Q(j+1, scale)
+        assert 0 <= a and a*a <= x < b*b
+        return a,b
+
+    m,n=2,4
+    D,k=m*n,m**2-1
+    for order,lo,hi in [(3,419,751),(4,6350,7501),(6,738073,750001)]:
+        eps=Q(1,10**order)
+        V=D*eps/(k*(1-eps))
+        a=roots(m*m+(D-1)*V+k*V**2)
+        h=roots(m*m+V)
+        g=roots(m*m*k)
+        c=roots(Q(m-1,m))
+        b=roots(D*eps)
+        d=roots(D)
+        for i in [0,1]:
+            factor=1-b[1-i]*(1+1/c[i])
+            assert factor>0
+            cost=2*g[i]*factor-b[1-i]*d[1-i]
+            assert cost>0
+            lower=cost**2/(eps*D**2)
+            upper=k*(a[i]+h[i])**2/(eps*(D+k*V)**2)
+            assert floor(lower)==lo and ceil(upper)==hi
+        print(f"06h  epsilon=10^(-{order}): mean trials in [{lo}, {hi}]")
+
+
 if __name__=="__main__":
     random_matrices()
     grids()
     exact()
     example24()
+    waiting_times()

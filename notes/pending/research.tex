@@ -1,0 +1,46 @@
+\documentclass[UTF8,11pt,oneside,openany,fontset=none]{ctexbook}
+\usepackage{tex/notes}
+\hypersetup{pdftitle={未经独立复核的研究候选 · 张量算术几何与物理},pdfsubject={独立复核底稿，未收入讲义}}
+\renewcommand{\shorttitle}{未经独立复核的研究候选}
+\ctexset{chapter={name={札记,},number=\arabic{chapter}}}
+\newcommand{\candidate}[1]{\upline{未经独立复核的研究候选\quad{\color{Muted}/\quad #1}}}
+\newcommand{\verifytext}[1]{\stagesep\readingnote{\textbf{核查范围。}#1}}
+\newcommand{\Fn}{\|\cdot\|_{\fro}}
+\newcommand{\nn}[1]{\|#1\|_{\fro}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+   \fill[Rust] (current page.north west) rectangle ([yshift=-4mm]current page.north east);
+\end{tikzpicture}
+\noindent{\sffamily\bfseries\color{Rust}未经独立复核的研究候选}\hfill
+{\color{Muted}2026 年 12 月}\par
+\vspace{17mm}
+\noindent{\sffamily\bfseries\fontsize{30}{42}\selectfont\color{Ink}从实验读数\\[2mm]追到数学条件\par}
+\vspace{5mm}
+\noindent{\Large\color{Sea}张量算术几何与物理\quad / \quad 研究札记}\par
+\vspace{13mm}
+\begin{center}
+\begin{tikzpicture}[x=.58cm,y=.58cm]
+  \foreach \x in {0,...,16} {
+     \draw[Light,thin] (\x,-3)--(\x,3);
+  }
+  \foreach \y in {-3,...,3} \draw[Light,thin] (0,\y)--(16,\y);
+  \draw[wire,domain=0:16,samples=200] plot (\x,{2.7*cos(90*\x)*cos(11.25*\x)});
+  \draw[hot,domain=0:16,samples=80,densely dashed] plot (\x,{2.7*cos(11.25*\x)});
+  \draw[hot,domain=0:16,samples=80,densely dashed] plot (\x,{-2.7*cos(11.25*\x)});
+  \foreach \x in {0,2,...,16} \fill[Ink] (\x,{2.7*cos(90*\x)*cos(11.25*\x)}) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\vfill
+\noindent{\color{Light}\rule{\textwidth}{.8pt}}\par
+\noindent\begin{minipage}{.96\linewidth}\color{Muted}
+这些笔记供逐项复核，未收入讲义。每篇从一个可以计算的量出发，列出假设、推导、可重算的例子和失效情形。文中的“命题”仅指提交审查的陈述。已有文献的结论另列。程序和局部形式证明所能核实的范围写在各篇末尾，不能据此认定整项结论成立或具有优先权。
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\frontmatter
+\tableofcontents
+\mainmatter
+\input{notes/pending/border}
+\end{document}
