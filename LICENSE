@@ -1,0 +1,32 @@
+Copyright (c) 2026 Zhen-WushuiLingchun
+
+本仓库分两部分授权。
+
+一、讲义的文字、插图和排版好的 PDF
+    包括 book.tex、studies.tex、lecture.tex、chapters/、tex/、output/pdf/、
+    notes/、plan/、reviews/、docs/ 和 README.md，
+    采用知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）。
+    协议全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
+
+二、程序与形式化证明
+    包括 checks/ 下的 Python 脚本和 lean/ 下的 Lean 工程，
+    采用 Apache License 2.0，全文见 LICENSES/Apache-2.0.txt。
+
+讲义取材于 openai/math 仓库中的预印本（https://github.com/openai/math，Apache License 2.0）。
+本仓库与 OpenAI 没有隶属关系。
+
+----
+
+This repository is dual-licensed.
+
+1. Text, figures and typeset PDFs of the lecture notes (book.tex, studies.tex,
+   lecture.tex, chapters/, tex/, output/pdf/, notes/, plan/, reviews/, docs/,
+   README.md) are licensed under the Creative Commons
+   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0):
+   https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+2. Code and formal proofs (Python scripts in checks/ and the Lean project in lean/)
+   are licensed under the Apache License, Version 2.0; see LICENSES/Apache-2.0.txt.
+
+The notes draw on preprints in https://github.com/openai/math (Apache License 2.0).
+This repository is not affiliated with OpenAI.
