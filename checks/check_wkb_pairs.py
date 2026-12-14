@@ -86,6 +86,24 @@ def periods(mu):
     return np.array([[A,B],[4*special.ellipk(m),-4*special.ellipk(1-m)]])
 
 
+def check_inverse():
+    # The printed example uses unrounded data, then separately quantifies
+    # the loss of accuracy if one has only the eight displayed decimals.
+    u0 = sp.Rational(3, 5)
+    forward = sp.Matrix([row(i) for i in (1, 2)]).subs(u, u0)
+    backward = sp.Matrix([[-281088, 3145728], [809760, -1474560]]) / 14125
+    assert forward * backward == sp.eye(2)
+    gain = max(sum(abs(v) for v in r) for r in backward.tolist())
+    assert gain == sp.Rational(281088 + 3145728, 14125)
+    classic = periods(float(u0))
+    observed = np.array([[.30170183, -.11309319], [.07919242, .00148546]])
+    assert np.max(abs(np.array(forward, float) @ classic - observed)) <= 5e-9
+    recovered = np.array(backward, float) @ observed
+    assert np.max(abs(recovered - classic)) <= 5e-9 * float(gain)
+    assert np.max(abs(classic - [[11.63278174, 2.58137887], [9.02882131, -6.63849439]])) <= 5e-9
+    print(f"Two-row inverse at u=3/5, max absolute error factor {float(gain):.5f}")
+
+
 def check_moments():
     mu = .6
     for k in (.04,.16,.75,1.3,2.1):
@@ -125,4 +143,5 @@ def check_moments():
 
 if __name__ == "__main__":
     exact(int(sys.argv[1]) if len(sys.argv)>1 else 7)
+    check_inverse()
     check_moments()

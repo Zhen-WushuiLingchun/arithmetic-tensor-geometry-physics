@@ -1,0 +1,565 @@
+\chapter{两阶量子修正能恢复经典运动吗}\label{ch:mp}
+\candidate{Mathieu 势阱里的闭路、正矩与退化}
+
+设想你拿到一页残缺的计算记录。势能是 $-\cos\theta$，能量 $u$ 已知。记录上两列数字分别属于势阱内的振动和穿过势垒的隧穿。最上面一行经典作用量被撕掉了，只剩下 $\hbar^8$ 和 $\hbar^{20}$ 的系数。能否只做四则运算，补回那一行，甚至补出整张表？
+
+这个问题有一个容易上当的地方。经典作用量满足二阶微分方程，所以每一列只需两个数就能算完。但只给你其中两个数，它们可能碰巧提供了同一个条件。要判断能不能倒推，就得弄清这种巧合在哪里发生。
+
+\exampleguide{一个周期势和两条闭路}{各取两个已知阶的 WKB 系数}{缺失的作用量和它们的能量导数}
+{二阶微分方程、正矩及椭圆周期表}{量子修正的微分约化与积分表示}{逐对判断哪两阶会给出同一个条件}
+
+\section{先把纸上的数字说清楚}
+约定位置、能量和作用量的单位，使定态方程成为
+\begin{equation}\label{eq:mp-wave}
+ -\frac{\hbar^2}{2}\psi''-\cos\theta\,\psi=u\psi,\qquad
+ p^2=2(u+\cos\theta),\qquad -1<u<1 .
+\end{equation}
+令 $\alpha=\arccos(-u)$。从 $-\alpha$ 到 $\alpha$ 是允许区，在这段上 $p$ 取正根。走到转向点，再沿另一个根返回，得到闭路 $A$。相邻的禁阻区从 $\alpha$ 到 $2\pi-\alpha$，走出去时取 $p=-\ii |p|$，沿另一个根返回，得到 $B$。把第二条路的积分再乘 $\ii$，两条路的经典作用量就都为正。这个约定数的是来回一趟，两个积分都没有除以 $2\pi$。
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.92cm,y=1.15cm]
+  \draw[->,Muted] (-3.65,0)--(7.15,0) node[right] {$\theta$};
+  \draw[->,Muted] (0,-1.31)--(0,1.53) node[above] {$V$};
+  \draw[Ink,thick,domain=-3.45:6.96,samples=145] plot (\x,{-cos(deg(\x))});
+  \draw[cut] (-3.45,.35)--(6.86,.35) node[right] {$u$};
+  \draw[wire,<->] (-1.928,.35)--(1.928,.35);
+  \draw[hot,<->] (1.928,.35)--(4.355,.35);
+  \foreach \x/\t in {-1.928/{-\alpha},1.928/{\alpha},4.355/{2\pi-\alpha}}{
+     \fill[Ink] (\x,.35) circle(1.7pt);
+     \draw[Muted] (\x,.27)--(\x,-.11) node[below,Ink] {\small $\t$};
+  }
+  \node[Sea] at (-.84,.76) {允许};
+  \node[Rust] at (3.14,1.31) {禁阻};
+  \node[Muted] at (6.26,-.36) {\small $-\cos\theta$};
+\end{tikzpicture}
+\illust{两段运动在实轴上的投影。作高阶展开时，闭路稍稍离开实轴，绕开根号为零的点。}
+\end{minipage}
+\end{center}
+
+\stephead{纸上每一行}
+将 $\psi=\exp(\ii\int P\,\dd\theta/\hbar)$ 代入式~\eqref{eq:mp-wave}，除去公因子，得
+\[
+ P^2-\ii\hbar\,\partial_\theta P=p^2,\qquad
+ P=\sum_{j\ge0}(\hbar/\ii)^j P_j,\qquad P_0=p .
+\]
+这里把级数当作形式级数，逐阶比较系数。只保留偶次幂，定义
+\[
+ A_n=(-1)^n\oint_A P_{2n}\,\dd\theta,\qquad
+ B_n=\ii(-1)^n\oint_B P_{2n}\,\dd\theta .
+\]
+下标 $n$ 数的是 $\hbar^{2n}$。从第二行起，若把闭路硬压回实轴后逐项积分，会在转向点遇到不可积的幂。应在两叶曲面上取绕开转向点的闭路，再展开。问题限定在这些系数上。从一次能谱测量分离它们，还涉及另一套反演问题。
+
+\begin{prop}[逐对判别，待复核]\label{prop:mp-sign}
+对 $0\le r<s$，记 $M_{rs}=\left(\begin{smallmatrix}A_r&B_r\\A_s&B_s\end{smallmatrix}\right)$，取 $\sgn 0=0$。候选的符号公式为
+\begin{equation}\label{eq:mp-sign}
+ \sgn\det M_{rs}(u)=
+ \begin{cases}
+ (-1)^s,&r,s\text{ 一奇一偶},\\
+ (-1)^{s+1}\sgn u,&r,s\text{ 同奇偶}.
+ \end{cases}
+\end{equation}
+\end{prop}
+例如开头留下的两行是 $r=4,\ s=10$。它们在势阱的能量中点 $u=0$ 丢失一个方向，其余内点都能倒推。在中点把后一行改成 $\hbar^{18}$ 就行。端点 $u=\pm1$ 发生转向点合并，本篇始终排除。
+
+\readingnote{只想用判据的读者，可以先读到例~\ref{ex:mp-data}，再看第~\ref{sec:mp-end} 节的算术推论。想看同奇偶的两阶为何能分开，可先接受式~\eqref{eq:mp-moments}，从第~\ref{sec:mp-order} 节读起。其间各节给出这组积分的推导，供检查归一化和解析假设。}
+
+\section{怎样用两个数生成一列}
+为避免混淆，用 $\partial_\theta$ 表示角导数，撇号暂时只表示能量导数。将 $P_j=U_j/p^{3j-1}$ 代回递推。因为 $\partial_\theta p=-\sin\theta/p$，乘去分母后有
+\begin{align}
+ U_0&=1,\notag\\
+ U_j&=-\frac12\left(p^2\partial_\theta U_{j-1}
+ +(3j-4)\sin\theta\,U_{j-1}+\sum_{a=1}^{j-1}U_aU_{j-a}\right).\label{eq:mp-rec}
+\end{align}
+乘积的度数相加，角导数把 $\cos\theta$ 和 $\sin\theta$ 互换并添上符号，故按归纳，$U_j$ 是这两个变量的至多 $j$ 次多项式，关于 $\theta$ 的奇偶性同 $j$。对 $U_{2n}$，先用 $\sin^2\theta=1-\cos^2\theta$ 消去正弦，再用 $\cos\theta=p^2/2-u$，于是分子是 $p^2$ 的至多 $2n$ 次多项式。分母是 $p^{6n-1}$，所以 $(-1)^nP_{2n}$ 只用到 $p^{1-2j}$，其中 $n\le j\le3n$。
+
+这个指数恰好有用。对 $p^2$ 求能量导数得到 $2p\,\partial_u p=2$，继而
+\[
+ \partial_u^j p=\left(\prod_{a=0}^{j-1}(1-2a)\right)p^{1-2j}.
+\]
+每个乘子都非零。变动 $u$ 时，在足够小的邻域内可以固定避开转向点的轮廓。于是存在同一个微分算符 $D_n$，使 $A_n=D_n A_0,\ B_n=D_n B_0$。当 $n\ge1$ 时，$D_n$ 的每一项都至少求一次导数。这一点稍后还要用。
+
+\stephead{经典方程从哪里来}
+令 $m=(1+u)/2$，$K=K(m),E=E(m)$ 沿用札记~\ref{ch:imp} 中按参数定义的完整椭圆积分。下标 $c$ 表示把 $m$ 换成 $1-m$。对从 $0$ 到 $\alpha$ 的四分之一趟，取 $\sin(\theta/2)=\sqrt m\sin v$，则
+\[
+ p=2\sqrt m\cos v,\qquad
+ \dd\theta=\frac{2\sqrt m\cos v}{\sqrt{1-m\sin^2v}}\dd v.
+\]
+用 $m\cos^2v=(1-m\sin^2v)-(1-m)$ 立即得到
+\begin{align}
+ A_0&=16[E-(1-m)K],& B_0&=A_0(-u),\label{eq:mp-base}\\
+ A_0'&=4K,& B_0'&=-4K_c.\notag
+\end{align}
+第二行也可直接在第一行的原积分中求导。端点处 $p=0$，所以端点移动不贡献边界项。剩下的 $1/p$ 在转向点可积，代入同一换元即可。
+
+由 $\partial_m K=[E-(1-m)K]/[2m(1-m)]$，以及 $4m(1-m)=1-u^2$，两列都满足
+\[
+                J''=\frac{J}{4(1-u^2)} .
+\]
+因此若某阶导数为 $aJ+bJ'$，下一阶就是
+$(a'+b/[4(1-u^2)])J+(a+b')J'$。一直递推，得到
+\begin{equation}\label{eq:mp-table}
+  (A_n,B_n)=(a_n,b_n)\mathcal P,\qquad
+  \mathcal P=\begin{pmatrix} A_0&B_0\\A_0'&B_0'\end{pmatrix},
+  \qquad a_n,b_n\in\Q[u,(1-u^2)^{-1}].
+\end{equation}
+Legendre 关系 $EK_c+KE_c-KK_c=\pi/2$ 给出 $\det\mathcal P=-32\pi$。所以 $M_{rs}$ 可逆当且仅当两行有理系数可逆。后者才是把记录补全时真正要求逆的矩阵。
+
+\stephead{交换势阱和势垒}
+在 $u\mapsto-u,\ \theta\mapsto\theta+\pi$ 下，$p^2$ 变号。按式~\eqref{eq:mp-rec}，$U_j$ 乘上 $(-1)^j$。允许区的正根延到禁阻区所选的根时乘上 $-\ii$。于是
+\[
+ \frac{\ii}{(-\ii)^{6n-1}}=(-1)^n,\qquad B_n(u)=(-1)^n A_n(-u).
+\]
+特别在 $u=0$，两行若同为奇数，就都是 $(1,-1)$ 的倍数。同为偶数则都是 $(1,1)$ 的倍数。中心的例外已经看见了，困难在于证明没有漏掉别处的例外。
+
+\section{一次可以拿笔核算的反推}
+取 $d=1-u^2$。为复现下例，先把式~\eqref{eq:mp-rec} 算到 $j=4$。设 $c=\cos\theta$，把正弦平方消掉后有
+\begin{align*}
+ 8U_2={}&c^2-4uc-5,\\
+ 128U_4={}&-25c^4+456uc^3+(890-560u^2)c^2\\
+          &+(64u^3-872u)c+448u^2-1105 .
+\end{align*}
+例如 $U_1=\sin\theta/2$，把 $\partial_\theta U_1=c/2$、$\sin\theta\,U_1=(1-c^2)/2$ 和 $U_1^2=(1-c^2)/4$ 放进递推，就得到第一行。用 $c=p^2/2-u$ 展开。若 $U_{2n}$ 中 $(p^2)^j$ 的系数是 $v_j$，它给 $J^{(3n-j)}$ 的系数为
+\[
+             \frac{(-1)^nv_j}{\prod_{a=0}^{3n-j-1}(1-2a)}.
+\]
+例如 $U_4$ 里 $-25c^4/128$ 的最高项给 $25J''/2048$。用上一节的二项递推消去二阶及以上的导数，合并同类项。结果为
+\begin{align}
+ (a_1,b_1)&=\left(\frac{u}{96d},\frac1{48}\right),\notag\\
+ (a_2,b_2)&=\left(\frac{75+153u^2-4u^4}{92160d^3},
+                 \frac{u(15-u^2)}{11520d^2}\right).\label{eq:mp-rows}
+\end{align}
+两行的行列式是 $-(31u^2+25)/(1474560d^3)$，在整个开区间上严格为负。因 $\det\mathcal P<0$，$\det M_{12}$ 恒正。这里还没用到一般的符号公式。
+
+\begin{ex}[只留下去掉经典项的前两行]\label{ex:mp-data}
+在 $u=3/5$，$m=4/5$。假设纸上的两行数如下。这里只显示八位小数。
+\[
+  M_{12}\simeq\begin{pmatrix}
+      0.30170183&-0.11309319\\
+      0.07919242&\phantom{-}0.00148546
+  \end{pmatrix}.
+\]
+式~\eqref{eq:mp-rows} 给出左乘矩阵及它的逆，
+\[
+ L=\begin{pmatrix}5/512&1/48\\8435/1572864&61/32768\end{pmatrix},
+ \qquad
+ L^{-1}=\frac{1}{14125}
+ \begin{pmatrix}-281088&3145728\\809760&-1474560\end{pmatrix}.
+\]
+所以 $\mathcal P=L^{-1}M_{12}$。用未舍入的数据可恢复
+\[
+ \mathcal P\simeq
+ \begin{pmatrix}11.63278174&2.58137887\\9.02882131&-6.63849439\end{pmatrix}.
+\]
+左边一列的第二个数是经典振动的周期。因为在所取单位中 $\dot\theta=p$，有 $\partial_u\oint p\,\dd\theta=\oint\dd\theta/p=\oint\dd t$。右边一列第二个数的负号来自能量越高，禁阻区内的 $|p|$ 越小，两端也越靠近。
+
+若四个已知数各有至多 $\delta$ 的绝对误差，恢复出的任意一项误差不超过
+\[
+  \frac{281088+3145728}{14125}\,\delta \simeq 242.61\,\delta .
+\]
+这是逆矩阵各行绝对值之和的最大值。让第一行接收的两个误差符号相反即可达到上界。因此不能指望用上面所印的八位小数原样恢复八位小数。
+\end{ex}
+
+\section{用一条没有实转向点的方程读出系数}\label{sec:mp-q}
+计算到第十阶仍然不能排除第十一阶出现偶然退化。我们换一条路。若能把每一阶写成同一条正曲线的不同次矩，高次幂偏重曲线右端，就有机会一次比较所有阶。困难是原来的闭路在复平面上，正性在哪里？
+
+先沿 $\theta=\ii x$ 走。式~\eqref{eq:mp-wave} 变成
+\begin{equation}\label{eq:mp-scatter}
+  y''=k^2h_u(x)^2y,\qquad h_u(x)=\sqrt{2(\cosh x+u)}>0 .
+\end{equation}
+这里 $k=1/\hbar$，为使用复分析，先容许 $\Re k>0$。本节撇号是空间导数。取右端衰减解和对应的左端解，
+\begin{align*}
+ y_+(x;k,u)&\sim k^{-1/2}e^{-x/4}\exp(-2ke^{x/2})
+                                &&(x\to+\infty),\\
+ y_-(x;k,u)&=y_+(-x;k,u).
+\end{align*}
+$k$ 的平方根取在正轴为正的一支。两解的 Wronskian 记为 $W[f,g]=fg'-f'g$。方程没有一阶导数项，故 $W'=0$。定义
+\begin{equation}\label{eq:mp-Q}
+       Q_u(k)=\tfrac12 W[y_+,y_-]=-y_+(0)y_+'(0).
+\end{equation}
+如果两个衰减解成比例，它就为零。下面既需要知道它没有零点，又需要知道它在虚轴上的模。
+
+\stephead{把无穷远的归一化变成积分方程}
+令 $z=2ke^{x/2}$，$y=\sqrt{2/z}\,e^{-z}w(z)$。因为 $\dd/\dd x=(z/2)\dd/\dd z$，先得到
+\[
+ y_{zz}+z^{-1}y_z=\big(1+8uk^2/z^2+16k^4/z^4\big)y.
+\]
+代入前因子后整理，
+\[
+ w''-2w'=V(z)w,\qquad
+ V(z)=\frac{8uk^2-1/4}{z^2}+\frac{16k^4}{z^4}.
+\]
+现在撇号只在这条方程中指 $z$ 导数。沿水平方向向右积分，由 $w\to1$ 得
+\begin{equation}\label{eq:mp-vol}
+ w(z)=1+\int_0^\infty \frac{1-e^{-2s}}2 V(z+s)w(z+s)\,\dd s .
+\end{equation}
+可以把右边从 $w=1$ 开始反复代入。若 $\Re z\ge0$，则 $|z+s|^2\ge |z|^2+s^2$，故对有界的 $k$，
+\[
+ J(z)=\frac12\int_0^\infty|V(z+s)|\,\dd s
+       \le C(|z|^{-1}+|z|^{-3}).
+\]
+第 $j$ 次积分的 $j$ 个位置已经从左到右排好顺序。把每个核的指数差估为一，再将位置解序，就得到上界 $J(z)^j/j!$。这给出在避开 $z=0$ 的闭右半平面上的局部一致收敛，和在内部全纯，连续到非零虚轴。对移动下限的积分求导得
+\[
+ w'(z)=-\int_0^\infty e^{-2s} V(z+s)w(z+s)\,\dd s=O(|z|^{-2})
+ \quad(|z|\to\infty).
+\]
+再求一次导数即验证微分方程。我们因而同时控制了解和导数的首项。
+
+\stephead{右半平面内无零点}
+实 $k>0$ 时，右端充分远处 $y_+>0,\ y_+'<0$。只要 $y_+>0$ 就有 $y_+''>0$，向左走导数只会更负，解只会更大。两条不等式因此延至整个实轴。特别地 $Q_u(k)>0$。若某个 $\Re k>0$ 的点上 $Q_u(k)=0$，则有非零解在两端都衰减。乘以共轭解并分部积分，得
+\[
+             \int_{\R}|y'|^2\,\dd x+k^2\int_{\R}h_u^2|y|^2\,\dd x=0 .
+\]
+两个积分为正，迫使 $k^2$ 为负实数，矛盾。
+
+\stephead{虚轴上怎样连到另一能量}
+取 $r>0$，记 $f=y_+(\cdot;\ii r,u),\ g=y_-(\cdot;\ii r,u)$。共轭解对应 $-\ii r$。由两端的首项及导数，
+\[
+ W[f,\bar f]=2\ii,\qquad W[g,\bar g]=-2\ii .
+\]
+例如右端 $|f|^2\sim r^{-1}e^{-x/2}$，两个对数导数之差首项是 $2\ii r e^{x/2}$，乘积即为 $2\ii$。
+
+还差一个交叉项。因方程系数关于 $x$ 整，$W[f,\bar g]$ 可移到 $x-\ii\pi$ 计算。$f$ 使用的 $z=2\ii r e^{x/2}$ 从正虚轴转到正实轴，$\bar g$ 使用的 $z=-2\ii r e^{-x/2}$ 从负虚轴转到正实轴。两次转动都留在式~\eqref{eq:mp-vol} 允许的区域。到达后，$uk^2=-ur^2,\ k^4=r^4$，故解及导数就是实参数 $r$、能量 $-u$ 的那一对，从而
+\[
+                          W[f,\bar g]=2Q_{-u}(r).
+\]
+按 $f,g,\bar f,\bar g$ 的顺序，把各自的值和导数写成四列。直接展开二阶子式得 $W_{12}W_{34}-W_{13}W_{24}+W_{14}W_{23}=0$。三项依次是 $4|Q_u(\ii r)|^2,-4,-4Q_{-u}(r)^2$。这给出通常称作 QQ 关系的等式
+\begin{equation}\label{eq:mp-QQ}
+                    |Q_u(\ii r)|^2=1+Q_{-u}(r)^2 .
+\end{equation}
+它也排除了非零虚轴上的零点。
+
+\section{虚轴上知道模长，还缺哪两条信息}
+式~\eqref{eq:mp-QQ} 还不能直接给出正轴上的 $Q_u(k)$。例如乘上 $e^{ck}$ 或者 $e^{c/k}$，实数 $c$ 任取，虚轴非零点上的模长都不变。一个因子藏在无穷远，另一个藏在原点。若忽略它们，前者会改动经典作用量，后者会改动第一阶修正。
+
+\subsection{无穷远的项恰好是禁阻作用量}
+令
+\[
+ s(x)=\int_0^x h_u(v)\,\dd v,\qquad
+ L(u)=\lim_{X\to\infty}\left[\int_{-X}^X h_u(x)\,\dd x-4e^{X/2}\right].
+\]
+两端的 $h_u(x)$ 扣去 $e^{|x|/2}$ 后，余项为 $O(e^{-|x|/2})$。所有正阶能量导数在 $u$ 的内紧集上也有一致可积上界。作 $z=\tanh(x/2)$ 代换，得到
+\begin{align*}
+ L'(u)&=\int_{\R}\frac{\dd x}{h_u(x)}\\
+ &=\frac{2\sqrt2}{\sqrt{1+u}}\int_0^1
+ \frac{\dd z}{\sqrt{1-z^2}\sqrt{1+\frac{1-u}{1+u}z^2}}
+ =2K_c .
+\end{align*}
+最后一步先令 $z=\sin v$，再把角度换成 $\pi/2-v$，根号内的常数因子正好消去前面的 $\sqrt2/\sqrt{1+u}$。由于 $h_1=2\cosh(x/2)$，直接积分有 $L(1)=0$。又 $B_0(1)=0,\ B_0'=-4K_c$，所以
+\begin{equation}\label{eq:mp-L}
+       L=-B_0/2,\qquad s(x)=2e^{x/2}-B_0/4+o(1)\quad(x\to+\infty).
+\end{equation}
+第二式中再除以二，来自两条尾巴对称。
+
+\stephead{把增长的系数移进新坐标}
+$s$ 严格增加，值域是整条实轴。写 $h=h_u$，令 $y=h^{-1/2}F(s)$。对 $x$ 求两次导数时，含 $\dd F/\dd s$ 的两项系数分别为 $-h'/(2\sqrt h)$ 和 $h'/(2\sqrt h)$，彼此消去。于是
+\[
+ \frac{\dd^2 F}{\dd s^2}=(k^2+U(s))F,\qquad
+ U=\frac{h''}{2h^3}-\frac{3(h')^2}{4h^4}=O((1+|s|)^{-2}).
+\]
+末式用了 $h',h''=O(h)$ 和 $h$ 在两端与 $|s|$ 同阶。因此 $U$ 绝对可积。取 $F_+=e^{-ks}G(s)$，令 $G(+\infty)=1$。像式~\eqref{eq:mp-vol} 一样，积分两次得
+\begin{align}
+ G(s)&=1+\int_s^\infty \frac{1-e^{-2k(t-s)}}{2k}\,U(t)G(t)\,\dd t,\label{eq:mp-G}\\
+ G'(s)&=-\int_s^\infty e^{-2k(t-s)}U(t)G(t)\,\dd t.\notag
+\end{align}
+当 $\Re k\ge0,\ k\ne0$ 时，第一个核的模至多为 $1/|k|$。有序积分估计给
+$|G-1|\le \exp(\|U\|_1/|k|)-1$，第二式给 $|G'|\le\|U\|_1\sup |G|$。
+
+令 $F_-(s)=F_+(-s)$。根据式~\eqref{eq:mp-L}，两端的归一化要求
+\[
+              y_\pm=k^{-1/2}e^{-kB_0/4}h^{-1/2}F_\pm .
+\]
+可先在 $k>0$ 比较。两个右端归一化相同的衰减解，其 Wronskian 到右端时为零，故成比例，首项又相同，所以相等。左端同理。再用全纯性延拓到右半平面，连续取到非零虚轴。由于 $\dd s/\dd x=h$，计算 Wronskian 时恰好抵消两个 $h^{-1/2}$，于是
+\begin{equation}\label{eq:mp-a}
+       a_u(k):=\frac{W_s[F_+,F_-]}{2k}=Q_u(k)e^{kB_0/2}.
+\end{equation}
+在 $s=0$，左边等于 $G(0)^2-G(0)G'(0)/k$。代入上面的界，得 $a_u(k)=1+O(1/|k|)$，对整个闭右半平面一致。无穷远的指数项找到了。
+
+\subsection{原点处只有对数增长}
+还须排除 $e^{c/k}$ 这样的因子。在式~\eqref{eq:mp-vol} 取 $z=1$。即使 $k$ 很小，这也是一个固定位置。把 $y$ 写成 $\tau=-\log z$ 的函数 $Y_k(\tau)$，得到
+\[
+  Y_k''=D_kY_k,\qquad D_k(\tau)=e^{-2\tau}+8uk^2+16k^4 e^{2\tau}.
+\]
+$Y_k(0)$ 及 $Y_k'(0)$ 对 $k^2$ 解析，因为固定 $z=1$ 时式~\eqref{eq:mp-vol} 的迭代对有界 $k$ 局部一致收敛。这里 $Y_0$ 是在新坐标中把 $k$ 取零所得的解。它在 $\tau\to-\infty$ 时为正且递增，由 $Y_0''=e^{-2\tau}Y_0$ 可将这两个符号延至实轴。
+
+取 $0<|k|<1/2$，记 $T=\log(1/(2|k|))$。为了走到 $x=0$，先沿实轴走到 $\tau=T$，再走到 $T-\ii\arg k$。第一段虽愈来愈长，但 $0\le v\le T$ 时 $|D_k(v)-e^{-2v}|\le12|k|^2$。写出初值问题的积分形式，
+\[
+ Y_k(\tau)=Y_k(0)+\tau Y_k'(0)
+           +\int_0^\tau(\tau-v)D_k(v)Y_k(v)\,\dd v .
+\]
+两边取绝对值再除以 $1+\tau$，令 $Z_k(\tau)=|Y_k(\tau)|/(1+\tau)$，就有
+\[
+ Z_k(\tau)\le C+\int_0^\tau(1+v)|D_k(v)| Z_k(v)\,\dd v .
+\]
+右边视为函数 $F$，则 $F'\le(1+\tau)|D_k(\tau)|F$。除以 $F$ 积分即可得指数上界。由于
+\[
+ \int_0^T(1+v)|D_k(v)|\,\dd v
+ \le\int_0^\infty(1+v)e^{-2v}\,\dd v+12|k|^2(T+T^2/2),
+\]
+右边一致有界，故 $|Y_k(\tau)|\le C'(1+\tau)$。同一估计对 $k=0$ 的整个正半轴成立。
+
+现在 $0<Y_0''\le C'(1+\tau)e^{-2\tau}$，于是 $Y_0'$ 有正极限 $b$。积一次尾项得 $Y_0'-b=O((1+\tau)e^{-2\tau})$，再积一次得 $Y_0=b\tau+O(1)$。对 $Y_k-Y_0$ 重做刚才的估计，初值差为 $O(|k|^2)$，多出的一项除以 $1+\tau$ 后至多为
+\[
+  12C'|k|^2\int_0^T(1+v)\,\dd v .
+\]
+先估差，再把所得界代回一次积分式估计导数差，得到
+\[
+ \sup_{[0,T]}\frac{|Y_k-Y_0|}{1+\tau}
+ +\sup_{[0,T]}|Y_k'-Y_0'|=O\big(|k|^2(1+T)^2\big).
+\]
+第二段是长至多 $\pi/2$ 的竖线，$|D_k|=O(|k|^2)$。用同一积分式从 $T$ 出发，先得 $Y_k=O(1+T)$，故导数改变 $O(|k|^2(1+T))$，函数值只改变有界量。
+
+在 $x=0$，有 $z=2k$ 和 $\dd/\dd x=-\half\,\dd/\dd\tau$。于是对闭右半平面一致，
+\begin{equation}\label{eq:mp-small}
+ Q_u(k)=\tfrac12 Y_kY_k'=\frac{b^2}{2}\log\frac1{|k|}+O(1).
+\end{equation}
+主项为正实数且趋向无穷。故从正轴实值延拓的 $\log a_u(k)$ 在小半圆上至多按 $1+\log(1+|\log|k||)$ 增长。乘上小半圆的长度就趋于零。
+
+\section{从模长得到正矩}
+因为 $a_u$ 在开右半平面全纯且无零点，该区域又单连通，能选取在正轴为实的全纯对数。固定 $k>0$，在右半平面分别用大、小半圆截掉无穷远和原点，对
+\[
+                 \log a_u(z)\,\frac{2k}{k^2-z^2}
+\]
+使用留数定理。唯一内极点 $z=k$ 的留数是 $-\log a_u(k)$。正向边界沿虚轴从上往下，给出另一个负号。大圆的项由式~\eqref{eq:mp-a} 后的估计趋零，小圆由式~\eqref{eq:mp-small} 趋零。在有限虚轴段上可先向内平移再取极限。把 $z=\ii r$ 与 $z=-\ii r$ 两项相加，对数的虚部抵消，得到
+\begin{align}
+ \log a_u(k)&=\frac{2k}{\pi}\int_0^\infty
+                 \frac{\log|a_u(\ii r)|}{k^2+r^2}\,\dd r \notag\\
+             &=\frac{k}{\pi}\int_0^\infty
+                 \frac{\ell_{-u}(r)}{k^2+r^2}\,\dd r,\qquad
+ \ell_u(r)=\log(1+Q_u(r)^2).\label{eq:mp-pois}
+\end{align}
+第二步利用了式~\eqref{eq:mp-QQ}，因为 $\exp(\ii r B_0/2)$ 的模为一。注意这里换了能量的符号。
+
+$\ell_u$ 处处为正。原点处它至多按 $\log(1+|\log r|)$ 增长，无穷远则按 $e^{-r B_0(u)}$ 衰减，故所有非负整数矩都有限。取有限等比和，
+\[
+ \frac{k}{k^2+r^2}
+ =\sum_{n=1}^N(-1)^{n-1}k^{1-2n}r^{2n-2}
+ +\frac{(-1)^Nr^{2N}}{k^{2N+1}(1+r^2/k^2)} .
+\]
+即使 $r>k$，最后一项仍有上界 $r^{2N}/k^{2N+1}$。于是对每个固定 $N$，
+\begin{equation}\label{eq:mp-exp}
+ \log a_u(k)=\frac1\pi\sum_{n=1}^N(-1)^{n-1}k^{1-2n}
+           \int_0^\infty r^{2n-2}\ell_{-u}(r)\,\dd r+O(k^{-2N-1}).
+\end{equation}
+若直接在积分号下写无穷等比级数，就会越过其收敛范围。有限余项是这一步得以成立的原因。
+
+\section{为什么这些矩就是原闭路的系数}
+还欠最关键的一步。式~\eqref{eq:mp-exp} 展开的是实轴上两个衰减解的 Wronskian，纸上记录的却是复闭路上的形式积分。两者相等需要证明。这里先对实 $k>0$ 建立能在整条实轴上积分的余项，再利用两条路共有的能量微分算符。
+
+\stephead{对数导数的余项}
+由右端解的正性和单调性，定义
+\[
+ g=-\frac{y_+'}{k y_+}>0,\qquad g^2-k^{-1}g'=h^2 .
+\]
+这里 $h=h_u$，撇号指 $x$ 导数。设 $g_0=h$，逐阶比较 $k^{-1}$ 的幂，定义
+\[
+ g_j=\frac{g_{j-1}'-\sum_{\nu=1}^{j-1}g_\nu g_{j-\nu}}{2h}.
+\]
+第一项是 $g_1=h'/(2h)$。归纳可知，$g_j(-x)=(-1)^jg_j(x)$。又 $h$ 与 $e^{|x|/2}$ 同阶，每个固定阶的导数为 $O(h)$，$1/h$ 的每个固定阶导数为 $O(1/h)$。乘积求导逐阶给出 $g_j$ 及其固定阶导数为 $O(h^{1-j})$。
+
+取 $N\ge2$，设 $H_N=\sum_{j=0}^N k^{-j}g_j$。因 $h$ 有正下界，充分大的 $k$ 使 $H_N\ge h/2$。令
+\[
+ E_N=H_N^2-k^{-1}H_N'-h^2 .
+\]
+前 $N$ 阶由递推消失。最低遗漏阶的乘积满足 $i+j=N+1$，故 $g_i g_j=O(h^{1-N})$，而 $g_N'$ 也有同样的界。更高的有限项可吸收到常数中，所以
+\[
+                     E_N=O(k^{-N-1}h^{1-N}).
+\]
+置 $R=k(g-H_N)$，将两式相减，得到一阶方程
+\[
+                 R'=k(g+H_N)R+k^2 E_N .
+\]
+在 $x\to+\infty$ 时，对式~\eqref{eq:mp-vol} 的解取对数导数，有 $g=h+1/(4k)+O_k(e^{-x/2})$。这与 $H_N$ 前两项相符，故 $R\to0$。从右端向回积分，因 $g+H_N\ge c>0$，有
+\begin{align*}
+ |R(x)|&\le k^2\int_x^\infty e^{-ck(t-x)}|E_N(t)|\,\dd t,\\
+ \int_{\R}|R|\,\dd x&\le\frac{k}{c}\int_{\R}|E_N|\,\dd t=O(k^{-N}).
+\end{align*}
+第二行交换两个非负积分的顺序，内层指数积分等于 $1/(ck)$。这里需要 $N\ge2$，才能保证 $h^{1-N}$ 可积。我们对每个截断阶分别作了估计，完全没有要求整条级数收敛。
+
+\stephead{把余项带回 Wronskian}
+式~\eqref{eq:mp-G} 给 $G(+\infty)=1$。向左端走时 $G$ 有极限且 $G'\to0$，因为 $U$ 绝对可积、$G$ 有界，实正 $k$ 时可用支配收敛。将 $F_\pm$ 的表达式代入 $W_s/(2k)$，在 $s\to-\infty$ 处取极限，得到 $G(-\infty)=a_u(k)$。另一方面，
+\[
+ \log y_+=\text{常数}-\tfrac12\log h-ks+\log G .
+\]
+对 $x$ 求导并整理，右端的 $G$ 是正函数，故
+\[
+ \log a_u(k)=\int_{\R}
+                 \left[k(g-h)-\frac{h'}{2h}\right]\dd x .
+\]
+上式恰好消去 $g_1$。截到 $N=2n+1$，从第三阶起的奇项绝对可积且为奇函数，积分全为零。余项是 $O(k^{-2n-1})$。所以 $k^{1-2n}$ 的系数为 $\int_{\R}g_{2n}\,\dd x$。
+
+\stephead{再回到角变量}
+令 $\theta=\ii x,\ \hbar=1/k$。此时 $-\ii\hbar\partial_\theta=-k^{-1}\partial_x$，两个 Riccati 方程完全相同，且都选首项 $h>0$。逐阶唯一性给
+$g_{2n}(x)=(-1)^nP_{2n}(\ii x)$。换句话说，$g_{2n}=D_n h$。当 $n\ge1$，$D_n$ 每一项都有正阶能量导数，因而能穿过定义 $L(u)$ 的积分和极限，且会消掉与 $u$ 无关的发散项。由式~\eqref{eq:mp-L}，
+\[
+             \int_{\R}g_{2n}(x)\,\dd x=D_nL=-B_n/2 .
+\]
+现在对照式~\eqref{eq:mp-exp}。两种固定阶渐近展开若有首个不同的系数，减去共有项，再乘以相应的 $k$ 次幂取极限，就会产生矛盾。故逐阶相等。再用 $B_n(u)=(-1)^n A_n(-u)$，得到
+\begin{equation}\label{eq:mp-moments}
+ \begin{aligned}
+ A_n&=\frac2\pi\int_0^\infty y^{2n-2}\ell_u(y)\,\dd y,\\
+ B_n&=(-1)^n\frac2\pi\int_0^\infty y^{2n-2}\ell_{-u}(y)\,\dd y,
+                \qquad n\ge1 .
+ \end{aligned}
+\end{equation}
+眼下两条闭路已经换成两条正曲线。$2/\pi$ 中的二来自闭路走了一个来回。零阶留在式~\eqref{eq:mp-a} 的指数里。此处若擅自令 $n=0$，原点附近会出现不可积的 $y^{-2}$ 因子。
+
+\section{哪条曲线的右端更重}\label{sec:mp-order}
+先只看 $0<u<1$。仅仅知道两条密度都为正，能排除一奇一偶的两行成比例。要排除同奇偶的情形，需要更强的条件。本节证明
+\begin{equation}\label{eq:mp-ratio}
+                     r\longmapsto\ell_u(r)/\ell_{-u}(r)
+                     \quad\text{在 }(0,\infty)\text{ 上严格增加}.
+\end{equation}
+
+\stephead{先固定 $r$ 比能量}
+取 $y=y_+(\cdot;r,u),\ z=y_+(\cdot;r,-u)$。两条方程相减给
+\[
+                W[z,y]'=4ur^2zy>0 .
+\]
+右端极限为零，所以 $W[z,y]<0$，而 $(y/z)'=W[z,y]/z^2<0$。两衰减解右端归一化相同，故 $y/z\to1$。于是 $y(0)>z(0)>0$，且
+\[
+              -y'(0)/y(0)>-z'(0)/z(0)>0 .
+\]
+把负对数导数分别乘以正解的平方，得 $Q_u(r)>Q_{-u}(r)$。从而 $\ell_u(r)>\ell_{-u}(r)$。这只比较了高度，还没有比较它们的比值。
+
+\stephead{再固定能量移动 $r$}
+令
+\[
+ \eps_u(t)=-2\log Q_u(e^t),\qquad H(q)=\log(1+e^{-q}).
+\]
+于是 $\ell_u(e^t)=H(\eps_u(t))$。把式~\eqref{eq:mp-a} 和~\eqref{eq:mp-pois} 合并，将 $k=e^t,\ r=e^s$ 代入，利用
+$2e^{t+s}/(e^{2t}+e^{2s})=1/\cosh(t-s)$，得到两条互相耦合的方程
+\begin{equation}\label{eq:mp-tba}
+ \eps_{\pm u}(t)=B_0(\pm u)e^t-
+      \int_{\R}K_*(t-s)H(\eps_{\mp u}(s))\,\dd s,\qquad
+ K_*(t)=\frac1{\pi\cosh t}.
+\end{equation}
+它们在文献中称为两节点的热力学 Bethe 假设方程。这里从常微分方程直接构造到了解，不需假定某种数值迭代会收敛。核 $K_*$ 为正，令 $x=e^t$，它的全积分为 $(2/\pi)\int_0^\infty(1+x^2)^{-1}\dd x=1$。
+
+对任意 $a>0$，写 $d_\pm(t)=\eps_{\pm u}(t+a)-\eps_{\pm u}(t)$。式~\eqref{eq:mp-small} 给出左端极限为零，式~\eqref{eq:mp-a} 给出右端极限为 $+\infty$。若两函数中有负值，取该值的一半作负的门槛，足够远的两端都高于门槛，故两函数的共同最小值 $d_*<0$ 在有限点达到。
+
+将式~\eqref{eq:mp-tba} 平移后相减。第一项变成严格正数 $B_0(\pm u)(e^a-1)e^t$。积分中出现
+\[
+              -H(q+d_\mp(s))+H(q),\qquad q=\eps_{\mp u}(s).
+\]
+因为 $(-H)'=1/(1+e^q)\in(0,1)$，若增量非负，该差非负。若增量为负，该差大于增量，仍不小于 $d_*$。积分核加起来是一，故积分至少是 $d_*$。在达到最小值的点，就得到 $d_*>d_*$。所以两增量处处非负。回到原差式，第一项严格为正，又得到两增量处处严格为正。这里比较的是两个可积对数项之差，无须把右端会增长的 $d_\mp$ 单独积分。
+
+\stephead{比较两条曲线的间隔}
+第一步已说明
+\[
+ D(r)=\eps_{-u}(\log r)-\eps_u(\log r)>0 .
+\]
+把两条式~\eqref{eq:mp-pois} 相减，利用 $B_0(-u)=A_0(u)$，可写为
+\[
+ \frac{D(r)}r=A_0(u)-B_0(u)
+        -\frac2\pi\int_0^\infty\frac{\ell_u(y)-\ell_{-u}(y)}{r^2+y^2}\,\dd y .
+\]
+分子处处为正，随 $r$ 增大，积分严格减小。故 $D(r)/r$ 严格增加，它本身又为正，$D(r)$ 也严格增加。
+
+最后令 $J(q)=-(\log H)'(q)=1/[(1+e^q)H(q)]$。分母的导数为 $e^q\log(1+e^{-q})-1<0$，因为 $\log(1+x)<x$ 对 $x>0$ 成立。故 $J$ 为正且严格增加。用 $q=\eps_u(\log r)$，有
+\[
+             \log\frac{\ell_u(r)}{\ell_{-u}(r)}
+                   =\int_0^{D(r)}J(q+t)\,\dd t .
+\]
+当 $r$ 增大时，$q$ 增大，已有区间上的函数值全部增大。上限也增大，新添的积分又为正。式~\eqref{eq:mp-ratio} 得证。
+
+\section{一次比较任意两阶}\label{sec:mp-end}
+写 $C_n=(-1)^nB_n=A_n(-u)$。由经典积分和式~\eqref{eq:mp-moments}，$A_n,C_n$ 全为正。先设 $u>0,\ 1\le r<s$，要证明
+\begin{equation}\label{eq:mp-strict}
+                         A_s/C_s>A_r/C_r .
+\end{equation}
+这相当于用两种不同的权，去平均同一个严格增加的比值。以下证明只需一个积分变量。
+
+令 $f(y)=y^{2r-2}\ell_u(y),\ g(y)=y^{2r-2}\ell_{-u}(y)$，再置 $j=2(s-r)>0$。选一点 $c>0$ 使
+\[
+               c^j=\frac{\int_0^\infty y^jg(y)\,\dd y}
+                           {\int_0^\infty g(y)\,\dd y}.
+\]
+考察乘积
+\[
+       (y^j-c^j)\left[f(y)-\frac{f(c)}{g(c)}g(y)\right].
+\]
+$y<c$ 时两因子同为负，$y>c$ 时同为正，因为 $f/g$ 严格增加。展开的四项都可积，乘积的积分严格为正。按 $c$ 的选择，含 $g$ 的两项积分彼此消去，留下
+\[
+              \int_0^\infty y^j f(y)\,\dd y
+                  >c^j\int_0^\infty f(y)\,\dd y.
+\]
+代回 $c^j$ 和式~\eqref{eq:mp-moments}，约去两边相同的 $2/\pi$，正好是式~\eqref{eq:mp-strict}。
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.38cm,y=.69cm]
+ \draw[->,Muted] (0,0)--(7.3,0) node[right] {$y$};
+ \draw[->,Muted] (0,-2.05)--(0,2.25);
+ \draw[cut] (3.2,-2.0)--(3.2,2.2);
+ \node[below right,Ink] at (3.2,0) {$c$};
+ \draw[wire,domain=.22:6.25,samples=60] plot (\x,{.46*(\x-3.2)});
+ \draw[hot,domain=.22:6.25,samples=90] plot (\x,{1.92*tanh((\x-3.2)*.86)});
+ \node[Sea,right] at (6.25,1.27) {\small $y^j-c^j$};
+ \node[Rust,above] at (5.32,1.93) {\small $f/g-f(c)/g(c)$};
+ \node[Ink] at (1.57,.68) {\small 两个负号};
+ \node[Ink] at (5.09,-.84) {\small 两个正号};
+\end{tikzpicture}
+\illust{符号示意图。先让两个因子在同一点过零，再用该点的位置消去两项积分。纵轴各自缩放，所画曲线仅示意单调性。}
+\end{minipage}
+\end{center}
+
+\stephead{零阶怎样接回来}
+若 $r=0$，只在 $s$ 为偶数时才需要比较比值。先取 $s=2$。式~\eqref{eq:mp-rows} 给出 $b_2>0$，所以
+\[
+      A_0 C_2-C_0 A_2=\det M_{02}
+        =\det\begin{pmatrix}1&0\\a_2&b_2\end{pmatrix}
+          \det\mathcal P=-32\pi b_2<0.
+\]
+这就给出 $A_2/C_2>A_0/C_0$。若 $s>2$，先用式~\eqref{eq:mp-strict} 从第二阶走到第 $s$ 阶，便完成了连接。
+
+\stephead{逐个符号核对}
+现在直接展开
+\[
+          \det M_{rs}=(-1)^s A_r C_s-(-1)^r C_r A_s.
+\]
+一奇一偶时两项同号，符号为 $(-1)^s$。同奇偶且 $u>0$ 时，括号 $A_r C_s-C_r A_s$ 为负，故符号是 $(-1)^{s+1}$。把能量换成相反数会交换 $A_n,C_n$，使这个括号变号。$u=0$ 时两列满足 $A_n=C_n$，括号为零。式~\eqref{eq:mp-sign} 的各项至此齐备。
+
+\subsection{恢复一张表与判定它有几个独立数}
+第一步是线性代数。已知 $u$，把选出的两行记为 $L_{rs}=\left(\begin{smallmatrix}a_r&b_r\\a_s&b_s\end{smallmatrix}\right)$。只要避开上述例外，
+\[
+        \mathcal P=L_{rs}^{-1}M_{rs},\qquad
+        \begin{pmatrix}A_0\\A_0'\end{pmatrix}
+                    =L_{rs}^{-1}\begin{pmatrix}A_r\\A_s\end{pmatrix}.
+\]
+后一式说明两列可以各自选不同的两阶。求得四个数以后，式~\eqref{eq:mp-table} 和二阶方程就能生成所有系数及其任意阶能量导数。到这里为止，无须任何超越数论输入。
+
+第二步才问算术问题。固定代数能量 $u$，假定 $m=(1+u)/2$ 对应的椭圆曲线无复乘，并采用定理~\ref{in:ip-ell} 的外部输入。由式~\eqref{eq:mp-base}，从 $\mathcal P$ 先读出 $K,K_c$，再算
+\[
+                   E=A_0/16+(1-m)K,\qquad E_c=B_0/16+mK_c.
+\]
+所以这四项和 $K,E,K_c,E_c$ 之间是可逆的代数线性换元。取两列中各两项的换元也可逆。假如选出的四项满足非零代数系数多项式关系，把两次换元代入，仍是非零关系。否则用逆换元代回就会让原多项式等于零多项式。这与定理~\ref{in:ip-ell} 的独立性矛盾。
+
+\begin{prop}[条件性算术推论，待复核]
+在上述算术假设下，每列各取两种不同的阶数，得到的四个系数在 $\CZ$ 上代数无关。它们在 $\CZ$ 上生成全部系数及能量导数所生成的域。若已知 $\pi$，则超越次数降为三。若所有作用量先统一除以 $\pi$，相应的两个次数仍为四和三。
+\end{prop}
+
+最后两点可从行列式直接看出。原表行列式为 $-32\pi$，故原表生成的域已包含超越数 $\pi$。统一除以 $\pi$ 后，行列式变成 $-32/\pi$，仍能恢复 $\pi$，进而恢复原表。两种表生成同一个域，把底域从 $\CZ$ 换成 $\CZ(\pi)$ 恰好预先给定了一个超越数。
+
+例~\ref{ex:mp-data} 的 $m=4/5$ 允许这一步。由
+\[
+ j(m)=\frac{256(1-m+m^2)^3}{m^2(1-m)^2}=\frac{148176}{25}
+\]
+可知它是一个非整数的有理数，因而不是代数整数。复乘曲线的 $j$ 必为代数整数，见札记~\ref{ch:imp} 引用的复乘判据。反观 $u=0$，$m=1/2$，此时 $B_0=A_0,\ B_0'=-A_0'$。选一奇一偶仍能恢复整张表，表中却已有两条代数关系。能倒推和四个数代数无关，在同一个模型中显出了差别。
+
+\section{已有结果与复核路线}
+\stephead{约定的来源}
+\href{https://arxiv.org/pdf/1603.04924}{Dunne、Ünsal} 式 (63)--(66)、(71)--(74) 给出经典和量子周期。将角变量移动 $\pi$ 后，本篇取 $A_0=4\pi a_0,\ B_0=4\pi\ii a_0^D$。
+\href{https://arxiv.org/pdf/1701.06572}{Başar、Dunne、Ünsal} 式 (2.8)--(2.11) 说明共同微分算符的约化。他们的量子 Wronskian 关系涉及生成函数。展开乘积时，同一总阶会把若干不同的阶数组合加在一起，单个组合的符号还要另证。
+
+\stephead{积分的来源}
+\href{https://arxiv.org/pdf/1908.08030}{Fioravanti、Gregori} 式 (2.13)--(2.17)、(3.3)--(3.6)、(5.12)--(5.18)、(6.1)--(6.4) 讨论了变形周期、修正 Mathieu 方程、QQ 关系、耦合积分方程与矩表示。对照时取 $\Lambda=1$，该文的 $e^\theta=k,\ P^2=2uk^2$。
+\href{https://arxiv.org/pdf/2002.06829}{Imaizumi} 式 (3.6)、(3.14)--(3.18) 也给出两组矩。取 $\Lambda=1$，该文的普朗克参数为本文的 $\hbar/\sqrt2$。用本文的系数乘 $2^{n-1/2}$ 对应该文的系数，禁阻路的相位须按开头的 $\ii$ 约定换算。可用其表 1 核对。该表取 $u=-3/5$，根据反射关系，经典第一列应为例~\ref{ex:mp-data} 的 $2.58137887/\sqrt2\simeq1.82531050$，第一阶加上该表的 $(-1)^n$ 后为 $-\sqrt2\times0.11309319\simeq-0.15993792$。
+
+\stephead{哪些地方还需独立检查}
+本篇逐段重算积分表示，目的是弄清各处需要的解析性和符号。待复核的进一步结论是式~\eqref{eq:mp-ratio} 的严格单调性、式~\eqref{eq:mp-sign} 逐对分类及算术推论。尤其要检查式~\eqref{eq:mp-vol} 的扇区归一化、原点小圆、整条轴上可积的余项和两条闭路之间的因子。即便这些判断成立，也只处理作用量的形式系数，不能据此用四个数经代数运算得到完整能带宽度或 Stokes 乘子。
+
+\stephead{数值上的一次误判}
+在 $r$ 接近 $e^{-40}$ 时，用双精度比较两条正曲线，曾出现数值相等甚至轻微倒序。两解的共同主项按式~\eqref{eq:mp-small} 增大，能量的差异此时极难分辨。复算保留了原积分网格，只在 $r>e^{-11}$ 的采样点检查浮点次序。严格符号来自解析比较，不能由排除这段网格得到。
+
+\verifytext{从有理递推出发，脚本 \texttt{check\_wkb\_pairs.py 8} 对 $0\le r<s\le8$ 的 36 对逐一隔离实根，检查例~\ref{ex:mp-data} 的逆矩阵及误差界。另在 $u=3/5$ 从衰减端解常微分方程，对照五处虚轴 QQ 关系、三处正轴积分及两条路前四阶的系数。后者最大相对差约 $5.5\times10^{-12}$，属于浮点对照。Lean 文件 \texttt{ThermalKernel} 核查实轴的 Wronskian 与平移比较等步骤，\texttt{PositiveMoments} 核查一维矩不等式，\texttt{MathieuPairs} 在给定矩表示和比值单调性等条件下核查符号及中心退化，\texttt{PeriodTable} 检查可逆抽取与归一化。局部形式证明未构造解析延拓、证明矩表示或验证上游周期定理。}
