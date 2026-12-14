@@ -1,0 +1,317 @@
+\chapter{两个散射角与两张环面图}\label{ch:ang}
+\candidate{闭弦散射的四张系数表}
+
+把一束出射粒子从正前方移到直角，低能展开中原先看不见的一整项出现了。有时再换一个角度，就能把这一项里的两种来源分开。有时转遍所有方向也无济于事。我们想在真正计算振幅以前，就知道需要几个方向。
+
+有一个检验答案的办法。把同一组数字带到一圈图里，改数环面上两个顶点之间的连线，再从长圆柱极限的展开中各取一项。对下面规定的一族图，选出的数字应当能把刚才的角分布还原。先看最小的非平凡例子，再证明一般的计数。
+
+\section{先把权十二当作两元一次方程}
+仍取 $\alpha'/4=1$，$s+t+u=0$，令 $c=\cos\theta,\ z=c^2$。在质心系中 $t=-s(1-c)/2,\ u=-s(1+c)/2$。两个对称量可写成
+\[
+ X=\frac{s^2+t^2+u^2}{2}=s^2 U,\quad Y=stu=s^3 V,\qquad
+ U=\frac{3+z}{4},\quad V=\frac{1-z}{4}.
+\]
+把 $s,t,u$ 同时乘一个数，齐次项乘上它的第 $w$ 次幂，就说该项的权是 $w$。计算已约去运动学因子的闭弦树图。与前一篇一样扣掉交换项，这次保留两个通道之和，约定
+\begin{equation}\label{eq:an-definition}
+  \mathcal V=\prod_{v=s,t,u}\frac{\Gamma(1-v)}{\Gamma(1+v)},\qquad
+  \frac{\mathcal V-1}{Y}=\sum_{w\ge3}s^{w-3}G_w(z).
+\end{equation}
+左边的分母使权降了三。前向 $z=1$ 时，左边的连续极限是式~\eqref{eq:re-mom} 的 $2g(s)$。把 $Z_n$ 暂写作 $\zeta(n)$。展开到两种偶权，有
+\begin{align}
+ G_{10}&=U^2 V\,(4Z_3 Z_7+2 Z_5^2),\label{eq:an-ten}\\
+ G_{12}&=A U^3V+B V^3,\label{eq:an-twelve}\\
+ A&=4 Z_3 Z_9+4 Z_5 Z_7,\qquad
+ B=(4Z_3Z_9+2Z_3^4)/3.\notag
+\end{align}
+式~\eqref{eq:an-ten} 中两个乘积跟着完全一样的形状走，尝试用角度把它们分开会失败。式~\eqref{eq:an-twelve} 中三个乘积只用了两个形状。若把三个乘积当作三个未知量，数据仍然不够。若只求 $A,B$，两个方向就够了。
+
+\stephead{实际代入两个角度}
+在 $90^\circ$ 和 $45^\circ$ 取值，$z$ 分别为 $0,1/2$。直接代入得到
+\[
+ \binom{G_{12}(0)}{G_{12}(1/2)}
+  =\begin{pmatrix}27/256&1/64\\343/4096&1/512\end{pmatrix}
+           \binom AB .
+\]
+行列式为 $-289/262144$。所以
+\begin{equation}\label{eq:an-inv}
+ \binom AB=\frac1{289}
+ \begin{pmatrix}-512&4096\\21952&-27648\end{pmatrix}
+ \binom{G_{12}(0)}{G_{12}(1/2)} .
+\end{equation}
+若两个输入的绝对误差都不超过 $\sigma$，每行系数绝对值之和乘 $\sigma$ 给出该输出的误差界。取输入误差 $(+\sigma,-\sigma)$ 可使第二行取到这个界。因此 $A,B$ 中较差的一项最多错 $49600\sigma/289$，约为 $172\sigma$。改用 $z=9/10,99/100$，同一计算给出
+\[
+              \frac{1556648768000}{2330667}\sigma
+                 \approx 667898\sigma .
+\]
+两个行向量这时都靠近第一根坐标轴，而且都变短。把探测器放得太靠前，即使测到了两个独立读数，求逆也会放大误差。这里讨论的是已经分离出来的标量振幅系数。截面含绝对值平方与极化求和，从截面恢复这些输入还要一套反演。
+
+\section{为什么固定一阶以后系数可以独立}
+下文将 \href{https://arxiv.org/pdf/1906.12339v2}{Zagier 与 Zerbini，\emph{Genus-zero and genus-one string amplitudes and special multiple zeta values}} 第二版预印本简称为 ZZ，式号与页码均按这一版。他们用的振幅把本篇的 $s,t,u$ 同时取反，同时把第三个对称量定义为负的三者之积。因此他们的 $S,T$ 对应本篇的 $X,Y$。两次换号都要计入。
+
+\stephead{从一层谱写出对数}
+用 Gamma 的 Euler 乘积。因 $s+t+u=0$，每层里所有一次的指数因子相消。将三个分子和三个分母各自相乘，第 $\ell$ 层的比值为
+\[
+ \frac{1-X/\ell^2+Y/\ell^3}{1-X/\ell^2-Y/\ell^3}.
+\]
+令 $q_\ell=Y/(\ell^3-\ell X)$。这层的对数为 $2\sum_{b\ge1,\ b\ {\rm odd}} q_\ell^b/b$。再用 $(1-x)^{-b}$ 的幂级数，在 $|X|+|Y|<1$ 内逐层相加，得 ZZ 命题 1 的展开
+\begin{equation}\label{eq:an-log}
+ \begin{aligned}
+  \log\mathcal V
+   &=\sum_{\substack{a\ge0,\ b\ge1\\ b\ {\rm odd}}}
+         \frac2b\binom{a+b-1}{a} Z_{2a+3b}\,X^aY^b,\\
+  \mathcal V&=1+\sum_{a\ge0,\ b\ge1} e_{a,b}X^aY^b .
+ \end{aligned}
+\end{equation}
+若先把每项换成绝对值，$|q_\ell|$ 可用 $r/\ell^3$ 控制，其中 $r=|Y|/(1-|X|)<1$。总和由 $2r\zeta(3)/(1-r)$ 控制。也可以先把 $Z_3,Z_5,\ldots$ 视为形式变量。每个 $e_{a,b}$ 只涉及对数的前 $b$ 次幂，因为每个因子至少有一个 $Y$。此时 $e_{a,b}$ 是有限的有理系数多项式。
+
+\begin{ex}[核对两个系数]
+只求 $X^3Y^2$ 时，必须由两个只有一个 $Y$ 的项相乘，再除以 $2!$。两种不同的配对为 $(3,9)$ 和 $(5,7)$，每对有两种排列，每项还有因子二，得到 $A$。只求 $Y^4$ 时，可用对数里的 $(2Z_3Y)(2Z_9Y^3/3)$，或 $(2Z_3Y)^4/4!$，得到 $B$。这也核对了式~\eqref{eq:an-twelve} 中的三分之一。
+\end{ex}
+
+固定 $w\ge3$，记
+\[
+ I_w=\{(a,b): a\ge0,\ b\ge1,\ 2a+3b=w\},\quad h=|I_w|,
+ \quad \mathcal E_w=\Span_{\Q}\{e_{a,b}:(a,b)\in I_w\}.
+\]
+这里 $a,b$ 都是整数，$\mathcal E_w$ 取代入后得到的数值。把 $b$ 写为 $(b-1)+1$，得
+\[
+             h=[x^{w-3}]\,\frac1{(1-x^2)(1-x^3)} .
+\]
+ZZ 在第 12 页第 2.5 节末记下维数上界和数值观察。下面只讨论他们的 $\mathcal E_w$。同一页上还有 $\mathcal D_w$，后者容许更多特殊多重 zeta 值，不能由以下论证定出维数。
+
+\begin{prop}[先作形式计算，再代入数值]\label{prop:an-jac}
+固定一个 $w$，将式~\eqref{eq:an-log} 的 $Z_n$ 暂作独立变量。$I_w$ 给出的 $h$ 个多项式在特征零的系数域上代数无关。若采用 \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026}{OpenAI 奇 zeta 值预印本} 中 $\pi,\zeta(3),\zeta(5),\ldots$ 在 $\CZ$ 上代数无关的输入，代入后的 $h$ 个数在 $\CZ(\pi)$ 上代数无关，特别有
+\[
+                            \dim_{\Q}\mathcal E_w=h.
+\]
+\end{prop}
+
+\begin{proof}
+若 $h=0$，结论按空表理解。其余情形按 $b$ 增大排列各对 $(a,b)$，每一对选一个变量 $Z_{2a+3}=Z_{w-3(b-1)}$。它们两两不同。现在把指针拨到
+\[
+                 Z_3=1,\qquad Z_5=Z_7=\cdots=0 .
+\]
+这里只是选了一个方便求导的点，绝没有假设实际的 $\zeta(3)$ 等于一。此时 $\mathcal V=\exp(2Y)$。对刚才选的第 $(a,b)$ 个变量求偏导，在该点得到
+\[
+ \exp(2Y)
+ \sum_{\substack{2p+3j=2a+3\\p\ge0,\ j\ge1\ {\rm odd}}}
+       \frac2j\binom{p+j-1}{p}X^pY^j .
+\]
+和式内所有项都带权 $2a+3$。若输出必须带权 $w$，就只能从指数中选出 $(2Y)^{b-1}/(b-1)!$。相乘以后 $Y$ 的次数至少为 $b$。次数刚好是 $b$ 时 $j=1,\ p=a$，系数是 $2^b/(b-1)!$。因此输出对所选输入的一阶导数矩阵是下三角矩阵，且对角元都非零。
+
+一阶可逆为什么能排除高次关系？把其他输入固定在刚才的点，所选输入的增量写成列向量 $v$。各输出等于 $e_0+Jv+$ 二次及更高次项。假使非零多项式 $P$ 令 $P(e)$ 恒为零，把 $P(e_0+y)$ 按次数拆开，取最低的非零齐次部分 $P_r(y)$。代入以后最低次项就是 $P_r(Jv)$。由于 $J$ 可逆，将 $v$ 换成 $J^{-1}y$ 就回到非零的 $P_r(y)$。矛盾。
+
+最后才代入奇 zeta 值。若有以 $\CZ(\pi)$ 为系数的关系，清除 $\pi$ 的分母，把系数写为 $\pi$ 的多项式。前一步保证合成以后仍有非零多项式，代入却给零，与输入矛盾。仅有奇值的线性无关不足以推出这一步。
+\end{proof}
+
+\begin{ex}[两行的导数表]
+权十二时按 $(3,2),(0,4)$ 排列，取 $Z_9,Z_3$ 两列。由 $A,B$ 的明式，
+\[
+    J=\begin{pmatrix}4&0\\4/3&8/3\end{pmatrix}.
+\]
+这一步只要一次有理数运算。无论将数值 $\zeta(3),\ldots,\zeta(9)$ 算到几万位，都不能由小数判断代数无关。
+\end{ex}
+
+\aside{\textbf{务必固定权。} 若已经给出所有更低权的数，本权究竟增加了几个新数？由于 $e_{a,1}=2\zeta(2a+3)$，到权 $w$ 为止的系数生成的域，正好由不超过 $w$ 的所有奇值生成。故在上述条件下，升到偶权时没有新生成元，升到奇权时只增加一个。与“单看某个偶权，其中的 $h$ 个数可以代数无关”并无冲突。}
+
+\section{角度、角矩与分波}
+把式~\eqref{eq:an-log} 中的 $X,Y$ 换成 $s^2U,s^3V$，再除以 $Y$，
+\[
+                        G_w(z)=\sum_{I_w} e_{a,b}U^aV^{b-1}.
+\]
+设 $h>0$，$(a_0,b_0)$ 为 $b$ 最小的一对。其余各对依次是 $(a_0-3j,b_0+2j)$。取出第一种角形状，
+\begin{equation}\label{eq:an-r}
+ \frac{G_w(z)}{U^{a_0}V^{b_0-1}}
+   =\sum_{j=0}^{h-1} e_{a_0-3j,b_0+2j}r(z)^j,\qquad
+    r=\frac{V^2}{U^3}=\frac{4(1-z)^2}{(3+z)^3}.
+\end{equation}
+当 $0\le z<1$ 时分母正，$r$ 严格递减，因为 $r'/r=-2/(1-z)-3/(3+z)<0$。所以任取 $h$ 个不同的 $z$ 就是一次普通的多项式插值。若取得更少，而 $h$ 个系数可以任意变化，线性测量必留有非零核。若 $z$ 都是代数数，换元及其逆的系数都代数，命题~\ref{prop:an-jac} 的条件性无关结论就同时适用于这些读数。
+
+这里计数的是不同的 $z$。$\theta$ 和 $\pi-\theta$ 会给出同一个 $z$。正前向 $z=1$ 须单列。偶权的 $b$ 全为正偶数，$V^{b-1}$ 令全体消失。奇权只有 $b=1$ 的一项幸存。
+
+\stephead{不用移动仪器的另一种读法}
+设时空维数 $D\ge4$。从单位球面上均匀方向的面积元 $\sin^{D-3}\theta\,\dd\theta$ 出发，改成 $c=\cos\theta$ 并归一，得到
+\[
+ \dd\mu_D=\frac{(1-c^2)^{(D-4)/2}\dd c}
+                   {\int_{-1}^1(1-t^2)^{(D-4)/2}\dd t}.
+\]
+现在读出最低的 $h$ 个偶角矩 $M_j=\int_{-1}^1 c^{2j} G_w(c^2)\,\dd\mu_D$，$0\le j<h$。设有一组非零实系数使每项都为零。将这组系数代替 $e_{a,b}$，得到函数 $F(z)$。由式~\eqref{eq:an-r}，它在 $(0,1)$ 内至多有 $h-1$ 个变号点。以这些变号点为单根作多项式 $T(z)$，选取整体符号使 $TF\ge0$。若没有变号点，$T$ 取正一或负一即可。乘积在某个区间严格为正，因此
+\[
+                  \int_{-1}^1 T(c^2)F(c^2)\,\dd\mu_D>0 .
+\]
+左边是刚才 $h$ 个零读数的线性组合，矛盾。矩阵实可逆，因而也复可逆。
+
+归一化后，用 $z=c^2$ 换元，两个 Beta 积分相除给出
+\[
+ \int_{-1}^1 c^{2j}\,\dd\mu_D
+  =\frac{(1/2)_j}{((D-1)/2)_j},\qquad
+  (a)_j=a(a+1)\cdots(a+j-1),\quad(a)_0=1.
+\]
+例如 $D=10,\ w=12$，按式~\eqref{eq:an-twelve} 将两个形状逐项积分，
+\[
+ \binom{M_0}{M_1}=
+  \begin{pmatrix}
+   265/2574&5/429\\ 469/43758&1/1287
+  \end{pmatrix}\binom AB.
+\]
+一般的矩阵条目也全是有理数。用参数 $(D-3)/2$ 的 Gegenbauer 多项式取偶次分量，每个 $2j$ 次多项式都是 $1,c^2,\ldots,c^{2j}$ 的线性组合，最高项非零。因此最低 $h$ 个偶分量只将这张表作了一次可逆三角变换。这里仅有一个标量。若保留固定螺旋度或旋量极化，还要先接入相应的旋转矩阵。
+
+\section{从环面上的哪几张图读回这些数}
+在环面 $\C/(\Z+\tau\Z)$ 上固定一个顶点，另一个顶点在 $z'$。用零平均的标量 Green 函数 $G(z',\tau)$ 连接两点，每多一条边多乘一个 $G$。对移动顶点按面积平均，
+\[
+       D_\ell(\tau)=\int G(z',\tau)^\ell\,\dd\mu(z'),
+       \qquad y=2\pi\Im\tau .
+\]
+归一化按 ZZ 式 (32)–(33)，$\int\dd\mu=1$。令 $y$ 很大，环面沿一个方向拉长。将 $D_\ell$ 在这个极限中的有限 Laurent 多项式部分记为 $d_\ell(y)$。有负幂和正幂，指数小项不包含在内。本节从每张图里只取一个数，
+\[
+                       C_\ell=\frac1{\ell!}[y^{\ell-w}]d_\ell(y).
+\]
+这里先固定权 $w$ 再改变 $\ell$，所取的幂次也跟着变。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+  \foreach \d/\countn/\pwr in {0/7/-5,5.4/8/-4}{
+    \begin{scope}[xshift=\d cm]
+    \pgfmathtruncatemacro{\lastn}{\countn-1}
+    \foreach \i in {0,...,\lastn}{
+      \pgfmathsetmacro{\hgt}{.42*(\i-\lastn/2)}
+      \draw[Sea,line width=.8pt] (0,0)..controls(1,\hgt) and (2.3,\hgt)..(3.3,0);
+    }
+    \node[dot] at (0,0) {};
+    \node[dot] at (3.3,0) {};
+    \node[Ink] at (1.65,-1.55) {\countn 条边，取 $y^{\pwr}$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\illust{权十二只需这两种连边数。图中两点是环面上的插入点，弧线表示格林函数因子。}
+\end{minipage}\end{center}
+
+\stephead{先把现成的生成函数写成角多项式}
+用 ZZ 命题 8 及式 (43) 中的 $\gamma_{n,k}$。为免和本篇的 $X,Y$ 混淆，将他们的生成变量写成 $P,Q$。该结果说
+\begin{equation}\label{eq:an-zz}
+ \sum_{n>k>0}\gamma_{n,k}P^{n-k-1}Q^{2k-2}
+    =\frac{\widetilde V(3P^2+Q^2,\,2P(Q^2-P^2))-1}
+                 {P(P+Q)(Q-P)} ,
+\end{equation}
+其中 $\widetilde V(S,T)=1+\sum e_{a,b}S^a T^b$。这里已在两边同时减去纯分母项。
+
+取 $z=Q^2/P^2$。右侧的两个自变量分别是 $4P^2U$ 和 $-8P^3V$，分母恰是第二个自变量的一半。每个 $(a,b)$ 给出
+\[
+        2e_{a,b}(4P^2U)^a(-8P^3V)^{b-1}
+          =(-1)^{w-1}2^{w-2}P^{w-3} e_{a,b}U^aV^{b-1}.
+\]
+这里 $b$ 与 $w$ 同奇偶。左边的相应项为 $P^{n+k-3}z^{k-1}$。令 $K=\lfloor(w-1)/2\rfloor$，比较 $P^{w-3}$，
+\begin{equation}\label{eq:an-gamma}
+       \sum_{k=1}^{K}\gamma_{w-k,k}z^{k-1}
+                   =(-1)^{w-1}2^{w-2}G_w(z).
+\end{equation}
+
+\stephead{为什么只要最先的 $h$ 张图}
+令 $n_0=w-K=\lfloor w/2\rfloor+1$。ZZ 式 (35) 的指数因子 $\exp(sy/6)$ 中，须取 $s^{\ell-n}y^{\ell-n}/(6^{\ell-n}(\ell-n)!)$ 与 $s^ny^{-k}$ 相乘。两个次数同时相合，恰须 $n+k=w$。该式中不含 $\gamma$ 的项只有 $y^\ell$，不会贡献。于是
+\begin{equation}\label{eq:an-laurent}
+ C_\ell=\sum_{n=n_0}^{\min(\ell,w-1)}
+     \frac{(-1/2)^n(-1)^{k-1}(2k-3)!!}{6^{\ell-n}(\ell-n)!}\,
+                    \gamma_{n,k},\qquad k=w-n .
+\end{equation}
+约定 $(-1)!!=1$。当 $\ell<n_0$，和为空。当 $\ell$ 从 $n_0$ 逐步增加，旧项保留，每次加进一项且系数不为零。所以开头的 $h$ 个 $C_\ell$ 能逐个解出式~\eqref{eq:an-gamma} 中从最高次往下的 $h$ 个系数。
+
+还需证明这 $h$ 项足够。单个形状 $U^aV^{b-1}$ 关于 $z$ 的次数为 $a+b-1=(w-b)/2-1$，最高次系数是 $(-1)^{b-1}/4^{a+b-1}$。$b$ 最小时次数正好是 $K-1$。每将 $b$ 增加二，次数减一，故从最高项逐次相减即可还原所有 $e_{a,b}$。这样，两次三角消元给出了具体图的清单，
+\[
+                         \ell=n_0,\ n_0+1,\ \ldots,\ n_0+h-1 .
+\]
+
+\begin{ex}[按位取数]
+$w=12$ 时 $K=5,n_0=7,h=2$。把式~\eqref{eq:an-twelve} 的最高两项代入式~\eqref{eq:an-gamma}，得 $\gamma_{7,5}=4A$ 及 $\gamma_{8,4}=32A+16B$。代入式~\eqref{eq:an-laurent}，
+\[
+   C_7=-\frac{105}{32}A,\qquad
+   C_8=\frac16 C_7-\frac{15}{256}(32A+16B)
+        =-\frac{155}{64}A-\frac{15}{16}B.
+\]
+先用七边图定出 $A$，再用八边图定出 $B$。这与式~\eqref{eq:an-inv} 是两条不同的求逆路径。ZZ 已经证明整张表间的生成函数关系。这里追问的是其中哪几项就够了。我们既未对环面的模量求积分，也没有加入三顶点或四顶点图，不能从这两项恢复完整一圈振幅。
+\end{ex}
+
+\section{运动学的三次方程给出一张尖点形式表}
+ZZ 还注意到 $\mathcal E_w$ 的维数上界与模群 $\mathrm{SL}_2(\Z)$ 的权 $2w+6$ 尖点形式空间维数相同。我们给出一个能逐项计算的线性对应。先解释为什么从散射角出发会遇到这个空间。
+
+\stephead{三个根决定一条椭圆曲线}
+由 $s+t+u=0$，三个散射不变量是
+\[
+            (v-s)(v-t)(v-u)=v^3-Xv-Y
+\]
+的根。若三根互异，可取椭圆曲线 $y^2=v^3-Xv-Y$。三次多项式的判别式为 $4X^3-27Y^2$。取 $0<c\le1$，把根 $u,s$ 平移、缩放到 $0,1$，第三根变为
+\[
+           \lambda=\frac{t-u}{s-u}=\frac{2c}{3+c}.
+\]
+从短 Weierstrass 方程的 $j$ 不变量出发，代入 $X=s^2U,\ Y=s^3V$，
+\begin{equation}\label{eq:an-j}
+ \begin{aligned}
+ j&=1728\,\frac{4X^3}{4X^3-27Y^2}
+   =\frac{1728}{1-27r/4}\\
+  &=1728\,\frac{(3+z)^3}{z(9-z)^2}
+   =256\,\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2}.
+ \end{aligned}
+\end{equation}
+第三个等号用 $(3+z)^3-27(1-z)^2=z(9-z)^2$。直角 $c=0$ 时两根重合，曲线退化。正前向时三根互异，$j=1728$。有趣的是，做角度插值所需的数 $r$，在这条曲线上正好可以由 $j$ 唯一读出。
+
+\begin{ex}[回到杂质]
+取 $c=96/157$，则 $\lambda=192/(471+96)=64/189$。与前篇的 $125/189$ 相加为一，恰是交换两个分支点得到的互补参数。两处出现了相同的复椭圆曲线。散射角提供了三个根的位置，杂质问题却要在曲线上做周期积分。仅有相同的曲线，并不使这两种物理读数相等。
+\end{ex}
+
+\stephead{把判别式对齐}
+令 $\tau$ 在上半平面，$q=e^{2\pi\ii\tau}$，$\sigma_j(n)=\sum_{d\mid n}d^j$。取标准归一化的 Eisenstein 级数
+\[
+ \begin{aligned}
+  E_4&=1+240\sum_{n\ge1}\sigma_3(n)q^n,\\
+  E_6&=1-504\sum_{n\ge1}\sigma_5(n)q^n,\qquad
+  \Delta=\frac{E_4^3-E_6^2}{1728}=q-24q^2+\cdots .
+ \end{aligned}
+\]
+模形式的权 $k$ 意味着它在 $\tau\mapsto(a\tau+b)/(c\tau+d)$ 下乘上 $(c\tau+d)^k$，其中整系数矩阵行列式为一，同时要求在上半平面和尖点全纯。尖点形式的 $q$ 展开没有常数项。这里的 $E_4,E_6$ 分别有权四、六，$\Delta$ 为权十二的尖点形式。以后出现的 $\tau$ 可自由选择，不要求等于前节那张图的模量。
+
+将上面的三次式取 $X=3E_4,\ Y=2E_6$，判别式变成
+\[
+        4(3E_4)^3-27(2E_6)^2=108\cdot1728\Delta.
+\]
+因此可以保留三次式的判别式，用一组有理常数把运动学变量换成模形式。共同换尺度 $X\mapsto a^2X,\ Y\mapsto a^3Y$ 时，同权的每一项只多出相同的倍数。定义
+\begin{equation}\label{eq:an-cusp}
+                 \Psi_w=\Delta\sum_{I_w} e_{a,b}(3E_4)^a(2E_6)^{b-1}.
+\end{equation}
+
+\begin{prop}\label{prop:an-cusp}
+采用命题~\ref{prop:an-jac} 的数值输入，则逐系数作用给出有理向量空间的同构
+\[
+ \mathcal E_w^\vee\ \longrightarrow\
+      S_{2w+6}(\mathrm{SL}_2(\Z);\Q),\qquad
+      \lambda\longmapsto(\lambda\otimes1)\Psi_w.
+\]
+$\mathcal E_w^\vee$ 是从 $\mathcal E_w$ 到 $\Q$ 的线性函数全体。右边的有理结构按 Fourier 系数取。即使只把 $e_{a,b}$ 当作符号，$\Psi_w$ 的前 $h$ 个系数 $[q^1],\ldots,[q^h]$ 也足以还原它们。
+\end{prop}
+
+\begin{proof}
+采用模形式环定理 $M_*=\C[E_4,E_6]$，见 \href{https://pure.mpg.de/pubman/item/item_3120264_2/component/file_3120266/Rose_Introduction\%2Bto\%2Bmodular\%2Bforms_oa_2015.pdf}{Rose，\emph{Introduction to Modular Forms}，定理 2}。在固定权的单项式中，每次将 $E_4$ 的指数减三，$E_6$ 的指数便加二。若常数项和为零，写成相邻单项式的差的线性组合，每个差都含 $E_4^3-E_6^2$。反过来这个因子保证常数项为零。于是尖点形式正好由 $\Delta$ 乘低十二权的模形式给出。
+
+这里 $4a+6(b-1)=2w-6$。所以式~\eqref{eq:an-cusp} 中乘在各 $e_{a,b}$ 前的尖点形式逐个给出所求复基。若 $h=0$，两边都是零空间。若 $h>0$，像式~\eqref{eq:an-r} 那样提出最小 $b$ 对应的公因子，剩下的表达式是
+\[
+             R(q)=\frac{4E_6^2}{27E_4^3}
+                        =\frac4{27}-256q+O(q^2)
+\]
+的至多 $h-1$ 次多项式。将该多项式按 $R-4/27$ 展开，最低非零次不超过 $h-1$。由于 $R-4/27$ 的首项恰为一次，代回 $q$ 后最低次数不变。提出的公因子含 $\Delta$，恰好再增加一次。因此任一非零组合都能在前 $h$ 个 Fourier 系数中看到。这 $h$ 行组成的方阵可逆，元素是有理数，逆矩阵也有理，故得到有理基。
+
+最后由命题~\ref{prop:an-jac}，所有 $e_{a,b}$ 是 $\mathcal E_w$ 的一组有理基。因此 $\lambda$ 可以分别指定它们的像，这就说明为何同构的左侧要用对偶空间。
+\end{proof}
+
+\stephead{第一项为什么就是直角散射}
+把式~\eqref{eq:an-cusp} 中 $\Delta$ 换成首项 $q$，把 $E_4,E_6$ 换成常数项一。注意 $U(0)=3/4,\ V(0)=1/4$，所以
+\[
+              [q]\Psi_w=\sum e_{a,b}3^a 2^{b-1}=2^{w-3}G_w(0).
+\]
+若 $w=12$，有 $\Psi_{12}=\Delta(54A E_4^3 E_6+8B E_6^3)$。于是
+\[
+ \begin{pmatrix}[q]\Psi_{12}\\[1pt] [q^2]\Psi_{12}\end{pmatrix}
+         =\begin{pmatrix}54&8\\10368&-12288\end{pmatrix}\binom AB .
+\]
+这里用到 $3\cdot240-504-24=192$ 和 $-3\cdot504-24=-1536$。同一组 $A,B$ 可以由两次测角、两个低角矩、两个环面图的指定 Laurent 项，或两项 Fourier 系数读出。四次换表都能逆推，所需的外部输入却不同。
+
+\aside{\textbf{这条联系有多强？} 空间之间的同构由运动学三次式指定。我们没有证明这些数值就是某个尖点形式的临界 $L$ 值，也没有证明对应保持 Hecke 作用、周期多项式或动机结构。数值无关性使用奇值预印本。只讨论形式系数和相互换表时，用不到这个数论假设。}
+
+\verifytext{Lean 的 \texttt{Angular} 从对数展开定义卷积，\texttt{Jacobian} 证明非零子式判据，\texttt{ZetaInterface.all\_entries} 与 \texttt{rational\_dimension} 在显式的 \texttt{OddInput} 下对任意权证明数值无关和维数式。\texttt{checks/check\_angular.py} 用幂和递推验至权 28，再对权 50 以内的 47 个非空权核对有理角点、三种维数的角矩、ZZ 式 (47) 和尖点形式矩阵，另核两组读数的最坏误差。角矩的一般可逆性、从图到生成函数的识别及模形式环定理没有本地 Lean 证明。}

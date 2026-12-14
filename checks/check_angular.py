@@ -124,6 +124,20 @@ def formal_coefficients(limit):
         print(n,V[n])
 
 
+def noise(columns):
+    # Absolute, coordinatewise perturbations, in the unscaled coefficients.
+    for points,cost in [((0,R(1,2)),R(49600,289)),
+                        ((R(9,10),R(99,100)),R(1556648768000,2330667))]:
+        M=sp.Matrix([[p(t) for p in columns] for t in points])
+        T=M.inv()
+        assert T.norm(sp.oo)==cost
+        # The same errors (+1,-1) attain the worst case in the second row.
+        err=sp.Matrix([1,-1])
+        assert (T*err)[1]==cost
+        assert M*(T*err)==err
+        print("12 z",points,"inverse infinity norm",cost)
+
+
 def main():
     formal_coefficients(28)
     cases=0
@@ -138,6 +152,7 @@ def main():
         G,L=zz(w,h,cols)
         Q=fourier(w,h)
         if w==12:
+            noise(cols)
             print("12 J",J,"10D moments",T,"ZZ gamma",G,"Laurent",L,"Fourier",Q)
             assert Q==sp.Matrix([[54,8],[10368,-12288]])
             assert L==sp.Matrix([[R(-105,32),0],[R(-155,64),R(-15,16)]])
