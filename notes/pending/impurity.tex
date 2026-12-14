@@ -1,0 +1,263 @@
+\chapter{一颗杂质能量出什么}\label{ch:imp}
+\candidate{格点上的局部峰、总谱移与输运}
+
+只改变晶体上一个格点的势能。在杂质位置量一个能量很窄的窗口，信号随势强先升高再降低。换一种接线，量整块样品在同一窗口里总共多了还是少了态。局部信号最亮的那一刻，整块样品的变化恰好为零吗？
+
+先说实验怎样理想化。晶格是无限矩形格，每格一个轨道，不计自旋，晶格间距和 $\hbar$ 取一。干净晶格的最近邻色散为
+\[
+ e(k)=2a\cos k_1+2b\cos k_2,\qquad a\ge b>0.
+\]
+动量按布里渊区 $[-\pi,\pi]^2$ 平均，记 $\dd\mu=\dd^2 k/(2\pi)^2$。在原点加 $V\ket0\bra0$，其中 $\ket0$ 表示原点的格点态。始终固定能量 $x$，扫动的是实数 $V$。先取正能量靠外的一段
+\begin{equation}\label{eq:ip-band}
+ 2(a-b)<x<2(a+b),\qquad s=\sqrt{ab},\qquad
+ m=\frac{x^2-4(a-b)^2}{16ab}.
+\end{equation}
+这是 $0<m<1$ 的区间。端点为鞍点能量与带顶，先排除。
+
+\exampleguide{一颗单点杂质和干净晶格}{在固定能量下扫描势强}{局部峰位 $P$、半宽 $\Gamma$、总变化的正零点 $Z$}
+{秩一预解式、完整椭圆积分的周期表}{格林函数与谱移的关系}{把零点换成不含杂质的输运积分，再问三个数能否独立指定}
+
+\section{同一台谱仪，两种求和顺序}
+令 $H_V=H_0+V\ket0\bra0$，$R_V(z)=(z-H_V)^{-1}$，在 $\Im z>0$ 定义
+\[
+   g(z)=\bra0 R_0(z)\ket0=\int\frac{\dd\mu}{z-e(k)},\qquad
+   g(x+\ii0)=A-\ii B .
+\]
+对 $z=x+\ii\eta$，$-\Im(z-e)^{-1}/\pi$ 是中心在 $e$、面积一、半宽 $\eta$ 的洛伦兹峰。先把不同动量的峰相加，再令 $\eta\downarrow0$，干净晶格每格的态密度便是 $\rho(x)=B/\pi$。下面 $B>0$。
+
+\stephead{局部往返}
+由 $R_V-R_0=R_0V\ket0\bra0R_V$，左乘 $\bra0$ 后把含有 $\bra0 R_V$ 的项移到左边，
+\[
+ (1-Vg)\bra0 R_V=\bra0R_0,\qquad
+ R_V-R_0=\frac V{1-Vg}R_0\ket0\bra0R_0.
+\]
+取原点的矩阵元，得 $g_V=g/(1-Vg)$。另一方面，上式右端至多秩一。先对两个预解式作差再取迹，有
+\[
+      \tr(R_V-R_0)=\frac{V\bra0R_0^2\ket0}{1-Vg}
+                  =\frac{-V g'(z)}{1-Vg}.
+\]
+负号来自 $\dd (z-e)^{-1}/\dd z=-(z-e)^{-2}$。这里不曾取两个无穷大迹的差。
+
+\stephead{把虚部算完}
+为简洁，撇号从此指对 $x$ 求导。置
+\[
+       N=(1-VA)^2+V^2 B^2,\qquad C=BA'-AB'.
+\]
+分子分母同乘 $1-VA-\ii VB$。原点的态密度和整个晶格的态密度变化分别为
+\begin{align}
+ \rho_V(0;x)&=-\frac1\pi\Im g_V=\frac{B}{\pi N},\label{eq:ip-local}\\
+ \Delta\rho(x,V)&=-\frac1\pi\Im\tr(R_V-R_0)
+             =-\frac{V(B'+VC)}{\pi N}.\label{eq:ip-global}
+\end{align}
+第二行都已取上侧边界值，$\Delta\rho$ 没有再除以格点数。只改一个格点，除以整个样品的格点数会使我们要看的量消失。
+
+第一行的分母关于 $V$ 配方，第二行把二次式因式分解。只要 $C>0,\ B'<0$，就有三种可比的正势强，
+\begin{equation}\label{eq:ip-data}
+ P=\frac A{A^2+B^2},\qquad \Gamma=\frac B{A^2+B^2},\qquad
+ Z=-\frac{B'}C .
+\end{equation}
+相应的读数变为
+\[
+ \rho_V(0;x)=\frac1\pi\frac{\Gamma}{(V-P)^2+\Gamma^2},\qquad
+ \Delta\rho=\frac{VC(Z-V)}{\pi N}.
+\]
+$P$ 是峰出现的位置，$P+\Gamma$ 处降到一半。$Z$ 是总变化从正转负的位置。三个数全有能量单位。我们还欠一个证明，为什么这些导数存在，符号又确如所需？
+
+\section{把动量积分化成两根周期}
+定义以参数为自变量的椭圆积分
+\[
+ K(m)=\int_0^{\pi/2}\frac{\dd t}{\sqrt{1-m\sin^2t}},
+ \qquad E(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2t}\,\dd t.
+\]
+写 $K=K(m), E=E(m), K_c=K(1-m), E_c=E(1-m)$。
+
+\stephead{把两次平均拆开}
+固定 $u=k_2-k_1$，沿剩下的角度积分。由于
+\[
+ e=2\Re\{(a+b e^{\ii u})e^{\ii k_1}\},
+\]
+这次只需平均一个振幅为 $R=2|a+b e^{\ii u}|$ 的余弦。先取实数 $z>R$，令 $t=\tan(k_1/2)$，相位平移不影响整个周期的积分，
+\[
+  \frac1{2\pi}\int_{-\pi}^{\pi}\frac{\dd k_1}{z-R\cos k_1}
+   =\frac1\pi\int_{-\infty}^{\infty}\frac{\dd t}{(z-R)+(z+R)t^2}
+   =\frac1{\sqrt{z^2-R^2}}.
+\]
+按无穷远处 $1/z$ 的行为选支，解析延拓到上半平面。再用 $R^2=4(a-b)^2+16ab\cos^2(u/2)$，得到
+\begin{equation}\label{eq:ip-g}
+ g(z)=\frac2\pi\int_0^{\pi/2}
+   \frac{\dd t}{\sqrt{z^2-4(a-b)^2-16ab\sin^2t}} .
+\end{equation}
+
+\stephead{根号下的正负号}
+当 $z$ 从上方靠近 $x$，在 $\sin^2t=m$ 左边，根号倒数给实部。右边负实数从上半平面逼近，根号倒数给负虚部。左段令 $\sin t=\sqrt m\sin u$，则 $\dd t/\sqrt{m-\sin^2t}=\dd u/\sqrt{1-m\sin^2u}$。右段令 $\cos t=\sqrt{1-m}\sin u$，交换上下限后得到互补的积分。因此
+\begin{equation}\label{eq:ip-k}
+                      A=\frac K{2\pi s},\qquad B=\frac{K_c}{2\pi s}.
+\end{equation}
+
+\aside{\textbf{在什么地方可以求导？} 分点 $t_0$ 在开区间内，$\sin^2 t$ 在这里的导数非零。用 $q=4(a-b)^2+16ab\sin^2t$ 作局部坐标，长度 $h$ 的小区间里，积分的绝对值至多是常数乘 $\int |q-\Re(z^2)|^{-1/2}\dd q=O(\sqrt h)$，对靠近的 $z$ 一致。其余区间可以直接取极限。这样得到了连续的上侧边界值。式~\eqref{eq:ip-k} 给出的 $A-\ii B$ 在区间内每点附近都有全纯延拓。减去它，差函数的边界为零，由 Schwarz 反射延拓再用恒等定理，差在上侧邻域内也为零。因此可对式~\eqref{eq:ip-k} 求导。若直接对实轴上的被积函数求导，分点处将出现不可积的 $|t-t_0|^{-3/2}$。}
+
+\section{从一个杂质反推干净晶格的量}
+先将所有导数都改写为周期。记 $D_m=\dd/\dd m$。在 $0<m<1$ 上，
+\[
+  D_m E=\frac{E-K}{2m},\qquad
+  D_m K=\frac{E-(1-m)K}{2m(1-m)} .
+\]
+第一式只要将 $E$ 和 $K$ 的被积函数相减。第二式也可直接核实。令 $q=1-m\sin^2t$，则 $E-(1-m)K$ 的被积函数为 $m\cos^2t/\sqrt q$。减去 $2m(1-m)D_m K$ 的被积函数，剩下
+\[
+ m\left(\frac{\cos^2t}{\sqrt q}-\frac{(1-m)\sin^2t}{q^{3/2}}\right)
+   =m\,\frac{\dd}{\dd t}\left(\frac{\sin t\cos t}{\sqrt q}\right),
+\]
+端点均为零。把 $m$ 换成 $1-m$ 再加上链式法则的负号，得到
+\[
+ D_m K_c=\frac{mK_c-E_c}{2m(1-m)},\qquad
+ D_m E_c=\frac{K_c-E_c}{2(1-m)} .
+\]
+特别地 $K$ 严格递增，$K_c$ 严格递减，$m'=x/(8ab)>0$，故 $B'<0$。
+
+\stephead{两个导数合并为常数}
+令 $\mathcal L=K E_c+E K_c-KK_c$。其导数乘 $2m(1-m)$ 后为
+\[
+ \begin{aligned}
+ &(E-(1-m)K)(E_c-K_c)+(1-m)(E-K)K_c\\
+ &\hspace{20mm}+(E-K)(mK_c-E_c)+mK(K_c-E_c)=0 .
+ \end{aligned}
+\]
+当 $m\downarrow0$ 时 $K\to\pi/2$，$E_c\to1$。又 $K-E\le mK$，$K_c\le\pi/(2\sqrt m)$，故 $(K-E)K_c\to0$。于是 $\mathcal L=\pi/2$。代回式~\eqref{eq:ip-data} 所需的行列式，
+\begin{align*}
+ C&=\frac{m'}{4\pi^2s^2}(K_cD_m K-KD_m K_c)
+   =\frac{m'}{16\pi ab\,m(1-m)}>0,\\
+ Z&=4s(E_c-mK_c),\qquad D_m Z=-2sK_c .
+\end{align*}
+最后一步将 $D_m E_c-K_c-mD_m K_c$ 通分，$E_c$ 恰好消去。$Z$ 从 $4s$ 降到零。由 $B=\pi\rho$ 得
+\begin{equation}\label{eq:ip-dz}
+                       Z'(x)=-\frac{\pi^2}{2}x\,\rho(x).
+\end{equation}
+
+\begin{prop}\label{prop:ip-transport}
+用干净晶格群速度的平方定义两方向输运函数之和
+\[
+      \Phi(x)=\int|\nabla_k e|^2\,\delta(x-e)\,\dd\mu .
+\]
+在式~\eqref{eq:ip-band} 的外段有
+\begin{equation}\label{eq:ip-phi}
+       Z(x)=\frac{\pi^2}{2}\Phi(x)
+           =\frac{\pi^2}{2}\int_x^{2(a+b)}y\rho(y)\,\dd y.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+取区域 $\Omega_x=\{k:e(k)>x\}$。在它的边界上，外法向为 $-\nabla e/|\nabla e|$。因 $x$ 是正则值，沿等能线用法向的能量 $e$ 作一个坐标，体积元分出因子 $1/|\nabla e|$。于是 $\Phi$ 等于沿边界积分 $|\nabla e|$ 再除以 $(2\pi)^2$。对向量场 $-\nabla e$ 用散度定理，布里渊区两条相对的边界因周期性抵消，得
+\[
+        \Phi(x)=-\int_{\Omega_x}\nabla^2 e\,\dd\mu
+               =\int_{\Omega_x} e\,\dd\mu .
+\]
+最后一步用了两个余弦的二阶导数都等于自身的负值。按能量分层即给出命题中的积分。式~\eqref{eq:ip-dz} 从 $x$ 积到带顶，使用 $Z$ 在带顶趋于零，就得到第一个等号。
+\end{proof}
+
+\aside{\textbf{称量的是哪种运动？} 态密度给等能面上每个小段的权重正比于 $1/|\nabla e|$。输运函数多乘一个速度平方，慢的部分相对变轻。一个位置上的扰动，借助整个样品的谱移，给出了这个重新加权后的量。若还要算实际的直流电导，散射时间、占据与测量条件仍然缺一不可。}
+
+\section{两个读数在何处相遇}
+对齐式~\eqref{eq:ip-data} 的分母，得到
+\[
+                 Z-P=-\frac{B(AA'+BB')}{C(A^2+B^2)} .
+\]
+因此只需知道 $K(m)^2+K(1-m)^2$ 在哪里达到极小。对 $K$ 的被积函数求一阶、二阶导数，分子分别正比于 $\sin^2t,\sin^4 t$，故 $D_m K,D_m^2K>0$。平方后仍严格凸，再加上互补项，关于 $1/2$ 对称。所以在 $m<1/2$ 时 $Z>P$，在 $m>1/2$ 时 $Z<P$。两者只在 $m=1/2$ 相等。
+\begin{equation}\label{eq:ip-cross}
+   x_\times=2\sqrt{a^2+b^2},\qquad
+   P=\Gamma=Z=\frac{\pi s}{K(1/2)},\qquad
+   \rho_P(0;x_\times)=2\rho(x_\times).
+\end{equation}
+这里 $A=B$，峰上 $V=P=1/(2A)$，所以 $N=1/2$。局部信号恰好倍增，别处的改变量相加却把它抵消了。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=9.45cm,y=1.23cm,font=\small\sffamily]
+  \foreach \y in {1,...,4}{
+     \draw[Light] (0,\y)--(1,\y);
+     \node[Muted,left] at (0,\y) {$\y$};
+  }
+  \foreach \x in {0,.25,.5,.75,1}{
+     \draw[Light] (\x,0)--(\x,4);
+     \node[Muted,below] at (\x,0) {$\x$};
+  }
+  \draw[->,Ink] (0,0)--(1.05,0) node[right] {$m$};
+  \draw[->,Ink] (0,0)--(0,4.23) node[above] {势强除以 $s$};
+  \input{notes/pending/impurity-paths}
+  \node[Sea,fill=white,inner sep=1pt] at (.24,3.34) {$Z/s$};
+  \node[Rust,fill=white,inner sep=1pt] at (.84,2.17) {$P/s$};
+  \node[Ink,fill=white,inner sep=1pt] at (.8,.99) {$\Gamma/s$};
+  \fill[Rust] (.5,1.694426) circle (2.3pt);
+\end{tikzpicture}
+\illust{三种量随能量的变化。空心点由另一套动量积分直接求 $\pi^2\Phi/(2s)$。两端临界能量没有画入。}
+\end{minipage}\end{center}
+
+\begin{ex}[先核对符号]
+设 $a=b=1$，$x=2$，于是 $m=1/4$。在 $V\approx1.414$ 的峰上，全样品的变化仍为正。在 $V\approx2.688$ 时，总变化才归零。改取 $x=2\sqrt3$ 时，先后顺序颠倒。下表的 $P,\Gamma$ 两列在互补参数下交换位置，$Z$ 却没有这一对称性。
+\tighttable{\begin{tabular}{crrrrr}
+\toprule
+$m$ & $x$ & $P$ & $\Gamma$ & $Z$ & $\Phi$\\ \midrule
+$1/4$ & 2.0000 & 1.4137 & 1.8085 & 2.6877 & 0.54464\\
+$1/2$ & 2.8284 & 1.6944 & 1.6944 & 1.6944 & 0.34336\\
+$125/189$ & 3.2530 & 1.7878 & 1.5359 & 1.1158 & 0.22612\\
+$3/4$ & 3.4641 & 1.8085 & 1.4137 & 0.8126 & 0.16467\\
+\bottomrule
+\end{tabular}}
+\end{ex}
+
+\stephead{一条不应跨过的界线}
+设 $a>b$，改在 $0<x<2(a-b)$ 内取样。此时式~\eqref{eq:ip-g} 的根号下全为负，$A=0$。$B$ 的被积函数正比于 $(R^2-x^2)^{-1/2}$，对正 $x$ 严格递增，故 $B'>0$。因此
+\[
+       \rho_V(0;x)=\frac{B}{\pi(1+V^2 B^2)},\qquad
+       \Delta\rho=-\frac{VB'}{\pi(1+V^2 B^2)}.
+\]
+局部峰在 $V=0$，总改变量对每个 $V>0$ 都严格为负。尽管干净晶格的输运函数仍有定义，这里却没有正零点可供测量。带外离散束缚态也没有计入上述窗口。
+
+\section{三次读数中有没有一次是多余的}
+先问清“多余”的含义。给定 $a,b,x$，上面的积分当然算得出所有读数。这里问的是，在固定的代数参数上，若只许用代数数、$\pi$ 和已经记录的数做四则运算、开方乃至解代数方程，三个数里有没有一个能由另两个得到？
+
+\begin{inputthm}[四个周期的条件性输入]\label{in:ip-ell}
+设 $m\in\CZ\cap(0,1)$，椭圆曲线
+\[
+                  C_m:\quad y^2=t(1-t)(1-mt)
+\]
+没有复乘。采用 \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}{OpenAI，\emph{Monodromy and algebraic relations among periods}} 固定稿的相容呈现轨道结论及非复乘椭圆曲线的开像定理。于是 $K,E,K_c,E_c$ 在 $\CZ$ 上代数无关。
+\end{inputthm}
+
+为说明所调用的力度，把两条闭路与两种微分的积分排成表。按讲义第五章的取向，表为
+\[
+                 \Pi=4\begin{pmatrix}K&E\\ \ii K_c&\ii(K_c-E_c)\end{pmatrix},
+                 \qquad \det\Pi=-8\pi\ii.
+\]
+轨道结论要求成立的代数系数关系在 $g\Pi$ 上也成立。非复乘时允许整个 $\mathrm{GL}_2(\C)$，故这些表遍及可逆矩阵。一个多项式若在所有可逆矩阵上消失，就对任意矩阵 $M$ 加 $tI$，除至多两个 $t$ 外全为零。关于 $t$ 的多项式遂恒为零，取 $t=0$ 便回到 $M$。所以没有非零关系。表的四元与四个积分只差可逆的代数线性换元。这段推理指出了算术输入究竟在哪一步发挥作用。
+
+\begin{prop}[条件性]\label{prop:ip-ind}
+设 $a,b,x$ 是代数数并满足式~\eqref{eq:ip-band}。在引用定理~\ref{in:ip-ell} 的条件下，非复乘情形的 $P,\Gamma,Z$ 在 $\CZ(\pi)$ 上代数无关。用 $\Phi$ 换掉 $Z$，结论不变。若有复乘，$\Gamma/P$ 为代数数。
+\end{prop}
+
+\begin{proof}
+由记录的三个数，按下列顺序恢复四个积分，
+\[
+ \begin{aligned}
+ A&=\frac P{P^2+\Gamma^2},&
+ B&=\frac{\Gamma}{P^2+\Gamma^2},\\
+ K&=2\pi s A,& K_c&=2\pi s B,\\
+ E_c&=\frac Z{4s}+mK_c,&
+ E&=\frac{\pi/2-KE_c+KK_c}{K_c}.
+ \end{aligned}
+\]
+反过来，四个积分通过 Legendre 关系给出 $\pi$，由式~\eqref{eq:ip-k}、式~\eqref{eq:ip-data} 及 $Z$ 的公式给出三读数。两组数生成的域相同。在非复乘条件下，该域对 $\CZ$ 的超越次数为四。四个生成元 $\pi,P,\Gamma,Z$ 若有非零多项式关系，超越次数就至多为三。把 $\pi$ 加到底域以后仍留下三个独立数。式~\eqref{eq:ip-phi} 给出替换结论。
+
+若有复乘，考察周期格的形状 $\Z+\ii r\Z$，其中 $r=K_c/K>0$。取两条独立整圈可能给有限指数子格，清除分母后是否有非整数复乘不变。保持这个矩形格的非实乘数必须写作 $u+\ii vr$，其中 $u,v$ 为整数，$v\ne0$，因为一的像在格子里。再看 $\ii r$ 的像，其实部 $-vr^2$ 必为整数，故 $r^2\in\Q$。反过来清分母可构造这样的乘数。因此 $r=\Gamma/P$ 在复乘情形为代数数。
+\end{proof}
+
+\begin{ex}[用一个素数排除复乘]
+取 $m=125/189$。将曲线移成短 Weierstrass 形得到
+\[
+ j=256\frac{(1-m+m^2)^3}{m^2(1-m)^2}.
+\]
+在分数中数因子 $5$，$m$ 有三个，$1-m$ 和 $1-m+m^2$ 都没有，故 $j$ 的最简分母含 $5^6$。有理代数整数只能是整数，而复乘曲线的 $j$ 是代数整数，见 \href{https://math.mit.edu/classes/18.783/2015/LectureNotes21.pdf}{Sutherland，推论 21.12}。表中第三行可用非复乘判断。第二行却正好有 $K=K_c$，表明额外的对称性会使同一套判断失效。
+\end{ex}
+
+\readingnote{\textbf{与已有工作的关系。}
+格点格林函数可参阅 \href{https://arxiv.org/abs/2008.05544}{Kogan–Gumbs，式 (9)–(12)} 和 \href{https://doi.org/10.1063/1.1665693}{Morita 的矩形晶格计算}。谱移见 \href{https://muellergroup.lassp.cornell.edu/Basic_Training_Spring_2013/Field_Theory_files/brouwer_notes.pdf}{Brouwer，式 (4.17)–(4.18)}，等向超立方格的输运函数积分见 \href{https://arxiv.org/abs/1305.6999}{Arsenault–Tremblay，式 (22)}。这里要复核的是变号势强、局部峰、输运权重和周期域之间的对应。}
+
+\verifytext{\texttt{checks/check\_impurity.py} 独立先积一个动量，在 132 个参数点核对峰与过零势强。再将两方向速度平方直接放入等能线积分，$\pi^2\Phi/2$ 的最大相对差小于 $3\times10^{-14}$。另在 $6\times7$ 环面核对 20 次矩阵求逆。Lean 模块 \texttt{Impurity} 核查虚部、峰宽、导数代换与给定导数及带顶值后的定积分比较，\texttt{PeriodTable.impurity} 验证给定四元无关性后的域恢复。无穷晶格的边界值、散度定理和轨道定理未在本地形式化。}
