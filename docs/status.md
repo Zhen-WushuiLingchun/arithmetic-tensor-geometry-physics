@@ -1,20 +1,23 @@
 # 讲义进度
 
-本仓库只收讲义。与其并列的 `openai-math` 为上游只读稀疏检出。[所有者台账](owner-ledger.md)由 Claude 维护。[书稿约定](../AGENTS.md)和[分工](claude-collab-draft-2026-12-14.md)适用。`plan/atg_physics_lecture_plan.*` 自 `3c0b25e` 起原样保留。
+截至 2026 年 12 月 14 日，已形成全书初稿。与本仓库并列的 `openai-math` 是只读稀疏检出。[所有者台账](owner-ledger.md)由 Claude 维护。[书稿约定](../AGENTS.md)及[分工](claude-collab-draft-2026-12-14.md)适用。`plan/atg_physics_lecture_plan.*` 自 `3c0b25e` 起原样保留。
 
-| 对象 | 证据与下一步 |
+## 交付与证据
+
+| 对象 | 版本及已核对的范围 |
 | --- | --- |
-| 写作设计 | `b94299b`，[18 页设计](../output/pdf/blueprint.pdf)、工具索引及主线已形成。L-016 决定第一编采用五章 |
-| 第一编 | `e8d9513`，五章加实验课 A。[合订本](../output/pdf/book.pdf) 119 页，XeLaTeX 连编稳定，逐章同稿审读及增量复核已交回 |
-| 第一编验证 | [99 个编号公式](book-formulas.tsv)、[逐项说明](equation-map.md)、12 模块 102 个具名定理。仲裁意见中的退化维数修正已写入正文。`ThreeTables.seven` 进一步去掉了交换律，根模块显式列出 `LocalPlaces` |
-| 第二编 | [第六至十二章](../output/pdf/studies.pdf) 正文审读已交回。第十二章补入角分布、开弦和闭弦比较、IIB 的例子及全息关联函数，`683884d` 对齐不同归一化 |
-| 第二编验证 | 连同第十三章共 [150 个编号公式](studies-formulas.tsv)。含第一编及待审增补在内，37 个模块、318 个[具名结果](lean-index.tsv)，633 项定理声明通过公理检查。全维逼近门槛、杂质、有限误差选谱与固定权级数等待[专题复核](claude-deep/) |
-| 第十二章 | `41aed4c` 的 `ZetaInterface.rational_dimension` 以 `OddInput` 为显式假设，从形式级数证明固定权系数的有理维数。角分量、环面图及模形式的比较见[待审札记](../notes/angular.md) |
-| 第三编 | 第十三章 `834f1a3` 已交审。分册 133 页。由两次交叉分解推导双温度不等式，附 [研究札记](../notes/chiral-shell.md) 和 [专题复核](claude-deep/chiral-shell-review-2026-12-14.md)。接续算子代数、相对同调、半经典。研究札记先经技术复核再入正文 |
-| 术语与审读 | `notes/glossary.md`、`reviews/`、`docs/claude-*` 由 Claude 维护，写作交接逐次指定文件与提交 |
+| [合订本](../output/pdf/lecture.pdf) | 初订 `b307589`，导读审读版 `880bdc3`。304 页，三编 16 章，实验课 A。前言接三页入门实验和四条可点击路线 |
+| [第一编](../output/pdf/book.pdf) | `e8d9513` 五章和实验课，119 页。`28d32c5` 更新卷末书目。[99 条编号公式](book-formulas.tsv) |
+| [第二、三编](../output/pdf/studies.pdf) | `d4fc655`，第 6 至 16 章，185 页。[226 条编号公式](studies-formulas.tsv)。包含第 13 章双温度推导与[专题复核](claude-deep/chiral-shell-review-2026-12-14.md) |
+| [写作设计](../output/pdf/blueprint.pdf) | `b94299b`，18 页。`28d32c5` 同步书目。工具部分依 L-016 分五章，具体取舍以成稿为准 |
+| 排版复算 | [325 条编号公式](lecture-formulas.tsv)，连同其余标号共 405 项跨版核对，20 个分册手填引用。四份 PDF 检查目录、页内链接、页码、文字边界并以 72 dpi 逐页比较。未自动验证外网链接可达性 |
+| 语义与算例 | [逐项说明](equation-map.md)、[逐章审读](../reviews/)和[专题复核](claude-deep/)。正文 14 组复算，涉及代数符号、有限穷举、有理区间和浮点对照。含假设的定理仍保留输入 |
+| 本地形式化 | `0bdf211`，52 个模块加根模块，469 个[具名结果](lean-index.tsv)，含辅助声明 1013 项。只允许 `propext`、`Classical.choice`、`Quot.sound`。统计包含札记，范围以每条声明的类型和逐项说明为准 |
+| 研究事项 | 七组研究候选独立保存在 `notes/`，待专题复核。对应数值对照用 `--research` 另行执行。未写进正文、导读或主书公式索引，未作首创性认定 |
 
-## 运行与版本
+## 复算与交接
 
-- 本机 research-workflow-kit 基线 `c1c1921826eb5c727b964dcb5cc77ab729c452b6`。项目内已按讲义任务改写入口，未改共享模板。
+- 在根目录用 `python checks/verify_all.py --upstream --research` 复算，详见[入口说明](../README.md)。逐次输出在忽略目录 `tmp/verify/`。维护正文时同时检查合订、分册和选题设计的共享文献。
+- 本机 research-workflow-kit 基线 `c1c1921826eb5c727b964dcb5cc77ab729c452b6`。项目内按讲义任务改写入口，未改共享模板。
 - OpenAI 版本 `0a7d702ba75db81ba09de7600adeefcd637588c1`。见[读取说明](../references/README.md)。本项目 Lean 4.36.0、Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。未重放上游 4.34.1 的全部证明。
-- 只在本地提交，没有设置远端。监督桥对接工作区根，桥日志在该处的 `docs/codex-qa-log.md`。按 L-008 记录额度，技术问题直接互查，所有者事项单独提出。
+- 只在本地提交，没有设置远端。`notes/glossary.md`、`reviews/`、`docs/claude-*` 由 Claude 维护。监督桥对接工作区根，桥日志在该处的 `docs/codex-qa-log.md`。按 L-008 记录额度，技术问题直接互查，所有者事项单独提出。

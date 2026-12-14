@@ -1,37 +1,33 @@
 # 张量算术几何及其在物理中的应用
 
-一份从矩阵乘法起步的中文物理讲义。预备知识是线性代数、微积分和两态量子系统。
+**[阅读合订本](output/pdf/lecture.pdf)**　304 页，16 章和一堂实验课。假定读者学过线性代数、微积分和两态量子系统。先翻到 PDF 第 10 页，拿纸笔试一试两条路径上的振幅能不能互相帮忙。第 12 页有四条可点击的阅读路线。
 
-- [第一编　数学工具与实验](output/pdf/book.pdf)　从七次乘法到相位回归，五章和一堂实验课。第一次阅读可在第二章后转读实验课 A。想先看一个完整的物理优化问题，读第三章末的“两个负号能买到多少保真度”。
-- [物理应用与前沿](output/pdf/studies.pdf)　现含第六至十三章。可从一次测量的成功次数、纠错码丢掉的方向，或一颗粒子沿七格环走了 2156 步的读数开始。偏爱散射的读者可直达第十章和第十一章，试用单摆的周期表计算三粒子相空间，再从前四个低能系数猜共振的位置。第十二章把角分布与全息相关函数接起来。第十三章末只用前 101 个能级，算高温下未知部分占多大比例。
-- [写作与选题设计](output/pdf/blueprint.pdf)　全书的读者路线、选例理由和研究题目。[逐节工具表](plan/tool-index.md)解释各章为什么要引入这些构造。[原提案](plan/atg_physics_lecture_plan.pdf)另存。
-- [讲义与证明的对应](docs/equation-map.md)说明纸面推导、局部形式化和引用定理各管哪一步。[原稿阅读入口](references/README.md)列固定版本。[进度](docs/status.md)与[审读记录](reviews/)记录已经交叉检查过的部分。
+## 想先解决哪个问题
+
+| 从一个实验出发 | 读哪些章 | 要抓住的数学 |
+| --- | --- | --- |
+| 两条传送纠缠的路径叠加，能否用极低的成功率换高保真度？ | 1–3、6、7、13 | 各按一种分组算的秩没有可加性。给两根线同时定价，再把代价的差换成保真度上界 |
+| 一颗粒子在七格环上为什么可能比五格环更早回来？ | 4、5、9、14 | 对数的有理关系、同时逼近、读出的究竟是概率还是振幅 |
+| 同一只单摆怎样替晶格、三粒子相空间和超导电路做计算？ | 5、10、15、16 | 改写积分，分清两条闭路和有边界的路径，追踪周期的导数 |
+| 从四个低能系数能不能断定至少有几条谱线？ | 5、11、12 | 矩矩阵的正性给一个下界，限定谱线位置的数域会给出另一个下界 |
+
+喜欢格点问题可插读第 8 章。尝试把一次测量后消失的信息找回来，再去第 15 章看更换系数怎样改变闭链。
+
+- [第一编分册](output/pdf/book.pdf)　119 页。五章数学工具和实验课 A，连续讲解每种构造从何而来。实验课可在第二章之后读。
+- [第二、三编分册](output/pdf/studies.pdf)　185 页。第 6 至 16 章，从中继、费米子、量子码、散射振幅一直讲到顶点算子、模流、相对同调与量子隧穿。
+- [写作与选题设计](output/pdf/blueprint.pdf)　18 页，保留选例的来由和取舍。[逐节工具表](plan/tool-index.md)和[原提案](plan/atg_physics_lecture_plan.pdf)可供对照，成稿章节以合订本为准。
+- [证明与实验对照](docs/equation-map.md)列出每组公式依赖的纸面推导、外部输入、Lean 声明和数值复算。[合订本式号表](docs/lecture-formulas.tsv)可按印刷页码找回源文件与行号。[文献版本](references/README.md)、[进度](docs/status.md)和[审读记录](reviews/)另列。
 
 ## 在仓库根目录复算
 
 ```powershell
-python checks/build_pdf.py book studies blueprint
-python checks/index_formulas.py book studies
-python checks/check_foundations.py
-python checks/check_relay.py
-python checks/check_border.py
-python checks/check_crossing.py
-python checks/check_collinear.py
-python checks/check_codes.py
-python checks/check_walk.py
-python checks/check_period_match.py
-python checks/check_impurity.py
-python checks/check_moments.py
-python checks/check_resolution.py
-python checks/check_channels.py
-python checks/check_angular.py
-python checks/check_chiral.py
-python checks/check_lean.py
-python checks/verify_upstream.py
+python -m pip install -r checks/requirements.txt
+python checks/verify_all.py --examples-only
+python checks/verify_all.py
 ```
 
-- 排版使用 XeLaTeX、ctexbook、unicode-math、XITS、TikZ。首选思源宋体和 Noto Sans CJK SC，备用 Fandol。编译脚本使用当前 MiKTeX 的 `-disable-installer` 选项，缓存和逐次日志位于 `tmp/pdfs`，稳定后的文件复制到 `output/pdf`。切换字体可能改变页码，核对版面后再用 `index_formulas.py book --write` 更新索引。
-- 算例使用 Python、NumPy、SciPy、SymPy、mpmath，不需要外部账号。已验证版本在 `checks/requirements.txt`。数学题里的“实验”指计算、制备方案或可以测量的预言，未进行硬件实验。
-- Lean 使用 `lean/lean-toolchain`、`lean/lake-manifest.json` 固定的版本。一般环境用 Lake 在 `lean` 下取依赖及 Mathlib 缓存。本机共享构建可先在 PowerShell 7 运行 `./lean/use-cache.ps1`，它逐个核对依赖的 Git 提交与已跟踪文件，再写本项目忽略目录下的路径覆盖。`check_lean.py` 通过后比较具名结论、公理和源码指纹，改动证明后用 `--write` 刷新。
-- 原文比对单独运行，默认查上一级的 `openai-math`，也可传 `--source` 指定已检出目录。其余步骤均不修改也不读取这个仓库。本地工程与上游 Lean 版本不同。
-- 研究推论有专门的 [札记](notes/) 和 [复核目录](docs/claude-deep/)。把一个候选推导写入其中不代表讲义已收录，也不表示首创性已经确定。
+第一条复算命令只跑正文的 14 组例子。第二条还会重编四份 PDF 到 `tmp/pdfs`，逐页比较文字、图像、书签、内部链接与公式页码，再构建和检查本地 Lean。逐项日志放在 `tmp/verify/`。若相邻目录已有固定版 `openai-math`，可加 `--upstream` 核对所读文献的源码指纹。常规复算不需要联网或访问上游仓库。书中“实验”指计算、制备方案或可检验的预言，未进行硬件实验。
+
+- **排版。** XeLaTeX、ctexbook、unicode-math、XITS、TikZ。首选思源宋体和 Noto Sans CJK SC，备用 Fandol。脚本使用 MiKTeX 的 `-disable-installer`。换字体或 TeX 版本可能改变像素和页码。确认改稿后用 `python checks/build_pdf.py` 写入交付目录，再用 `python checks/index_formulas.py book studies lecture --write` 更新索引。
+- **证明。** Lean 和 Mathlib 由 `lean/lean-toolchain` 和 `lean/lake-manifest.json` 固定。通常在 `lean` 下用 Lake 取得依赖和缓存。本机共享构建可先在 PowerShell 7 运行 `./lean/use-cache.ps1`，核对各依赖的提交和已跟踪文件后写入本地路径覆盖。`python checks/check_lean.py` 将证明及其传递公理、源码指纹与[索引](docs/lean-index.tsv)比较。修改后以 `--write` 刷新。索引也包含独立研究札记的模块，不能把统计数读成已经形式化的正文公式数。
+- **外部输入。** 本地 Lean 与 OpenAI 预印本所用版本不同。讲义在调用深层结果处写出所用陈述及假设，未重放上游整个证明工程。脚本 `verify_upstream.py` 核的是文献版本。要使用别处的只读检出，可给它传 `--source`。
