@@ -8,7 +8,10 @@ import sys
 import numpy as np
 import sympy as sp
 from scipy import integrate, special
-from wkb_mathieu import row,u
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_mathieu import row,u
 
 if not __debug__:
     raise RuntimeError("run without -O")

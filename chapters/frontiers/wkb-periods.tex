@@ -37,7 +37,8 @@
  \draw[wire,->](3.075,.71) arc[start angle=90,end angle=438,x radius=2.61,y radius=.71];
  \draw[hot,<-](7.7,1.06) arc[start angle=90,end angle=438,x radius=3.08,y radius=1.06];
  \foreach \x/\t in {1/{-\theta_0},5.15/{\theta_0},10.25/{2\pi-\theta_0}}{
-    \node[dot]at(\x,0){};\node[below,inner sep=.85pt]at(\x,-.105){$\t$};}
+    \draw[Muted,densely dotted,thin](\x,-.13)--(\x,-1.17);
+    \node[dot]at(\x,0){};\node[below,inner sep=.85pt]at(\x,-1.21){$\t$};}
  \node[above,Sea]at(3.1,.83){$A$};\node[above,Rust]at(7.7,1.14){$B$};
 \end{tikzpicture}
 \illust{在复 $\theta$ 平面投影出两条闭路，各围住两个转向点。起始支的符号与方向合在一起选，使式~\eqref{eq:wkb-actions} 的两个数为正。}

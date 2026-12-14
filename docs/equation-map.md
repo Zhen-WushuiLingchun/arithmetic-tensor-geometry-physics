@@ -69,7 +69,7 @@
 | 9.18–9.19 失谐 | `Walk.seven_divides`、`thirteen_once`（清分母后余 78）、`test_four_ninths` | 望远镜求和、命中稳定性、归纳族和双环推论在正文。清分母前余 91，分母 $N^3$ 模 169 取负一 |
 | 10.1–10.3 两段时间和闭路 | `Matching.invert`、`steps`、`closed` 核验步数与两行符号的等价及计数 | 单摆、二项式展开和换元为纸面。`checks/check_period_match.py` 直接积分到转向点，枚举至 32 步并另从带尾界的级数复算 |
 | 10.4–10.7 质量壳与三体相空间 | `Matching.momentum`、`four_points`、`substitution`、`parameters` 核验判别式、三个一次因子与参数 | Lorentz 不变测度、方向数、积分的拆合、微分与根号的选择及阈值在正文。脚本另用线性插值换元核验 |
-| 10.8–10.10 两处数值及斜率 | `Matching.dparam`、`at_four`、`response` 核验参数导数、数值与读数的线性互换 | 互补能量、严格单调性、非复乘、换底域与 Wronskian 在正文。依赖命题 5.4。独立微分及无量纲常数另以 48 位计算 |
+| 10.8–10.10 两处数值及斜率 | `Matching.dparam`、`at_four`、`response` 核验参数导数、数值与读数的线性互换。`PeriodTable.normalized`、`two_energies` 由四项独立、Legendre 及反解公式推出四项观测独立 | 互补能量、严格单调性、非复乘、换底域与 Wronskian 在正文。依赖命题 5.4。独立微分及无量纲常数另以 48 位计算 |
 | 11.1–11.6 动量、Gamma 比和奇矩 | 物理输入和解析推导为纸面。后续 `Moments.agrees` 用从零起的幂次 | Green–Wen arXiv 版式 (4.2) 第一行取正 $1/(stu)$，第二行 k 下限按展开修正为 1。`checks/check_moments.py` 直接求 Gamma 导数、极点和、幂级数，并对照三次项 |
 | 11.7–11.9 正定性与 Gauss | `Parameters.equality_case`、`Moments.even_parameters` 以无关性输入核验偶数项最小解的参数联合独立 | Hankel 正定性、正交多项式、变号根、插值和唯一性为纸面。独立复算用 Cholesky 变换解广义本征值 |
 | 11.10–11.12 原塔 | `Parameters.linear_count`、`Moments.fixed` 核验线性无关输入下的一般下界，形式证明走权的线性张成 | 零化多项式、尾项修正和正权消元为纸面与复算。见[第一轮专题审读](claude-deep/string-moments-review-2026-12-14.md) |
@@ -103,7 +103,7 @@
 | 15.25–15.27 色散式 | 第十章的 Källén 多项式恒等式。色散核、边值、旋转射线与高能渐近未做 Lean | Laporta–Remiddi (10.8)、(10.10)、(10.14) 的十六倍归一化。`checks/check_sunrise.py` 独立比较扇区、色散积分与上半平面 Taylor 延拓 |
 | 16.1–16.4 周期与反周期 | `Transmon.diagonal` 实例化电荷矩阵 | Fourier 换基、相位边界和传递矩阵行列式为纸面。电路模型与色散定义来自 Koch (2.1)–(2.5) |
 | 16.5–16.9 作用量 | `Pendulum.slope`、`curvature`、`wronskian` 以 K、E 的导数和 Legendre 关系为假设 | 时间、面积、穿越与透射概率的区别由正文推导。引用 Airy 渐近及一致接合结果。`checks/check_mathieu.py` 对三组振幅独立求积 |
-| 16.10–16.16 闭路 WKB | `Pendulum.exact_term`、`numerators`、`coeff₁`、`coeff₂`、`wkb₁`、`wkb₂` 分别检查二阶全微分的代数部分、分子、表与给定导数递推下的约化 | 奇部、留数、一般约化在纸面。`checks/wkb_mathieu.py` 从 Riccati 递推生成有理算符 |
+| 16.10–16.16 闭路 WKB | `Pendulum.exact_term`、`numerators`、`coeff₁`、`coeff₂`、`wkb₁`、`wkb₂` 分别检查二阶全微分的代数部分、分子、表与给定导数递推下的约化 | 奇部、留数、一般约化在纸面。`checks/check_mathieu.py` 从 Riccati 递推生成有理算符 |
 | 16.17–16.19 阱底 | `Pendulum.invert_bottom` 代回三条反演方程 | Dunne–Ünsal (63)–(67) 的量子化作为输入，二项式、固定 N 和谐振子核对见正文。符号计算另由通用递推生成 |
 | 16.20–16.24 带宽 | `Transmon.test_iff`、`first_test` 证明有限三对角正定判据，`tail_square`、`integer_certificate`、`endpoint_scaling`、`subtract` 核验端点配方和两组三十三阶整数检验 | DLMF 28.8.2 决定全宽，DU (60) 只取相对量。两条无限尾巴与变分界在纸面。八个 R 各用 57 阶矩阵和有理区间复算 |
 | 16.25–16.29 三圈 | `Pendulum.differentiate`、`fluctuation`、`ground`，`Instanton.group`、`unique`、`remaining`。后两条以 `OddInput` 为条件，所求系数在有理线性组合内 | DU (58)–(59)、Escobar-Ruiz 等 (7)–(14) 给出输入。仅合并已发表的小数，未逐幅积分。已知解析部分、总值与合计另有分数运算核验 |

@@ -5,6 +5,10 @@ from fractions import Fraction as Q
 
 import mpmath as mp
 import sympy as sp
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_sunrise import start, continue_to, polynomial
 
 if not __debug__:
