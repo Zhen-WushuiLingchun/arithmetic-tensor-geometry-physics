@@ -7,9 +7,23 @@
 {谱点的对数、距离、共享一个比特的价格。}
 {第~\ref{ch:one} 章的对偶定理和直和规则。}
 {每道割给出一把尺，能分清两侧，却只能给线标 $0$ 或 $1$。}
-{在一条线上插点，再证明在平面中，一份共同信息恰好值凸包的半周长。}
+{用平面上的半周长给共同标签定价，再算两台中继合起来能省多少。}
 \input{chapters/guide/line}
 \input{chapters/guide/exterior}
 \input{chapters/guide/polygon}
 \input{chapters/guide/flats}
 \input{chapters/guide/crossing}
+
+\section{本章建立了什么}\label{sec:review2}
+
+\lead{新对象}
+定义~\ref{def:wire} 把两个站点的共同标签叫作线。定义~\ref{def:compatible} 规定同一张表添空站点后的价格，定义~\ref{def:flat} 要求所有二值线同时量出欧氏距离。定义~\ref{def:width} 只看点集。定义~\ref{def:geometry} 固定表和位置，对整套系统取上确界。
+
+\lead{本章证明}
+引理~\ref{lem:labelprice} 与命题~\ref{prop:normal}、\ref{prop:insert} 解决标签、删点与插点，给出整条谱直线。引理~\ref{lem:car} 导出一个指标的凸性，再得命题~\ref{prop:joint} 的同步凸性。给定复系数的谱平面，结合引理~\ref{lem:copy} 得到命题~\ref{prop:perimeter} 的半周长公式。命题~\ref{prop:codeintegral} 处理平面上的线性码表。
+
+\lead{引用定理}
+\ref{in:etg} 是 ETG 定理 1.1、5.3，负责存在性和一般维数的宽度公式。\ref{in:exterior} 是 ATG 定理 B.1，计算带分数的外幂极限。\ref{in:shifted} 是 ETG 定理 4.1，给两种展平的构造。它与式~\eqref{eq:cost-cross} 的下界一起才确定精确指数。
+
+\lead{第一次接着用}
+第三章在定义~\ref{def:modflat} 中保留相容性、换掉比较规则。定义~\ref{def:cost} 把共同标签的价格逐项相加。到式~\eqref{eq:cross-exp}，正方形上两条对角线的价格开始控制近似分解。

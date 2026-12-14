@@ -12,3 +12,19 @@
 \input{chapters/guide/prices}
 \input{chapters/guide/flags}
 \input{chapters/guide/transport}
+
+\section{本章建立了什么}\label{sec:review4}
+
+\lead{新对象}
+定义~\ref{def:weights} 规定怎样把各位加起来，定义~\ref{def:height} 把向量或张量在各位的对数长度加权相加。定义~\ref{def:gap} 量出局部读数离上界还差多少。定义~\ref{def:flag} 按缩小速度分出递降的子空间。高度记录大小，过滤还记得方向。
+
+\lead{本章证明}
+命题~\ref{prop:fieldprod} 用下列局部分解得到数域乘积公式。采用跨位比较定理后，命题~\ref{prop:budget} 控制局部缺口的总量，命题~\ref{prop:renyi} 用奇异值算出无穷位的读数。对整数矩阵，直接用显式公式定义读数，命题~\ref{prop:matrixproduct} 的证明就不依赖跨位比较的存在定理。命题~\ref{prop:twoflags} 给两套过滤找出一组共同适应的基。
+
+\lead{引用定理}
+\ref{in:localfields} 采用 \cite[讲义 13，定理 13.5、13.21]{LocFields} 的局部分解与乘积公式证明，局部范数换算见同文引理 13.19。\ref{in:adelic} 是 Adelic 定理 A.1，提供整套读数。\ref{in:bridge} 用 Adelic 第 A10 节的命题 A.12，在保留旁观指标时作比较。
+
+引用定理~\ref{in:grid} 采用 Adelic 第 G8 至 G10 节的网格和旗的结论，见定理 G.9 与引理 G.13。引用定理~\ref{in:transport} 采用同文定理 H.1。要换一个对象，先查式~\eqref{eq:heightcondition} 所在的查用页，尤其要核对高度和成组测试的条件。
+
+\lead{第一次接着用}
+第五章在命题~\ref{prop:linearize} 中将许多次数合成一次检验。引用定理~\ref{in:orbit} 后的说明第一次解释，为何需对整组检验同时作算术传递。仅知道两个向量有相同高度，推不出这一点。

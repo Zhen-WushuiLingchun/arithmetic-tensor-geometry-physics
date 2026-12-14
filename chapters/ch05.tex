@@ -6,11 +6,29 @@
  {路径相加，微分换基，把几份积分表作张量积，同时用整数去逼近若干个角度。}
  {独立常数的个数，允许误差和等待时间的关系。}
  {用算术变换检验多项式等式。用另一条关于小量的定理控制过快的近回归。}
- {普通绝对值为一的代数数也可以不是单位根。用有理近似直接试算，能预报下一次靠近，却很难排除后来有异常快的靠近。}
- {从头构造相位的比较矩阵，算一条椭圆曲线，最后把幅度误差和概率误差的时间指数分别算出来。}
+ {知道一个数不是单位根，仍不能排除它的幂异常快地靠近一。}
+ {先研究哪些关系成立，再计算振幅和概率两种误差的等待指数。}
+
+\noindent 前四章一直把表当作可操作的资源。本章看这个工具的第二个面向。表的一边记录路径，另一边记录微分，填进去的是积分。要检验几个积分是否满足同一个代数方程，先用第一章的直和与张量积，把多项式关系写成张量幂上的线性检验，见命题~\ref{prop:linearize}。若想让这次检验在改变算术坐标后仍成立，就遇到第四章的要求，必须让\emph{同一次}变换照顾全部分量。引用定理~\ref{in:transport} 说明算术传递要什么条件。对合格的周期表，从这些条件走到整条轨道还要用引用定理~\ref{in:orbit}。下面先看一次绕圈如何改变一格数。
 \input{chapters/guide/comparison}
-\input{chapters/guide/kummer}
-\input{chapters/guide/elliptic}
 \input{chapters/guide/words}
 \input{chapters/guide/approximation}
+\input{chapters/guide/exercises5}
+\section{本章建立了什么}\label{sec:review5}
+
+\lead{新对象}
+定义~\ref{def:period} 的比较矩阵把微分的坐标列送到积分列。定义~\ref{def:test} 用张量幂作线性检验。定义~\ref{def:algind} 说明，数独立到什么程度，取决于允许哪些系数和哪些多项式。
+
+\lead{本章证明}
+命题~\ref{prop:linearize} 逐项改写多项式。引理~\ref{lem:box} 给同时逼近的上界，引理~\ref{lem:subreturn} 借子空间定理排除过快的逼近，命题~\ref{prop:tau} 合并两者。命题~\ref{prop:unitary} 再把角度换成算子距离。这里用的是曲线周期系数条件，单凭超越性不能推出等待指数。
+
+命题~\ref{prop:phase-orbit}、\ref{prop:ellind} 分别用算出的轨道和给定的开像结果检验独立性。后者要求参数是所列范围内的代数数，且相应椭圆曲线没有几何复乘。两例都用了下面的周期轨道界。
+
+\lead{引用定理}
+\ref{in:orbit} 是 Mono 定理 7.3，保证关系沿轨道保持。\ref{in:odd} 是 Odd 定理 1.1、1.2，分别涉及奇值的代数无关和数值线性基。\ref{in:subspace} 是 \cite{Scope} 所列曲线周期子空间定理的整数特例，原文以 \texttt{integer\_subspace} 定位。
+
+\lead{第一次接着用}
+在式~\eqref{eq:one-phase} 中，把概率容差开平方后才用回归指数。本章最后一题把一个算子的回归同只测一对基向量的回归分开。第二编沿用周期表和数值基时，仍要先说明允许的系数域。
+
 \input{chapters/guide/summary}
+\input{chapters/guide/selftest}

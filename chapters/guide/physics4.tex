@@ -1,0 +1,61 @@
+\section{物理中的用法}\label{sec:physics4}
+本节用定义~\ref{def:height}、\ref{def:gap} 和命题~\ref{prop:renyi}、\ref{prop:matrixproduct}，从纠缠对算到素数处的缺口，再由整数数据反推熵的下界。
+
+\subsection{两能级系统的整条熵曲线}\label{sec:renyi}
+
+让同一物理系统分处两个实验室。只按长度量，$\ket{00}$ 和 $(\ket{00}+\ket{11})/\sqrt2$ 都读一。只按几何价格量，$\ket{00}+\eta\ket{11}$ 只要 $\eta\ne0$ 便都读成 $d\ln2$，$d$ 是两个站点间的距离。一种读法忽略站点，另一种忽略非零系数的相对大小。我们需要保留两类信息。
+
+现在不用猜 $P_v$ 的具体构造就能解这个问题。把非零矩阵 $M$ 的分量除以 $\|M\|_{\fro}$ 作纯态振幅。设两处相距 $d$，正奇异值为 $\sigma_1,\ldots,\sigma_r$。两方的 Schmidt 概率就是命题~\ref{prop:renyi} 中的 $q_i=\sigma_i^2/\|M\|_{\fro}^2$。这个式子也可直接对第二个指标求偏迹得到。约化矩阵为 $MM^\dagger/\|M\|_{\fro}^2$。式~\eqref{eq:renyi-price} 中的 $S_\alpha(q)$ 因而是纠缠熵，其中 $\alpha=\lambda/(2d+\lambda)$。一般多站点的读数不能一概这样解释。
+
+\begin{ex}[相同的秩，不同的纠缠]\label{ex:filter}
+固定素数 $p$ 和整数 $m\ge1$。取 $K=\Q(\ii)$，矩阵本身的分量都在 $\Q$，
+\[
+ M_m=\begin{pmatrix}1&0\\0&p^m\end{pmatrix},\qquad
+ \ket{\psi_m}=\frac{\ket{00}+p^m\ket{11}}{\sqrt{1+p^{2m}}}.
+\]
+用一个完全纠缠对，在一边施加滤波器 $\diag(p^{-m},1)$ 并只保留成功分支，就能得到这个态。滤波器的平方不超过单位阵，另一个结果可用 $\diag(\sqrt{1-p^{-2m}},0)$ 补足。由滤波后的模方，成功率为 $(1+p^{-2m})/2$。
+
+让能量较低的态为 $\ket1$，能量零，另一个态能量为 $E>0$。丢掉一边，剩下两级占据概率之比 $q_0/q_1=p^{-2m}=e^{-\beta E}$，即 $\beta E=2m\ln p$。这给出了一个温度的精确读法。它针对这个对角约化态，滤波本身无需借助热浴。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.55cm,y=4.2cm,>=stealth]
+ \draw[->] (0,0)--(6.52,0) node[right]{$m$};
+ \draw[->] (0,0)--(0,.88) node[above]{自然单位};
+ \foreach \i in {0,1,2,3,4,5,6}{\node[below] at (\i,0){\small $\i$};}
+ \draw[Muted,dashed] (0,.693147)--(6,.693147) node[right]{$\ln 2$};
+ \draw[wire,samples=65,domain=0:6] plot(\x,{2*ln(1+2^(-\x))-ln(1+2^(-2*\x))});
+ \draw[hot,samples=65,domain=0:6] plot(\x,{ln(2)-ln(1+2^(-2*\x))});
+ \foreach \i in {0,1,...,6}{
+ \fill[Sea] (\i,{2*ln(1+2^(-\i))-ln(1+2^(-2*\i))})circle(1.65pt);
+ \fill[Rust] (\i,{ln(2)-ln(1+2^(-2*\i))})circle(1.65pt);}
+ \node[Sea] at (3.8,.29){$S_{1/2}$};
+ \node[Rust] at (3.9,.56){$g_{v\mid2}$};
+\end{tikzpicture}
+\illust{$p=2,\ d=1,\ \lambda=2$。圆点给整数 $m$ 的值，实线只用于引导视线，$m=0$ 是比较的起点。}
+\end{minipage}\end{center}
+
+令 $d=1$。无穷处取 $w=1+\lambda/2$，$p$ 上各位取 $w=1$，从两个标量块合成便得
+\begin{align}
+ P_\infty(M_m)&=(1+\lambda/2)
+     \ln\big(1+p^{m\lambda/(1+\lambda/2)}\big),\notag\\
+ P_{v\mid p}(M_m)&=\ln(1+p^{-m\lambda}),&
+ P_{v\nmid p,\infty}(M_m)&=\ln2 .\label{eq:diagplaces}
+\end{align}
+第二式是 $p$ 上每一个位的读数。因为 $F_{v\mid p}=1$，$g_{v\mid p}=\ln2-\ln(1+p^{-m\lambda})$ 随 $m$ 严格增加。模 $p$ 的秩从 $m=1$ 起一直为一，已分不清这些矩阵。反过来，在普通复数处秩一直为二，$S_\alpha$ 却趋于零。两处用不同的办法看到了这场滤波的强度。
+\end{ex}
+
+若把 $M_m$ 整体乘一个标量，局部读数会变，缺口则因两项都加上 $\lambda\ln |c|_v$ 而不变。图中用的是整数代表。在一般实验里，换局域酉基还能保留 Schmidt 概率，未必保留各素位的缺口。必须给出选用的代数模型与基，才谈得上有限位的信息。
+
+\stephead{物理上的一次反查}
+若 $M$ 取整数代表，正的 Schmidt 概率为 $q_i$，记 $e_{p,i}$ 为式~\eqref{eq:padicmat} 所用的消元指数。把式~\eqref{eq:matrixproduct} 中的无穷位读数移开，得到
+\begin{equation}\label{eq:renyi-arithmetic}
+ S_\alpha(q)\ge
+   \ln r+\frac{\lambda}{2d}\ln\frac{r}{\|M\|_{\fro}^2}
+       +\sum_p\ln\frac{r}{\sum_i p^{-\lambda e_{p,i}/d}} .
+\end{equation}
+因此给出整数系数的总模方以及各阶子式共同含有的素因子，就能在不算约化矩阵特征值的情形下，给纠缠熵一个下界。取
+\[
+       M=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+       \quad d=1,\quad\lambda=2 .
+\]
+这里 $r=2,\ \|M\|_{\fro}^2=4$，行列式为 $-2$，所以只有 $p=2$ 处有非零贡献，指数为 $0,1$。前两项正好抵消，最后一项给出 $\ln(8/5)>0$。直接算 $MM^\dagger=2I$ 得确切答案 $\ln2$。在这个例子上直接算更快。下界的价值在于只知道整除性和总强度时仍能工作。若系数只知道实数近似值，不能擅自把近似的小数当成精确的整数比。

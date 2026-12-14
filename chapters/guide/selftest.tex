@@ -1,0 +1,31 @@
+\clearpage
+\section*{读者自测}\label{sec:reader-check}
+\addcontentsline{toc}{section}{读者自测}
+\markright{读者自测}
+\noindent 合上前面的书页，试着给每个回答配上一个算过的小例子。再用下半页的编号回查。
+
+\begin{enumerate}[leftmargin=2.1em,itemsep=4pt]
+ \item 张量算术几何是什么？用一两句话说清楚。
+ \item 它的对象分几层，每层是什么？
+ \item 哪几条是支柱定理？
+ \item 其中哪些本书已证明，哪些是引用？
+ \item 用它能看到哪些新视角，又做不到什么？
+\end{enumerate}
+
+\stagesep
+\upline{解答与回查}
+
+\lead{一}
+先固定表和局域变换，再用相容的谱价格把变换的约束写成几何不等式。要控制近似变换，进一步比较同一组系数的大小、分母和整除性。见定义~\ref{def:restriction}、\ref{def:compatible}、\ref{def:modular}。
+
+\lead{二}
+沿本书的五层，依次是表与操作（定义~\ref{def:table} 至~\ref{def:cut}），谱点与价格（定义~\ref{def:spectrum} 至~\ref{def:asymptotic}），谱平坦和几何价格（定义~\ref{def:wire} 至~\ref{def:geometry}），模比较、各位、高度与过滤（定义~\ref{def:absolute} 至~\ref{def:cost}、\ref{def:weights} 至~\ref{def:flag}），周期比较矩阵及其检验（定义~\ref{def:period} 至~\ref{def:algind}）。
+
+\lead{三}
+从变换问到价格，查命题~\ref{thm:strassen}。问距离能否同时实现，查引用定理~\ref{in:etg}、\ref{in:modflat}。问近似变换的代价，查引用定理~\ref{in:two}。问各位的读数和成组的算术传递，查引用定理~\ref{in:adelic}、\ref{in:transport}。问周期等式、奇值与数值基、逼近速度，分别查引用定理~\ref{in:orbit}、\ref{in:odd}、\ref{in:subspace}。
+
+\lead{四}
+上一答中，Strassen 对偶本书已证，其余列作外部输入。有了谱平面，本书还证明半周长公式（命题~\ref{prop:perimeter}）。给定双误差定理，本书证明相关界（命题~\ref{prop:correlation}）。这类条件证明的起点见第~\ref{sec:toolmap} 节。
+
+\lead{五}
+两种展平相加能省到指数 $\sqrt2$，却不保证成功率（引用定理~\ref{in:shifted}、命题~\ref{prop:pfcurve}）。同一个子式能同时限制两种误差，却要知道分母（命题~\ref{prop:twocut}）。轨道能排除等式，逼近速度还要另证（命题~\ref{prop:phase-orbit}、\ref{prop:tau}）。

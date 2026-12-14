@@ -1,0 +1,180 @@
+\section{张量算术几何是什么}\label{sec:overview}
+
+\noindent\textbf{张量算术几何把张量的局域变换问题化为带几何位置的数值比较，并用系数的大小、分母和整除性控制近似变换。}
+
+\lead{第一层　固定表和操作}
+先从一张每个下标只取 $0,1$ 的三阶表出发，
+\[
+       D(z)=e_0\otimes e_0\otimes e_0+
+                      z\,e_1\otimes e_1\otimes e_1,\qquad z\in\C^\times .
+\]
+这里 $e_0,e_1$ 是两列标准基，$\C^\times$ 表示非零复数。每个下标单独放在一个站点。固定这种分组后，每处各施一个线性映射，能把 $Y$ 变成 $X$ 就写 $X\le Y$，见定义~\ref{def:table}、\ref{def:restriction}。矩阵可以逐站相乘，故 $X\le Y\le Z$ 推出 $X\le Z$。对上式，第一处用 $\diag(1,z^{-1})$，其余用单位阵，就有 $D(1)\le D(z)$。把 $z^{-1}$ 换成 $z$ 又能变回来。凡是随限制不增加的数，在这两张表上都得相等。
+
+\lead{第一次使用}
+下一节把矩阵乘法写成表~\eqref{eq:mmtensor}，用七项分解给出一个限制。定义~\ref{def:combine} 至~\ref{def:cut} 让我们能问，需要的最少项数和能取出的最多项数之间夹着什么？式~\eqref{eq:cutbound} 用矩阵秩回答这件事。要把许多份合起来比较，本章还会证明命题~\ref{thm:strassen}。
+
+\aside{\textbf{五层对象}\quad 表和局域操作 $\longrightarrow$ 谱点和价格 $\longrightarrow$ 欧氏谱系统 $\longrightarrow$ 模比较、各位、高度与过滤 $\longrightarrow$ 周期比较矩阵。先跟着 $D(z)$ 看哪些信息被保留。编号指向本编正式定义及证明。}
+
+\clearpage
+\upline{第二层　谱点怎样把许多操作变成一个数}
+
+取三个站点组成的集合 $S$，把三阶对角表记为 $D_S(2)$ 和 $D_S(3)$。前者在 $(1,1,1)$、$(2,2,2)$ 两格各写一，后者再添 $(3,3,3)$ 一格。直和保留各自的组号，得到 $2+3$ 个对角项。按站点的积把两个下标排成一对，得到 $2\times3$ 个。图中的每一格代表一个对角项。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.72cm,y=.63cm]
+ \foreach \x/\i in {0/1,1/2}{
+  \draw[Sea,fill=Cloud] (\x,0) rectangle ++(1,1);
+  \node[Sea] at (\x+.5,.5) {$a_{\i}$};
+ }
+ \foreach \x/\i in {2.25/1,3.25/2,4.25/3}{
+  \draw[Rust,fill=Rust!7] (\x,0) rectangle ++(1,1);
+  \node[Rust] at (\x+.5,.5) {$b_{\i}$};
+ }
+ \foreach \i in {1,2}\foreach \j in {1,2,3}{
+   \draw[Ink,fill=Pale] (7.1+1.9*\j,1.5-\i) rectangle ++(1.9,1);
+   \node at (8.05+1.9*\j,2-\i) {$(a_{\i},b_{\j})$};
+ }
+ \node[Ink,below] at (2.62,-.82) {直和，保留组号};
+ \node[Ink,below] at (11.85,-.82) {按站点的积，保留一对};
+\end{tikzpicture}
+\end{minipage}\end{center}
+
+对于一张任意的表，并没有现成的“标签数”。能否找一个读数 $\varphi$，使它遇到第一种接法时相加，遇到第二种时相乘，局域操作又不能增加它？还要求它在一份单位上读一，在零表上读零。这几项合起来就是定义~\ref{def:spectrum} 的\term{谱点}。把读数取二进对数，得到定义~\ref{def:price} 的\term{价格}，独立使用两份时价格相加。
+
+\stephead{回到两项的表}
+上一页的 $D(1)$ 就是 $D_S(2)$，只把下标 $0,1$ 换成了 $1,2$。它是两个单位的直和，因此每个谱点读二。刚才第一处的矩阵可逆，两个方向各用一次单调性，便得到
+\[
+           \varphi(D(z))=\varphi(D(1))=2,\qquad h(D(z))=1 .
+\]
+整个推理不需要先求出全部谱点。它还说明，想靠普通谱点从 $D(z)$ 中读出 $z$ 本身，选多少个都不成。
+
+\lead{支柱与第一次使用}
+第~\ref{sec:operations} 节先把表展平，证明每一道非平凡割的矩阵秩都给一个谱点。命题~\ref{thm:strassen}（Strassen 对偶，本书证明）更进一步。对所有谱点都有 $\varphi(X)\le\varphi(Y)$，恰好等价于定义~\ref{def:asymptotic} 的渐近限制。这里允许许多份共用一个每份成本趋零的额外标签。命题~\ref{prop:asymprank} 第一次用严格比较的结论求渐近秩。把“所有谱点”缩成“所有割”，便失去了这一证明。
+
+\stephead{试着反用一次}
+能从 $n$ 份二值共同标签中取出 $n$ 份三值共同标签吗？即使多带一个 $m_n$ 值的共同标签，按任一谱点计数，仍须
+\[
+             3^n\le m_n 2^n,\qquad
+             \frac{\log_2 m_n}{n}\ge\log_2(3/2)>0 .
+\]
+多带的成本不可能按份趋零。这个否定只需找到一个不通过的检验。要从所有检验都通过推出可行，才需要对偶定理较难的方向。
+
+\clearpage
+\upline{第三层　让同一个读数同时看见三条边}
+
+取三个点 $A=(0,0),B=(1,0),C=(0,1)$。给每对点之间放一根二值线，希望 $AB,AC,BC$ 依次读出 $1,1,\sqrt2$。用割 $A\mid BC$ 的矩阵秩取二进对数，只能给出 $1,1,0$。换一道割，不过是改变哪一条边读零。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \s in {0,1}{
+  \begin{scope}[xshift={\s*6.05cm}]
+  \ifnum\s=0
+   \draw[wire] (0,2.15)--(0,0)--(2.15,0);
+   \draw[Light,thick] (0,2.15)--(2.15,0);
+   \draw[cut] (-.5,1.39)--(1.39,-.5);
+   \node[Muted] at (1.4,1.42) {$0$};
+   \node at (1.1,-.8) {割 $A\mid BC$};
+  \else
+   \draw[wire] (0,2.15)--(0,0)--(2.15,0);
+   \draw[hot] (0,2.15)--(2.15,0);
+   \node[Rust] at (1.47,1.47) {$\sqrt2$};
+   \node at (1.1,-.8) {按平面距离定价};
+  \fi
+  \node[Sea] at (-.28,1.07) {$1$};
+  \node[Sea] at (1.07,-.27) {$1$};
+  \foreach \x/\y/\t in {0/0/$A$,0/2.15/$C$,2.15/0/$B$}{
+   \node[person] at (\x,\y) {\t};
+  }
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{minipage}\end{center}
+
+定义~\ref{def:wire} 先把一根二值线的价格读作线长。真正的要求是，在任意有限个站点上，用\emph{一个}缩放过的对数谱点给所有表定价。在图上添一个不工作的站点，旧表的价格必须保持。再要求任意两点之间的二值线恰好值它们的欧氏距离。整个平面上这样的一套系统叫作\term{谱平坦}，逐条条件见定义~\ref{def:compatible}、\ref{def:flat}。
+
+\stephead{一份标签和三份标签}
+三条边若各取一根独立的二值线，价格相加是 $2+\sqrt2$。若三点共用同一标号，即 $D(1)$，命题~\ref{prop:perimeter} 给出的价格是凸包半周长 $1+\sqrt2/2$。上一页的 $h=1$ 也没变。这里把一份三方共同标签的价格单位换成了 $1+\sqrt2/2$，从而三根线才能同时按图上的长度计价。
+
+\lead{支柱与第一次使用}
+第二章用命题~\ref{prop:normal} 核对删点，命题~\ref{prop:insert} 处理插点，从头做出谱直线。平面上先给定这样的系统，再证明半周长公式。任意维存在性和一般平均宽度公式（定义~\ref{def:width}）采用引用定理~\ref{in:etg}（ETG 定理 1.1、5.3）。命题~\ref{prop:codeintegral} 随即把一类线性码的价格写成割秩的积分。
+
+\stephead{添加一个空站点}
+只取 $AB$ 上的一根二值线，价格是一。把 $C$ 也画进图中，在它的位置补一维因子 $1$。若仍用同一个未缩放的谱点值 $2$，三角形的价格单位会把 $AB$ 的线价算成 $1+\sqrt2/2$。怎样避免这种矛盾？让新图上的谱点值为 $x$，解
+\[
+               (1+\sqrt2/2)\log_2 x=1 .
+\]
+可见读数 $x$ 必须小于二。两幅图上不变的是同一根线的价格。
+
+\clearpage
+\upline{第四层之一　允许误差以后，怎样保住下界}
+
+把第一处的下标排成行号，其余下标排成列号。删去零列，$D(z)$ 的展平就成了 $\diag(1,z)$。只要 $z\ne0$，秩始终是二。但把最后一格换成零，秩立刻变成一，改动只有 $|z|$。若容许通常意义下的小误差，精确秩的下界未必保得住。
+
+\stephead{加上另一种大小}
+非零整数若被 $128$ 整除，它的绝对值至少为 $128$。若允许先把这样的整数除以 $2^{10}$，下界就只剩 $1/8$。于是分母也得记住。定义~\ref{def:absolute}、\ref{def:place} 在每个素数处用绝对值度量整除性。命题~\ref{prop:product} 证明，对同一个非零有理数，连同通常的绝对值在内，这些读数之积恰好为一。
+
+定义~\ref{def:errors} 把一张表写成 $Y=Z+G+L$，分别要求
+\[
+       Z_i\in2^{-b}\Z,\qquad G_i\in2^q\Z,\qquad
+       \|L\|_{\fro}\le\eps\|Y\|_{\fro}.
+\]
+最后一个范数把所有格子的绝对值平方相加再开根。$G$ 在二进绝对值下小，$L$ 在通常的长度下小。两项可以落在同一格里。第~\ref{sec:minor} 节第一次把两种小量用到同一非零子式，证明单个割上的命题~\ref{prop:twocut}。
+
+\lead{支柱与第一次使用}
+若还要作张量幂和复合变换，就得约束矩阵本身的分母和大小。高度、模比较、模谱点和模谱平坦依次见定义~\ref{def:dyadic} 至~\ref{def:modflat}。引用定理~\ref{in:modflat}、\ref{in:two}（ATG 定理 5.8、8.1、1.1）把比较放到整个欧氏平面。命题~\ref{prop:percopy} 先处理整数同余与每份下界，命题~\ref{prop:correlation} 再用后者约束复数表的归一化内积。
+
+\stephead{检验方向}
+比如上一页的三点共享 $Y=D(1)$。任意整数表 $Z$ 若逐格与 $Y$ 模二相同，第一个命题就给出 $\Pcal(Z)\ge w(Y)=1+\sqrt2/2$。左边是在所有系统中逐表取的上确界，右边是每套系统都会给出的标签成本，见定义~\ref{def:geometry}、\ref{def:cost}。反过来，价格相等推不出同余。$Z=3Y$ 和 $Y$ 的价格相同，$Z=2Y$ 也如此，但后者模二是零。
+
+\clearpage
+\upline{第四层之二　把同一组数送到各处去读}
+
+在 $D(z)$ 中取 $z=(3+4\ii)/5$。通常的复绝对值满足 $|z|=1$，所以 $|z^n|=1$ 对所有正整数 $n$ 成立。但它的分母里有五。把 $\ii$ 看成 $x^2+1=0$ 的一个根，模五时有两个选择，$2$ 和 $-2$。把这两个根逐位延续，便得到两种量法。在这两处，$z$ 的大小分别为 $5,1/5$，见第~\ref{sec:adelic} 节的计算。
+
+\stephead{归一化把分母藏到哪里去了}
+譬如同一条射线有两个代表 $(3,4)$ 和 $(3/5,4/5)$。把每个位上向量的长度取对数，再按定义~\ref{def:weights}、\ref{def:height} 加权，得到\term{高度}。在有理数上，各处权重都为一。只把有贡献的两处写出来，
+\tighttable{\begin{tabular}{@{}lccc@{}}
+\toprule
+系数列 & 通常长度 & 五进最大范数 & 对数高度\\
+\midrule
+$(3,4)$ & $5$ & $1$ & $\ln5$\\
+$(3/5,4/5)$ & $1$ & $5$ & $\ln5$\\
+\bottomrule
+\end{tabular}}
+第二行的 $5$ 来自 $|3/5|_5=|4/5|_5=5$。通常长度减少的对数恰好在有限位补回。对任意数域，命题~\ref{prop:fieldprod} 说明为何同时缩放各分量不改高度。
+
+\lead{支柱与第一次使用}
+怎样同时量系数大小和站点间的距离？引用定理~\ref{in:adelic}（Adelic 定理 A.1）给出一套几何读数及各位上的局部读数。把允许的上界和实际读数相减，就是定义~\ref{def:gap} 的缺口。命题~\ref{prop:budget} 立即把所有位的平均缺口之和压到高度给出的界内。命题~\ref{prop:matrixproduct} 还在整数矩阵上给出一个能独立证明的版本。
+
+\stephead{从大小到方向}
+若一个对角矩阵沿三个坐标轴分别乘 $t^2,t,1$，当 $t$ 趋于零，哪些向量至少按 $t$ 缩小？哪些至少按 $t^2$ 缩小？这些方向构成一层套一层的子空间，即定义~\ref{def:flag} 的过滤。第~\ref{sec:filtration} 节由此开始。引用定理~\ref{in:transport}（Adelic 定理 H.1）在列明的几何与高度条件下，让整批测试共用同一对嵌入。若每测一项都另换一对，便无法比较各项的组合。
+
+\aside{\textbf{一个反证}\quad 若 $z^q=1$，在每一位上都应有 $|z|_v^q=1$。上面第一处读数 $5$ 已把这个可能排除。这说明 $z$ 不是单位根，却没有给出 $|z^q-1|$ 随 $q$ 改变的最佳下界。}
+
+\clearpage
+\upline{第五层　积分表上的关系怎样检验}
+
+承接上一页，取 $z=(3+4\ii)/5$。写 $z=e^{2\pi\ii\theta}$。角度 $\theta$ 以周计，$z^q=1$ 等价于 $q\theta$ 是整数。$\theta$ 还能否满足别的代数方程？把从 $1$ 走到 $z$ 的圆弧和绕原点逆时针一周的整圈各作一行，沿两条路分别积两种微分，
+\[
+ \begin{array}{c|cc}
+     &\dd x/(z-1)&\dd x/x\\\hline
+  \text{圆弧}&1&\log z\\
+  \text{整圈}&0&2\pi\ii
+ \end{array}
+ \qquad \theta=\frac{\log z}{2\pi\ii}.
+\]
+$\log z$ 的支由所走的弧决定。弧上多走一圈，相当于把第二行加给第一行。这张表第一次在式~\eqref{eq:period-table} 算出。定义~\ref{def:period} 说明它在比较哪两套坐标。
+
+\stephead{从多项式回到线性代数}
+记上表为 $\Pi$。若要检验 $\log z$ 与 $2\pi\ii$ 的乘积，这个乘积就出现在两份表的张量积中，
+\[
+   (\Pi\otimes\Pi)_{(1,2),(2,2)}=\Pi_{12}\Pi_{22}.
+\]
+每多乘一项就多拿一份表。定义~\ref{def:test} 和命题~\ref{prop:linearize} 把一般的多项式关系化为直和与张量幂上的线性检验，此步本书证明。接着想把一个成立的关系搬到一整族变换后的表上，就需要额外的算术根据。
+
+\lead{支柱与第一次使用}
+引用定理~\ref{in:orbit}（Mono 定理 7.3）给相容呈现的周期表提供了这种根据。命题~\ref{prop:phase-orbit} 用它判断这两个数的代数无关性，含义见定义~\ref{def:algind}。单单证明 $\theta$ 无理，上一页的一次整除性检验已经够用。若问 $q\theta$ 与整数能靠得多近，命题~\ref{prop:tau} 则使用另一项输入，即引用定理~\ref{in:subspace}（曲线周期的 \texttt{integer\_subspace}）。
+
+\aside{\textbf{书名的范围}\quad 狭义的 ATG~\cite{ATG} 集中处理第三章的比较。本书还讲这套方法依赖的欧氏张量几何，以及同一系列中跨位比较、周期关系和逼近的结果。读到一个结论，先看它保留了哪种操作，再看它用了哪一条定理。}
+
+\clearpage

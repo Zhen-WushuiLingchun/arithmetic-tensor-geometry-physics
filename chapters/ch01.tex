@@ -7,8 +7,24 @@
  {每一道割的矩阵秩，以及保留它的三种运算规则的函数。}
  {从分量运算出发，建立渐近比较的对偶定理。}
  {矩阵消元能数清两方之间至少需要多少个标签。}
- {三方时可用整族函数作判断。读者将亲手构造其中一种，再看怎样证明这一族已经够用。}
+ {三方共享七个标号，能制备三对纠缠吗？先构造一族函数，再证明它们够用。}
+\input{chapters/guide/overview}
 \input{chapters/guide/tables}
 \input{chapters/guide/operations}
 \input{chapters/guide/duality}
+\input{chapters/guide/physics1}
 \input{chapters/guide/exercises1}
+
+\section{本章建立了什么}\label{sec:review1}
+
+\lead{新对象}
+表与站点见定义~\ref{def:table}。限制、按站点的积与直和、共同标签见定义~\ref{def:restriction} 至~\ref{def:unit}。要量一张表，可以问最少消耗、最多取出和切开以后各是多少，见定义~\ref{def:ranks}、\ref{def:cut}。定义~\ref{def:spectrum}、\ref{def:price} 把这些操作变成数的运算。定义~\ref{def:asymptotic} 规定在多少额外开销下比较许多份。
+
+\lead{本章证明}
+割秩给出式~\eqref{eq:cutbound} 的两面界，也是一个谱点。引理~\ref{lem:separate} 把一次分离变成一个谱点。它给命题~\ref{thm:strassen} 较难的方向，即所有谱点都通过，就有渐近限制。命题~\ref{prop:asymprank} 进而把渐近秩写成最大谱点值。
+
+\lead{引用定理}
+本章没有单列引用定理。Strassen 对偶在这里有证明，证明中的紧性等基础结果仍按正文所列取用。
+
+\lead{第一次接着用}
+第二章从定义~\ref{def:wire} 的二值线开始，用同一个谱点给多条线定价。引理~\ref{lem:labelprice} 第一次把标签的个数换成长度乘对数。到命题~\ref{prop:insert}，我们还要反过来，从一批比较推出所需谱点的存在。

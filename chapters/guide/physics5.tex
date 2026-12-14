@@ -1,0 +1,16 @@
+\section{物理中的用法}\label{sec:physics5}
+本节用定义~\ref{def:period} 至~\ref{def:algind}、命题~\ref{prop:linearize} 与引用定理~\ref{in:orbit}、\ref{in:odd} 检验周期关系，再用命题~\ref{prop:tau} 计算量子回归的时间指数。
+
+\input{chapters/guide/kummer}
+\input{chapters/guide/elliptic}
+
+\subsection{散射常数在什么条件下可以分开}
+引用定理~\ref{in:odd} 分别给了两种检验。例如权六的物理系数只含 $\pi^6,\zeta(3)^2$，可以直接用这两个数作基，理由见第~\ref{sec:words} 节。遇到别的权，也可以先看会不会只用到奇值的代数无关。
+
+\begin{ex}
+若在一组振幅展开里出现
+\[
+      A(s,t)=a(s,t)\zeta(3)\zeta(7)+b(s,t)\zeta(5)^2,
+\]
+固定在使 $a,b$ 取代数数的运动学点。若 $A=0$，由引用定理~\ref{in:odd} 第一条，$a=b=0$。若 $a,b$ 只是任意实数，取 $a=\zeta(5)^2,\ b=-\zeta(3)\zeta(7)$ 就是反例。若讨论的是形式多项式恒等式，先逐个动量单项式比较系数。若另有限制 $s+t+u=0$，得先消去一个变量。一个固定角度可能把两个不同的运动学多项式压成同一条曲线，常数的独立性不能解除这个几何限制。
+\end{ex}

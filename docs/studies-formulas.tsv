@@ -247,7 +247,7 @@ eq:mathieu-split	16.21	168	chapters/frontiers/bandwidth.tex	16
 eq:ground-width	16.22	168	chapters/frontiers/bandwidth.tex	25
 prop:charge-tail	16.5	169	chapters/frontiers/bandwidth.tex	59
 eq:tridiagonal	16.23	169	chapters/frontiers/bandwidth.tex	77
-ex:charge-certificate	16.6	169	chapters/frontiers/bandwidth.tex	88
+ex:charge-certificate	16.6	170	chapters/frontiers/bandwidth.tex	88
 eq:charge-cert	16.24	170	chapters/frontiers/bandwidth.tex	100
 eq:du-link	16.25	171	chapters/frontiers/three-loops.tex	15
 eq:du-coef	16.26	171	chapters/frontiers/three-loops.tex	34

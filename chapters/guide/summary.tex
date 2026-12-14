@@ -1,80 +1,182 @@
-\section{回到开头的四个问题}\label{sec:toolmap}
+\clearpage
+\section{逻辑依赖图}\label{sec:toolmap}
+从结论沿箭头往回找，就能看出这一步用了什么。箭头只表示证明用到起点，其余假设仍要回到终点的陈述中查。
 
-\begin{center}\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
- block/.style={draw=Light,fill=Light!25,rounded corners=1pt,text=Ink,minimum height=1.07cm,
-  text width=3.68cm,align=center,font=\small\sffamily,inner sep=4pt}]
- \node[block](a)at (0,0){第一章\\限制、直和、张量积};
- \node[block](b)at (4.55,0){第二章\\谱点、距离、宽度};
- \node[block](c)at (9.1,0){第三章\\模比较、双误差};
- \node[block](d)at (9.1,-1.92){共享标签的相关界\\交叉纠缠与成功率};
- \node[block](e)at (4.55,-1.92){第四章\\各处的读数、过滤};
- \node[block](f)at (0,-1.92){第五章\\路径与微分的积分表};
- \node[block](g)at (0,-3.86){周期轨道界\\排除多项式等式};
- \node[block](h)at (4.55,-3.86){曲线周期子空间定理\\排除异常小的误差};
- \node[block](i)at (9.1,-3.86){奇值与多重 zeta 值\\区分散射常数};
- \draw[wire,->](a)--(b);\draw[wire,->](b)--(c);\draw[wire,->](c)--(d);
- \draw[wire,->](b)--(e);
- \draw[hot,->](f)--(g);\draw[hot,->](f.south east)--(h.north west);
- \draw[hot,->](e.south west)--(g.north east);
- \draw[hot,->](e)--(h);
- \draw[hot,->](e.south east)--(i.north west);
- \draw[wire,->](a)--(f);
+\begingroup
+\tikzset{
+  booknode/.style={draw=Light,rounded corners=1.4pt,minimum height=1.05cm,
+    font=\small\sffamily,text width=3.45cm,inner sep=3pt,align=center,text=Ink},
+  concept/.style={booknode,fill=Pale},
+  proved/.style={booknode,draw=Sea,fill=Cloud},
+  source/.style={booknode,draw=Rust,fill=Rust!4},
+  uses/.style={draw=Sea,line width=.72pt,-{Stealth[length=2mm]}},
+  cites/.style={uses,dashed,draw=Rust}}
+\newcommand{\depnode}[5]{\node[#1](#2)at (#3){#4\\#5};}
+
+\newcommand{\dependencykey}{%
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+ \node[fill=Pale,draw=Light,text=Ink,inner sep=3pt] at (0,0){定义};
+ \draw[uses](1,0)--(2,0);
+ \node[right,text=Sea] at (2.08,0){本书已证或使用定义};
+ \draw[cites](6.7,0)--(7.7,0);
+ \node[right,text=Rust] at (7.78,0){引用定理作为前提};
 \end{tikzpicture}
-\illust{箭头表示在讲义中的学习次序。最下一排分别引入了新的数学结果，箭头不表示单凭上一框便能证明它。}
-\end{minipage}\end{center}
+\end{center}}
+\dependencykey
+\stephead{一　从分离到比较}
+\begin{center}
+\begin{tikzpicture}[x=4.93cm,y=-1.53cm]
+ \depnode{concept}{a}{0,0}{定义~\ref{def:spectrum}、\ref{def:asymptotic}}{谱点与渐近限制}
+ \depnode{proved}{b}{0,1}{引理~\ref{lem:separate}}{用谱点分离}
+ \depnode{proved}{c}{1,.5}{命题~\ref{thm:strassen}}{Strassen 对偶}
+ \depnode{proved}{d}{2,0}{命题~\ref{prop:asymprank}}{渐近秩}
+ \depnode{proved}{e}{2,1}{命题~\ref{prop:insert}}{插入新点}
+ \draw[uses](a.east)--(c.west);
+ \draw[uses](b.east)--(c.west);
+ \draw[uses](c.east)--(d.west);
+ \draw[uses](c.east)--(e.west);
+\end{tikzpicture}
+\end{center}
+右边两处都用到严格比较时开销可以取为常数。插点再配合极限与紧性，可以得到谱直线。更高维的存在性另取引用定理~\ref{in:etg}。
 
-\lead{一 \quad 现在手里有什么工具}
-一类操作给出张量间的可达关系。谱点把直和变加法、把张量积变乘法、把可达关系变大小关系。取对数后，独立副本的费用可相加。二值线在两点间的费用满足三角不等式。选一套同时读出欧氏距离的谱点，就把原来许多互相牵制的局域限制，变成了同一幅图上的长度估计。给系数另加绝对值、给伸缩另加方向，便能研究一张有基的表在不同数域读法下的行为。
+\stephead{二　给定谱平面以后}
+\begin{center}
+\begin{tikzpicture}[x=4.93cm,y=-1.53cm]
+ \depnode{proved}{a}{0,0}{引理~\ref{lem:car}}{外代数中的反交换}
+ \depnode{proved}{b}{1,0}{命题~\ref{prop:joint}}{同步凸性}
+ \depnode{proved}{c}{1,1}{引理~\ref{lem:copy}}{复制的增量}
+ \depnode{concept}{d}{0,1}{定义~\ref{def:compatible}、\ref{def:flat}}{相容的谱平面}
+ \depnode{proved}{e}{2,.5}{命题~\ref{prop:perimeter}}{半周长}
+ \draw[uses](a)--(b);
+ \draw[uses](d)--(c);
+ \draw[uses](d.east)--(b.west);
+ \draw[uses](b.east)--(e.west);
+ \draw[uses](c.east)--(e.west);
+\end{tikzpicture}
+\end{center}
+这里的复制论证在复数上进行。图中省略了增量推出的次模不等式~\eqref{eq:submod} 和后面的多边形分解。半周长公式有条件地成立，证明它时可以先给定一套相容价格。
 
-\lead{二 \quad 它多算出了什么}
-单独看两个割，不能排除各自只有很小秩的两项相加后精确产生交叉纠缠。把两项送到同一套几何系统里，先分别压低价格，再给和定价，就能算出精确临界指数 $\sqrt2$。进一步控制误差，可以在不限制抵消大小的情形下给出保真度的指数上界。这与仅在成功者中统计的概率、以及全部实验中成功的比例，必须分开记录。
+\stephead{三　从一次分解到内积}
+\begin{center}
+\begin{tikzpicture}[x=4.93cm,y=-1.53cm]
+ \depnode{concept}{a}{0,0}{定义~\ref{def:errors}}{双误差分解}
+ \depnode{proved}{b}{1,0}{命题~\ref{prop:twocut}}{单道割的子式界}
+ \depnode{concept}{c}{2,0}{定义~\ref{def:cut}}{展平与割秩}
+ \depnode{source}{d}{0,1}{引用定理~\ref{in:two}}{双误差几何界}
+ \depnode{proved}{e}{1,1}{命题~\ref{prop:percopy}}{同余和每份下界}
+ \depnode{proved}{f}{2,1}{命题~\ref{prop:correlation}}{归一化内积}
+ \draw[uses](a)--(b);
+ \draw[uses](c)--(b);
+ \draw[cites](d)--(e);
+ \draw[uses](e)--(f);
+\end{tikzpicture}
+\end{center}
+上排控制一个割。命题~\ref{prop:modrank} 另从定义~\ref{def:modular} 出发，用行列式证明割秩的模单调性。下排用所有普通谱平面上的上确界，最后一步还要把内积变成随机平均中的投影。单道割的界不能替代下排的输入。
 
-\lead{三 \quad 为什么能谈单摆和散射}
-一次积分在链与微分上分别线性，多项式问题可搬到张量幂上的一次问题。若同一算术作用还能在各次幂上一起做，原表满足的等式会受到整条轨道的检验。单摆的两种积分给了这种检验一个二阶的例子。散射中还会出现有先后顺序的反复积分。对这些数，能否识别不同的系数，取决于微分、路径、动量约束和允许的系数域。一个新的几何价格并不会自动给出某个振幅的全部解析形式。
+\clearpage
+\upline{逻辑依赖图　续}
+\dependencykey
+\stephead{四　怎样把各位的读数相加}
+\begin{center}
+\begin{tikzpicture}[x=4.93cm,y=-1.55cm]
+ \depnode{proved}{a}{0,0}{命题~\ref{prop:product}}{有理数乘积公式}
+ \depnode{source}{b}{0,1}{引用定理~\ref{in:localfields}}{补齐后的分解}
+ \depnode{proved}{c}{1,.5}{命题~\ref{prop:fieldprod}}{数域乘积公式}
+ \depnode{concept}{d}{2,.5}{定义~\ref{def:weights}}{局部次数和权重}
+ \draw[uses](a.east)--(c.west);
+ \draw[cites](b.east)--(c.west);
+ \draw[uses](d)--(c);
+ \depnode{concept}{h}{0,2.1}{定义~\ref{def:height}、\ref{def:gap}}{高度与局部缺口}
+ \depnode{source}{i}{1,2.1}{引用定理~\ref{in:adelic}}{跨位比较}
+ \depnode{proved}{j}{0,3.1}{命题~\ref{prop:budget}}{缺口的总量}
+ \depnode{proved}{k}{2,2.1}{命题~\ref{prop:renyi}}{无穷位的读数}
+ \depnode{concept}{l}{1,3.1}{定义~\ref{def:flag}}{递降过滤}
+ \depnode{proved}{m}{2,3.1}{命题~\ref{prop:twoflags}}{两套过滤的共同基}
+ \draw[uses](h)--(j);
+ \draw[cites](i.south west)--(j.north east);
+ \draw[cites](i)--(k);
+ \draw[uses](l)--(m);
+\end{tikzpicture}
+\end{center}
+命题~\ref{prop:matrixproduct} 可以从显式矩阵公式出发另证。共同基只处理两个过滤。要把过滤送入网格、同时传递测试，仍要分别取用引用定理~\ref{in:grid}、\ref{in:transport}，其间还用到引用定理~\ref{in:bridge} 一类保留其他指标的比较。
 
-\lead{四 \quad 什么问题值得再做}
+\stephead{五　等于零，还是接近零}
+\begin{center}
+\begin{tikzpicture}[x=4.93cm,y=-1.55cm]
+ \depnode{concept}{a}{0,0}{定义~\ref{def:period}、\ref{def:test}}{比较矩阵与检验}
+ \depnode{proved}{b}{1,0}{命题~\ref{prop:linearize}}{张量幂线性化}
+ \depnode{concept}{c}{2,0}{定义~\ref{def:combine}}{直和与积}
+ \draw[uses](a)--(b);
+ \draw[uses](c)--(b);
+ \depnode{source}{d}{1,1}{引用定理~\ref{in:orbit}}{周期轨道界}
+ \depnode{proved}{e}{0,1}{命题~\ref{prop:phase-orbit}}{对数和整圈}
+ \depnode{proved}{f}{2,1}{命题~\ref{prop:ellind}}{四个椭圆积分}
+ \draw[cites](d)--(e);
+ \draw[cites](d)--(f);
+ \depnode{source}{g}{0,2.1}{引用定理~\ref{in:subspace}}{子空间定理}
+ \depnode{proved}{h}{1,2.1}{引理~\ref{lem:subreturn}}{排除过快逼近}
+ \depnode{proved}{i}{2,2.1}{引理~\ref{lem:box}}{抽屉上界}
+ \depnode{proved}{j}{1,3.1}{命题~\ref{prop:tau}}{等待时间指数}
+ \depnode{proved}{k}{0,3.1}{命题~\ref{prop:unitary}}{算子回归}
+ \draw[cites](g)--(h);
+ \draw[uses](h)--(j);
+ \draw[uses](i.south west)--(j.north east);
+ \draw[uses](j)--(k);
+\end{tikzpicture}
+\end{center}
+线性化说明换一种写法怎样保留等式。轨道界保证等式沿算术轨道成立，两个例子还分别要算群、核对开像条件。引用定理~\ref{in:odd} 提供另一组常数的独立性和数值基。没有从独立性指向等待时间的箭头。第~\ref{sec:approx} 节开头按阶乘挑选数位的例子给出了理由。
+\endgroup
+
+\clearpage
+\section{新视角和它们的界限}\label{sec:insights}
+
+\noindent 一类操作给出张量间的可达关系。谱点把直和变加法、把张量积变乘法、把可达关系变大小关系。取对数后，独立副本的费用可相加。二值线在两点间的费用满足三角不等式。选一套同时读出欧氏距离的谱点，就把原来许多互相牵制的局域限制，变成了同一幅图上的长度估计。给系数另加绝对值、给伸缩另加方向，便能研究一张有基的表在不同数域读法下的行为。
+
+\subsection{同一套价格可以管住沿不同方向展开的两项}
+第~\ref{sec:crossing} 节中，目标是两条独立的对角线。单独用一种展平，目标的秩是 $2^{2n}$。允许两项相加时，第一项只在横向有秩界，第二项只在纵向有秩界。按横向看，第二项就可能填满整个矩阵。改看纵向也无济于事。
+
+按定义~\ref{def:compatible}，可以分别移动两组辅助点，再删去空站点，回到同一张正方形。式~\eqref{eq:cost-cross} 中只多付常数 $2$，就能用同一个价格控制两项之和。下界与引用定理~\ref{in:shifted} 的构造合起来，把指数从单项的 $2$ 降到两项的 $\sqrt2$。这里起作用的是全体表共用一套价格。若把每个割的秩各取对数再平均，第三章的 $2+2\ne5$ 就会破坏直和规则。
+
+\lead{界限}
+式~\eqref{eq:cross-exp} 连两项几乎抵消的情形都能管到，却没有给出成功率。式~\eqref{eq:onepf} 在 $d_1=d_2=2$ 时给 $F_{\max}(p)=\min(1,1/(4p))$。同样要求成功时完全正确，按该式的单次投影规则，最多能让四分之一的输入通过。
+
+\subsection{降秩花掉了多少精度}
+式~\eqref{eq:cycle-matrix} 让 $I_3$ 变为秩二的 $Z$。一格改动是 $2^{2b}$ 的倍数，两格改动只有 $2^{-b}$。看似两类精度都能无限提高，漏算的是 $Z$ 的分母也长到了 $2^b$。把 $q=2b$ 和 $\eps=\sqrt{2/3}\,2^{-b}$ 代入命题~\ref{prop:twocut}，下界随 $b$ 增大趋于
+\[
+                       3\,\frac{2b}{2b+b}=2.
+\]
+为什么两个精度会出现在同一个分式里？因为证明找到了\emph{同一个}非零子式。清分母以后，整除性给出它不能低于的数，通常范数给出它不能超过的数。
+
+\lead{界限}
+这要求有精确的分母和同余信息。若只知道每格的浮点近似，就无法把小数点后的零当成素数的整除性。只给一道割上的子式界也不足以处理上一例中的两种展平。
+
+\clearpage
+\upline{新视角和它们的界限　续}
+
+\subsection{同一张矩阵在不同位上记录不同的损失}
+例~\ref{ex:filter} 用 $M_m=\diag(1,p^m)$，$m\ge1$。通常的秩恒为二，模 $p$ 的秩恒为一。若只记这两个整数，$m=1$ 和 $m=100$ 无法区分。取例中的 $d=1$，定义~\ref{def:gap} 在 $p$ 上方给出的缺口为
+\[
+             \ln2-\ln(1+p^{-m\lambda}).
+\]
+它随 $m$ 严格增加。在无穷位，由命题~\ref{prop:renyi} 得到的整条熵曲线则反映两个奇异值越来越悬殊。命题~\ref{prop:budget} 说明各位的平均缺口共享一个由高度决定的上界。
+
+\lead{界限}
+更换局域酉基可以保留全部 Schmidt 概率，却改变有限位的读数。若没有指定代数模型和基，单靠一张熵曲线不能复原各个素数上的缺口。
+
+\subsection{把一个等式放到整条轨道上检验}
+式~\eqref{eq:kummer-period} 的右上格是 $\log z$，右下格是 $2\pi\ii$。若怀疑这两个数服从某个代数方程，命题~\ref{prop:linearize} 把它写成一组张量幂的一次检验。引用定理~\ref{in:orbit} 要求这一检验在同一个群元素带动的所有幂上继续成立。对 $z=(3+4\ii)/5$，算出的轨道足够大，命题~\ref{prop:phase-orbit} 因而排除了所有非零的代数系数多项式关系。
+
+单摆的两种积分也能这样处理。命题~\ref{prop:ellind} 说明在哪些参数和开像条件下能数出四个独立数。散射的有序积分还要按权和词序整理。要从一个振幅里认出不同系数，仍需核对运动学约束和系数域。
+
+\lead{界限}
+等式不成立，距离零有多远？对 $\theta=\log z/(2\pi\ii)$，第五章要另用引用定理~\ref{in:subspace}，才能把命题~\ref{prop:tau} 的指数算出来。即使知道它，仍不能预报每一次最先过线的整数步数。
+
+\lead{什么问题值得再做}
 改变一个条件，看原算法在哪一步失去信息。允许两个中继的容量不同，应该移动哪几个点？只许用代数质量的有效粒子拟合低能数据，原来的最少项数还够吗？有限系统的回归指数若由相位秩给出，测量一个格点的概率还看得见全部的秩吗？这些都是能把“可能有联系”写成可被反例推翻的问题。
 
 \aside{\term{怎样读形式化记录}\quad
 本讲义使用的上游固定版本在 Family 382 的说明中列出数值多重 zeta 基、奇值与 $\pi$ 的联合无关、曲线周期子空间定理等陈述\cite{Scope}。该组比对陈述没有覆盖一般张量界、Hodge 过滤的跨位比较、周期单值群定理或 Mumford--Tate 猜想。讲义配套工程另行核查有限算例及标明假设的推理，没有在本机重新构建全部上游证明。读者应把“此处有纸面证明”“此处使用外部输入”和“局部实例已由 Lean 检查”分开。}
-
-\section*{习题与解答}
-\addcontentsline{toc}{section}{习题与解答}
-
-\begin{task}
-若在圆弧上多走 $a$ 圈，将 $\omega_2$ 换成 $\omega_2+b\omega_1$，写出新表。由新表怎样复原原来的 $\log z$？什么情况下仅通过绕圈能使右上角为零？
-\end{task}
-\lead{解}
-左乘行剪切、右乘列剪切，右上角变成 $\log z+2\pi\ii a+b$，其余三格不变。减去新增两项即可。只绕圈时 $a\in\Z,\ b=0$，能归零就有 $z=1$，与本章的两端不同这一前提冲突。若把 $a$ 放宽到有理系数，条件变成 $z$ 为单位根。注意 $z=1$ 时式~\eqref{eq:kummer-period} 的第一种微分已不可用。
-
-\begin{task}
-不先用 Legendre 关系，直接由式~\eqref{eq:elliptic-deriv} 推出 $K$ 满足的二阶微分方程。它意味着在一个固定的代数 $m\in(0,1)$ 上，每多测一阶导数就多得一个独立常数吗？
-\end{task}
-\lead{解}
-对 $E=2m(1-m)K'+(1-m)K$ 求导，得
-\[
- E'=2m(1-m)K''+(3-5m)K'-K .
-\]
-另一式给 $E'=(E-K)/(2m)=(1-m)K'-K/2$。相减除以二，得到
-\begin{equation}\label{eq:PF}
-     m(1-m)K''+(1-2m)K'-K/4=0 .
-\end{equation}
-在指定区间上 $m(1-m)\ne0$，可解出 $K''$。再求导并代回，归纳知任一高阶导数都由 $K,K'$ 作有理函数系数的线性组合得到。在固定的代数参数上只需这两个数。要找另外两个独立数，得换一条积分路径。
-
-\begin{task}
-在本书指标次序下，求 $\zeta(2)\zeta(3)$ 的两种展开，并消去重复项。
-\end{task}
-\lead{解}
-按大小合并得 $\zeta(2,3)+\zeta(3,2)+\zeta(5)$。将 $10$ 插入 $100$，两个字母占五个位置中的两个。占 $12,34,35$ 得 $10100$，占 $45$ 得 $10010$，其余六种为 $11000$。所以洗牌结果为 $3\zeta(2,3)+\zeta(3,2)+6\zeta(1,4)$。相减得 $\zeta(5)=2\zeta(2,3)+6\zeta(1,4)$。把三种词的积分按定义写出即可独立复算。
-
-\begin{task}
-对 $z_1=(3+4\ii)/5$，$z_2=(5+12\ii)/13$，求 $\diag(1,z_1,z_2,z_1^2 z_2^{-1})$ 的算子回归指数。若只测第一与第二个基态的等幅叠加回到其正交方向的概率，指数又是多少？
-\end{task}
-\lead{解}
-$z_1=(2+\ii)/(2-\ii)$，$z_2=(3+2\ii)/(3-2\ii)$。在 $2+\ii$ 处，第二对的模方是素数十三，不可能含模方为五的因子。反过来在 $3+2\ii$ 处第一对的赋值为零。模去 $3+2\ii$ 等价于把 $\ii$ 送到模十三的 $5$，因为 $3+2\cdot5=13$，$5^2\equiv-1\bmod13$。反过来若 $a+5b$ 被十三整除，$(a+b\ii)(3-2\ii)$ 的实虚部 $3a+2b,3b-2a$ 也都被十三整除，因而确实能除以 $3+2\ii$。如第三章，这给出素性和赋值。若 $z_1^a z_2^b$ 是单位根，将它升到某次幂等于一，分别取两个赋值，先后得到 $a=0,b=0$。第四个本征值不再增加秩。因此整个算子指数为二。第二问只有 $z_1$ 一个相对相位，概率误差指数为 $1/2$，见式~\eqref{eq:one-phase}。
-
-\readingnote{配套的 \texttt{Periods} 核查二进赋值、模十三的整除、椭圆积分关系的代数步骤、$j$ 的数值、两次洗牌和权零至十二的递推。首次步数表前四档由 Lean 的核直接计算，整张表另用整数程序复算。积分的收敛、轨道界与子空间定理没有包含在这些局部核查中。}
 
 \stagesep
 \lead{动手算一遍}

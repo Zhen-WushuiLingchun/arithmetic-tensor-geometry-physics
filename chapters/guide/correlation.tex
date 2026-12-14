@@ -1,11 +1,11 @@
-\subsection{只测到与目标的重叠，够不够}\label{sec:correlation}
+\section{归一化内积的上界}\label{sec:correlation}
 
-固定与 $Y$ 同形的非零复数表 $X$，令
+取定义~\ref{def:cost} 中由共享标签相乘得到的非零目标 $Y$。固定与 $Y$ 同形的非零复系数表 $X$，令
 \[
  \ip{Y}{X}=\sum_i\overline{Y_i}X_i,\qquad
  F=\frac{|\ip{Y}{X}|^2}{\|Y\|_{\fro}^2\|X\|_{\fro}^2}.
 \]
-把表归一化后，做投影到目标态的二值测量，得到“是”的概率正是 $F$，即纯态保真度。若 $F=0$，已无须给它上界。以下每个标签至少有两个字，且至少在两个站点共享。
+把两个向量各除以自己的长度，$F$ 就是所得内积的模方。若 $F=0$，已无须给它上界。以下每个标签至少有两个字，且至少在两个站点共享。
 
 \begin{prop}[相关界，{\cite[定理 8.3]{ATG}}]\label{prop:correlation}
 在引用定理~\ref{in:two} 的普通复数系统上，若 $F>0$，有
@@ -24,7 +24,7 @@
 若 $i=k$，第一对符号平方为一。若 $i\ne k$，两者独立且均值为零。同理计算第二对。对 $h$ 个接头给前 $h-1$ 处各抽独立的一排，在末处乘前面各排相应位置的积，就得到 $\prod_{j<h}\1_{i_j=i_h}$。
 
 \stephead{把留下的格子抹平}
-给同一个标签的所有接头施加同一个均匀随机的字母表置换。每个相等的标号组都会被送到任意另一个相等的标号组，概率相等。对所有标签独立重复。同一站点上各寄存器的操作相乘，仍是局域的一次可逆变换。把这些操作合记为 $U$，则
+给同一个标签的所有接头施加同一个均匀随机的字母表置换。每个相等的标号组都会被送到任意另一个相等的标号组，概率相等。对所有标签独立重复。同一站点上各指标的操作相乘，仍是局域的一次可逆变换。把这些操作合记为 $U$，则
 \[
            \EE\,UX=\frac{\ip{Y}{X}}{\|Y\|_{\fro}^2}\,Y .
 \]
@@ -63,7 +63,7 @@ $\bigl(\|Y\|_{\fro}^2/\ip{Y}{X}\bigr)^m$，得到样本 $W$。乘积的内积相
 \lead{检验等号}
 $Y=D_S(d)$，只留下相等标号中的前 $r$ 项得 $X$，其中 $1\le r\le d$。这时 $F=r/d$，价格少了 $\Delta(S)\log_2(d/r)$。所以式~\eqref{eq:corr} 中的 $\Delta(S)$ 不能换成更小的通用常数。
 
-\subsection{交叉纠缠的误差指数}
+\subsection{两种展平各管一项时}
 
 回到式~\eqref{eq:target}，各边 $d=2^n$，两条对角线的目标是 $Y$。沿两个不同分组各有一个秩至多 $2^{\rho n}$ 的分解。设它们相加得 $X=X_h+X_v\ne0$，系数可任意吸收到两项里。注意 $w(Y)=2\sqrt2\,n$，$\Delta(S)=2$。对 $0\le\rho<\sqrt2$，式~\eqref{eq:cost-cross} 与~\eqref{eq:minprice} 给出每套系统的同一上界，取上确界后仍得
 \[
@@ -74,7 +74,21 @@ $Y=D_S(d)$，只留下相等标号中的前 $r$ 项得 $X$，其中 $1\le r\le d
        F\le\min(1,2^{1-nc(\rho)}),\qquad
        c(\rho)=\frac{2\sqrt2-\rho-\sqrt{4-\rho^2}}2 .
 \end{equation}
-由 Cauchy 不等式，$(\rho,\sqrt{4-\rho^2})$ 和 $(1,1)$ 的内积不超过 $2\sqrt2$，取等号须 $\rho=\sqrt2$。所以当 $0\le\rho<\sqrt2$ 时 $c(\rho)>0$。例如 $\rho=1$，$c(1)\approx0.04819$，$n=64$ 时得到 $F\le0.236\,$（向上舍入）。即使接受误差，也不能在这个指数下维持固定的正保真度。
+由 Cauchy 不等式，$(\rho,\sqrt{4-\rho^2})$ 和 $(1,1)$ 的内积不超过 $2\sqrt2$，取等号须 $\rho=\sqrt2$。所以当 $0\le\rho<\sqrt2$ 时 $c(\rho)>0$。
+
+\lead{比较一下用到了什么}
+若只有一项，在它所受限制的割上 $Y$ 是 $d^2$ 阶单位阵。取 $X$ 列空间的正交投影 $P$。由 $PX=X$，
+\[
+ |\ip{Y}{X}|^2=|\ip{PY}{X}|^2\le\|PY\|_{\fro}^2\|X\|_{\fro}^2
+             =(\rank X)\|X\|_{\fro}^2 .
+\]
+所以单路径已经有 $F\le R/d^2$。若两项各自被限制在不同的割上，分子还能分开估计，分母却是 $\|X_h+X_v\|_{\fro}^2$。它可以因抵消而非常小，直接的三角不等式就没有了用处。式~\eqref{eq:cross-exp} 对任意抵消仍有效。
+
+\section{物理中的用法}\label{sec:physics3}
+本节用定义~\ref{def:cost} 和命题~\ref{prop:correlation} 求制备保真度的上界，再用命题~\ref{prop:onepair}、\ref{prop:pfcurve} 算出秩一分支的最优值。
+
+\subsection{交叉纠缠的误差指数}
+把表归一化后，做投影到目标态的二值测量，得到“是”的概率正是 $F$，即纯态保真度。式~\eqref{eq:target} 现在是一对交叉的纠缠资源。若两支制备各自的割秩不超过 $2^{\rho n}$，则不管怎样配系数，归一化以后都要服从式~\eqref{eq:cross-exp}。例如 $\rho=1$，$c(1)\approx0.04819$，$n=64$ 时得到 $F\le0.236\,$（向上舍入）。即使接受误差，也不能在这个指数下维持固定的正保真度。
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[x=6cm,y=4.9cm,>=stealth]
@@ -92,14 +106,6 @@ $Y=D_S(d)$，只留下相等标号中的前 $r$ 项得 $X$，其中 $1\le r\le d
 \end{tikzpicture}
 \illust{纵轴是本方法保证的衰减指数。接近临界值时，保证看见同样衰减所需的份数迅速增多。}
 \end{minipage}\end{center}
-
-\lead{比较一下用到了什么}
-若只有一项，在它所受限制的割上 $Y$ 是 $d^2$ 阶单位阵。取 $X$ 列空间的正交投影 $P$。由 $PX=X$，
-\[
- |\ip{Y}{X}|^2=|\ip{PY}{X}|^2\le\|PY\|_{\fro}^2\|X\|_{\fro}^2
-             =(\rank X)\|X\|_{\fro}^2 .
-\]
-所以单路径已经有 $F\le R/d^2$。若两项各自被限制在不同的割上，分子还能分开估计，分母却是 $\|X_h+X_v\|_{\fro}^2$。它可以因抵消而非常小，直接的三角不等式就没有了用处。式~\eqref{eq:cross-exp} 对任意抵消仍有效。
 
 \subsection{把成功率算回来}
 
@@ -163,6 +169,8 @@ $X=\overline{v_0}a\psi_h+\overline{v_1}b\psi_v$。记成功率 $p=\|X\|^2$，成
 \lead{这个例子也能检验工具的限度}
 对 $\rho=0$，几何估计给 $c(0)=\sqrt2-1$。本例实际的 $F$ 随 $d=2^n$ 以指数 $2$ 下降。两者并不矛盾。几何估计要同时覆盖所有符合两个秩界的表，本例只选了其中一对。即使有取等号的实验，也要注明取的是哪道不等式的等号。
 
+\input{chapters/guide/pairing}
+
 \section*{习题与解答}
 \addcontentsline{toc}{section}{习题与解答}
 
@@ -192,9 +200,7 @@ $X=\overline{v_0}a\psi_h+\overline{v_1}b\psi_v$。记成功率 $p=\|X\|^2$，成
 \[
   \frac{1+1/d}{2}|\lambda+\mu|^2+\frac{1-1/d}{2}|\lambda-\mu|^2,
 \]
-由两张表的内积展开可得。目标投影模方为 $|\lambda+\mu|^2/d^2$。固定非零的 $\lambda+\mu$ 时，只有 $\lambda=\mu$ 能使分母最小，最大值恰为式~\eqref{eq:two-dimer} 的 $F$。若 $\lambda+\mu=0$，投影为零，不能更大。这里固定了两支的向量，不能据此宣称对所有秩一分解都最优。下面就放开这个条件。
-
-\input{chapters/guide/pairing}
+由两张表的内积展开可得。目标投影模方为 $|\lambda+\mu|^2/d^2$。固定非零的 $\lambda+\mu$ 时，只有 $\lambda=\mu$ 能使分母最小，最大值恰为式~\eqref{eq:two-dimer} 的 $F$。若 $\lambda+\mu=0$，投影为零，不能更大。这里固定了两支的向量，不能据此宣称对所有秩一分解都最优。放开这个条件后，须用命题~\ref{prop:onepair}。
 
 \stagesep
 \lead{下一步}

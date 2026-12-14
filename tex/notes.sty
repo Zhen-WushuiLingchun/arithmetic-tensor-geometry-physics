@@ -72,6 +72,25 @@
 \newcommand{\stagesep}{\par\medskip{\color{Light}\hrule height .6pt}\medskip}
 \newtheoremstyle{note}{7pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{Ink}}{}{.7em}{}
 \theoremstyle{note}
+\newtheoremstyle{defined}{8pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{Sea}}{}{.7em}{}
+\theoremstyle{defined}
+\newtheorem{defn}{定义}[chapter]
+% 只标出外部定理在原文中的证明结构，不产生第二套定理编号。
+\newcommand{\proofroute}[6]{%
+  \par\smallskip\noindent
+  \begingroup\setlength{\fboxsep}{7pt}\setlength{\fboxrule}{.45pt}%
+  \fcolorbox{Light}{Pale!52}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+   \small\raggedright
+   {\sffamily\bfseries\color{Rust}证明路线}\enspace{\sffamily\color{Muted}#1}\par
+   \smallskip
+   \lead{陈述}#2\par
+   \lead{用途}#3\par
+   \lead{步骤}#4\par
+   \lead{难处}#5\par
+   \lead{未展开}#6
+  \end{minipage}}\endgroup
+  \par\smallskip}
+\theoremstyle{note}
 \newtheorem{prop}{命题}[chapter]
 \newtheorem{lemma}[prop]{引理}
 \newtheorem{inputthm}[prop]{引用定理}
@@ -144,7 +163,9 @@
 \noindent{\color{Light}\rule{\textwidth}{.8pt}}\par
 \noindent\begin{minipage}{.94\textwidth}\sffamily\color{Muted}#3\end{minipage}
 \vspace{3mm}
-\end{titlepage}\hypersetup{pageanchor=true}}
+\end{titlepage}\hypersetup{pageanchor=true}%
+% 给正文中的长公式和中文混排保留一点字间伸缩余量。
+\xeCJKsetup{CJKglue={\hskip 0pt plus 0.105\baselineskip minus 0.02em}}}
 
 % A recurrent pair of columns. Each is an ordinary reading paragraph.
 \newcommand{\exampleguide}[6]{\par\smallskip\noindent

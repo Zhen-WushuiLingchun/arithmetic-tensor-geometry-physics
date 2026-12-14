@@ -6,16 +6,20 @@
 
 | 对象 | 版本及已核对的范围 |
 | --- | --- |
-| [合订本](../output/pdf/lecture.pdf) | 初订 `b307589`，导读审读版 `880bdc3`。304 页，三编 16 章，实验课 A。前言接三页入门实验和四条可点击路线 |
-| [第一编](../output/pdf/book.pdf) | `e8d9513` 五章和实验课，119 页。`28d32c5` 更新卷末书目。[99 条编号公式](book-formulas.tsv) |
-| [第二、三编](../output/pdf/studies.pdf) | `d4fc655`，第 6 至 16 章，185 页。[226 条编号公式](studies-formulas.tsv)。包含第 13 章双温度推导与[专题复核](claude-deep/chiral-shell-review-2026-12-14.md) |
+| [合订本](../output/pdf/lecture.pdf) | 初订 `b307589`，导读审读版 `880bdc3`。第一编重排后 326 页，三编 16 章，实验课 A。前言接三页入门实验和四条可点击路线 |
+| [第一编](../output/pdf/book.pdf) | 五章与实验课 A，141 页，较 119 页增 22 页。新增[29 条定义、13 个证明路线框与分章对照](part1-framework-index.md)，含两页依赖图、四个例子与界限、一页自测。[99 条编号公式](book-formulas.tsv) |
+| [第二、三编](../output/pdf/studies.pdf) | `d4fc655`，第 6 至 16 章，185 页。此次正文只同步 17 处跨册编号。[226 条编号公式](studies-formulas.tsv)。包含第 13 章双温度推导与[专题复核](claude-deep/chiral-shell-review-2026-12-14.md) |
 | [写作设计](../output/pdf/blueprint.pdf) | `b94299b`，18 页。`28d32c5` 同步书目。工具部分依 L-016 分五章，具体取舍以成稿为准 |
-| 排版复算 | [325 条编号公式](lecture-formulas.tsv)，连同其余标号共 405 项跨版核对，20 个分册手填引用。四份 PDF 检查目录、页内链接、页码、文字边界并以 72 dpi 逐页比较。未自动验证外网链接可达性 |
+| 排版复算 | [325 条编号公式](lecture-formulas.tsv)，连同其余标号共 436 项跨版核对，20 个分册手填引用。四份 PDF 检查目录、页内链接、页码、文字边界并以 72 dpi 逐页比较。未自动验证外网链接可达性 |
 | 语义与算例 | [逐项说明](equation-map.md)、[逐章审读](../reviews/)和[专题复核](claude-deep/)。正文 14 组复算，涉及代数符号、有限穷举、有理区间和浮点对照。含假设的定理仍保留输入 |
 | 本地形式化 | `bad3034`，54 个模块加根模块，486 个[具名结果](lean-index.tsv)，含辅助声明 1065 项。只允许 `propext`、`Classical.choice`、`Quot.sound`。统计包含札记，范围以每条声明的类型和逐项说明为准 |
 | 研究事项 | `f2a0be6`，七篇未经独立复核的研究候选，独立底稿 68 页。原始推导在 `notes/`，[复核目录与命令](../notes/pending/README.md)在 `notes/pending/`。对应数值对照用 `--research` 另行执行。未写进正文、导读或主书公式索引，未作首创性认定 |
 
 ## 复算与交接
+
+本轮按[第一编框架任务及修订一](codex-task-2026-12-14-part1-framework.md)增补正文。`python checks/verify_all.py` 默认 18 项通过。`verify_print.py` 对照出版件和新编预览，四份 PDF 的目录、标号、文字、链接和逐页渲染一致，合订本含 1170 个页内链接。第一编 99 条编号公式在[逐式对照](equation-map.md)中均可回查。第五章首次回归步数表的数值与校验脚本未变。此次只跑默认检查，未执行独立札记计算，也未重建上游 Lean 工程。
+
+### 此前的复算记录
 
 2026 年 12 月 14 日按 `f2a0be6` 的源文件作交付复算。`python -I -X utf8 checks/verify_all.py --upstream --research` 的 26 项全部通过。四份正式 PDF 重编后与交付件逐页一致，合订本含 819 个页内链接。上游九篇固定稿核对 52 份文件的文本指纹。独立底稿另以 `python -I -X utf8 notes/pending/curves.py` 和 `python -I -X utf8 notes/pending/build.py --verify` 核对坐标、七篇的标识、链接、逐页文字和渲染。通过这些检查仍不能代替独立的数学与物理复核。
 
