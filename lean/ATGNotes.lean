@@ -51,3 +51,4 @@ public import ATGNotes.Franel
 public import ATGNotes.Pendulum
 public import ATGNotes.Transmon
 public import ATGNotes.Instanton
+public import ATGNotes.PairCount
