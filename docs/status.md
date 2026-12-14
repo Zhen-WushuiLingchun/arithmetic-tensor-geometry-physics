@@ -12,10 +12,12 @@
 | [写作设计](../output/pdf/blueprint.pdf) | `b94299b`，18 页。`28d32c5` 同步书目。工具部分依 L-016 分五章，具体取舍以成稿为准 |
 | 排版复算 | [325 条编号公式](lecture-formulas.tsv)，连同其余标号共 405 项跨版核对，20 个分册手填引用。四份 PDF 检查目录、页内链接、页码、文字边界并以 72 dpi 逐页比较。未自动验证外网链接可达性 |
 | 语义与算例 | [逐项说明](equation-map.md)、[逐章审读](../reviews/)和[专题复核](claude-deep/)。正文 14 组复算，涉及代数符号、有限穷举、有理区间和浮点对照。含假设的定理仍保留输入 |
-| 本地形式化 | `0bdf211`，52 个模块加根模块，469 个[具名结果](lean-index.tsv)，含辅助声明 1013 项。只允许 `propext`、`Classical.choice`、`Quot.sound`。统计包含札记，范围以每条声明的类型和逐项说明为准 |
-| 研究事项 | 七组研究候选独立保存在 `notes/`，待专题复核。对应数值对照用 `--research` 另行执行。未写进正文、导读或主书公式索引，未作首创性认定 |
+| 本地形式化 | `bad3034`，54 个模块加根模块，486 个[具名结果](lean-index.tsv)，含辅助声明 1065 项。只允许 `propext`、`Classical.choice`、`Quot.sound`。统计包含札记，范围以每条声明的类型和逐项说明为准 |
+| 研究事项 | `f2a0be6`，七篇未经独立复核的研究候选，独立底稿 68 页。原始推导在 `notes/`，[复核目录与命令](../notes/pending/README.md)在 `notes/pending/`。对应数值对照用 `--research` 另行执行。未写进正文、导读或主书公式索引，未作首创性认定 |
 
 ## 复算与交接
+
+2026 年 12 月 14 日按 `f2a0be6` 的源文件作交付复算。`python -I -X utf8 checks/verify_all.py --upstream --research` 的 26 项全部通过。四份正式 PDF 重编后与交付件逐页一致，合订本含 819 个页内链接。上游九篇固定稿核对 52 份文件的文本指纹。独立底稿另以 `python -I -X utf8 notes/pending/curves.py` 和 `python -I -X utf8 notes/pending/build.py --verify` 核对坐标、七篇的标识、链接、逐页文字和渲染。通过这些检查仍不能代替独立的数学与物理复核。
 
 - 在根目录用 `python checks/verify_all.py --upstream --research` 复算，详见[入口说明](../README.md)。逐次输出在忽略目录 `tmp/verify/`。维护正文时同时检查合订、分册和选题设计的共享文献。
 - 本机 research-workflow-kit 基线 `c1c1921826eb5c727b964dcb5cc77ab729c452b6`。项目内按讲义任务改写入口，未改共享模板。
