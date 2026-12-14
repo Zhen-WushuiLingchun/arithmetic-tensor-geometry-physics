@@ -53,3 +53,4 @@ public import ATGNotes.Transmon
 public import ATGNotes.Instanton
 public import ATGNotes.PairCount
 public import ATGNotes.Slope
+public import ATGNotes.Weighted

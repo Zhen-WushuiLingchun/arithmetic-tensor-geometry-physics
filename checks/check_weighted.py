@@ -1,10 +1,79 @@
 """Research note on a multi-frequency modular return.
-The enumeration is a diagnostic, separate from the certified two-clock table.
+All six continuous first arrivals and locked times have rational checks.
+The floating search and growing-family products are diagnostics.
 """
 from itertools import combinations, product
 from math import log, pi, sin
 import sympy as sp
 import numpy as np
+from pathlib import Path
+from fractions import Fraction as Q
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_modular import log_box, S, floor_scaled
+
+if not __debug__:
+    raise RuntimeError("run without -O")
+
+
+def pi_interval():
+    # tan(4 atan(1/5)-atan(1/239))=1, with angle in (0,pi/2).
+    def arctan(b):
+        a = sum(Q((-1)**j,(2*j+1)*b**(2*j+1)) for j in range(32))
+        return a, a + Q(1,65*b**65)
+    a,b = arctan(5)
+    c,d = arctan(239)
+    return 16*a-4*d,16*b-4*c
+
+
+def certify_first(l,r,m):
+    # x in [l,r], distance to nearest integer is 1-Lipschitz.
+    a = floor_scaled(l)
+    assert r*S <= a+1
+    for q in range(1,100000):
+        v = q*a % S
+        d = min(v,S-v)
+        if 6*m*(d-q) > S:
+            continue
+        assert 6*m*(d+q) < S
+        return q
+    raise ArithmeticError("no certified first hit")
+
+
+def certified():
+    # t>=1, continuous vs locking r=2. alpha=log(2)/log(6).
+    l2,h2 = log_box(3)
+    l32,h32 = log_box(5)
+    l6,h6 = 2*l2+l32, 2*h2+h32
+    lp,hp = pi_interval()
+    L,H = l2/h6,h2/l6
+    assert 0 < L < H < 1
+    # slope in check_modular uses log(3)/log(2)=1+log(3/2)/log(2)
+    def place(a,b):
+        assert a < b and (a*10**8)//1 == (b*10**8)//1
+        v = (a*10**8)//1
+        return f"{v//10**8}.{v%10**8:08d}"
+    expected=[(31,53),(31,306),(31,665),(137,665),(137,665),(137,15601)]
+    for n,pair in zip([2,3,4,5,6,8],expected,strict=True):
+        m,k = n**2,n**4
+        # Dominant term k: min in a cell at the integer in units t*f6.
+        assert k>max(n,m) and l6/(2*hp)>Q(1,6*k)
+        q=certify_first(L,H,n+m)
+        lock=certify_first(1+l32/h2,1+h32/l2,m+k)
+        assert (q,lock)==pair
+        # At q, q*alpha is just below integer p. On the left all viable
+        # times are q-u, 0<=u<=1/(6k), and no branch change occurs.
+        p=round(q*L)
+        dl,dh=p-q*H,p-q*L
+        assert (1-L)/(6*k)<dl<=dh and dh+H/(6*k)<Q(1,2)
+        el=(Q(1,6)-(n+m)*dh)/(k-m+(n+m)*H)
+        eh=(Q(1,6)-(n+m)*dl)/(k-m+(n+m)*L)
+        assert 0 < el < eh < Q(1,6*k)
+        a,b = 2*lp*(q-eh)/h6, 2*hp*(q-el)/l6
+        assert 1<a<b
+        print(f"cert N={n}, q6={q}, p={p}, q2={lock}: lower decimals",
+              place(a,b),place(2*lp*lock/h2,2*hp*lock/l2))
 
 
 def weights(rs, exps, anchor=None):
@@ -98,5 +167,6 @@ def infinite():
 
 
 if __name__ == "__main__":
+    certified()
     finite()
     infinite()
