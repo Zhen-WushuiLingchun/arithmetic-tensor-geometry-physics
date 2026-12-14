@@ -341,6 +341,14 @@ ATGNotes.Shell	83	exact_modes	e990d2d1c96d9acfe00128946ea6d2725ce728a4b604802950
 ATGNotes.Shell	88	collapse	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
 ATGNotes.Shell	101	signed_inverse	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
 ATGNotes.Shell	106	shell_four	e990d2d1c96d9acfe00128946ea6d2725ce728a4b6048029508c930c211447ab	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	18	tangent	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	30	local_bound	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	40	balanced	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	67	cost	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	84	rate	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	109	attained_limit	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	121	ceiling_limit	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
+ATGNotes.Slope	131	squeeze	61adff55cd9c10e542e4ae66aae9d8a7c173fdac69bace7e37a175a88a435154	propext, Classical.choice, Quot.sound
 ATGNotes.SpinBlocks	24	recouple	9466c9ad738cc7f843be246c1b718d180f0058b9ee60d33902af51cbb66911ae	propext, Classical.choice, Quot.sound
 ATGNotes.SpinBlocks	29	second	9466c9ad738cc7f843be246c1b718d180f0058b9ee60d33902af51cbb66911ae	propext, Classical.choice, Quot.sound
 ATGNotes.SpinBlocks	35	third	9466c9ad738cc7f843be246c1b718d180f0058b9ee60d33902af51cbb66911ae	propext, Classical.choice, Quot.sound

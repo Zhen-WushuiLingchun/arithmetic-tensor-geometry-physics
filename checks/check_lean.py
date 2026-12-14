@@ -58,7 +58,7 @@ def main():
         dest.write_text(index, encoding="utf-8", newline="\n")
     elif dest.read_text(encoding="utf-8") != index:
         raise RuntimeError("Index no longer matches proofs. Review and use --write to refresh.")
-    print(f"{len(modules)-1} lecture modules + root; {len(named)} named results; "
+    print(f"{len(modules)-1} local modules + root; {len(named)} named results; "
           f"{len(passed)} theorem declarations including generated auxiliaries.")
     print("Axiom allowlist: propext, Classical.choice, Quot.sound.")
 
