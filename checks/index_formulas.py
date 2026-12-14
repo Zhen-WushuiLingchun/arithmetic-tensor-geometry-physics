@@ -63,7 +63,7 @@ def index(job, write):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("jobs", nargs="+", choices=["book", "studies"])
+    p.add_argument("jobs", nargs="+", choices=["book", "studies", "lecture"])
     p.add_argument("--write", action="store_true")
     args = p.parse_args()
     for job in args.jobs:

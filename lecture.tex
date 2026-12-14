@@ -1,0 +1,36 @@
+\documentclass[UTF8,11pt,oneside,openany,fontset=none]{ctexbook}
+\usepackage{tex/notes}
+\hypersetup{pdftitle={张量算术几何及其在物理中的应用},pdfsubject={物理本科生讲义 · 数学工具、物理应用与前沿}}
+\newcommand{\wholeedition}{1}
+\newcommand{\studyedition}{1}
+\begin{document}
+\frontart{物理本科生讲义\quad / \quad 合订本}{从矩阵乘法到量子隧穿}{两条路径各自送不出的纠缠，干涉后能不能送到？一条七格的环为什么比五格更快找回粒子？同一只单摆，怎样替我们计算晶格响应、粒子产生和超导电路的带宽？}
+\frontmatter
+\tableofcontents
+\input{chapters/preface}
+\input{chapters/routes}
+\mainmatter
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/entry}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
+\input{chapters/ch12}
+\input{chapters/frontiers/entry}
+\input{chapters/ch13}
+\input{chapters/ch14}
+\input{chapters/ch15}
+\input{chapters/ch16}
+\appendix
+\ctexset{chapter={name={实验课,},number=\Alph{chapter}}}
+\input{chapters/lab01}
+\backmatter
+\input{tex/sources}
+\end{document}

@@ -1,6 +1,6 @@
 # 正文、验证对象与外部输入
 
-[第一编式号表](book-formulas.tsv)按阅读次序列出式号、印刷页码、TeX 文件和行号。另见[具名 Lean 结论](lean-index.tsv)，每行附源文件 SHA-256 和传递公理。文件中的 `ATGNotes.X` 对应 `lean/ATGNotes/X.lean`。
+[合订本式号表](lecture-formulas.tsv)按阅读次序列出式号、印刷页码、TeX 文件和行号。分册页码见[第一编式号表](book-formulas.tsv)与[第二、三编式号表](studies-formulas.tsv)。另见[具名 Lean 结论](lean-index.tsv)，每行附源文件 SHA-256 和传递公理。文件中的 `ATGNotes.X` 对应 `lean/ATGNotes/X.lean`。
 
 文中独立推导、调入定理后的推导、有限算例、数值试探可同时出现在同一节。下表中的“纸面”表示本地 Lean 没有证明整句。“输入”表示按所列版本及假设引用。给出 Lean 名字时，覆盖范围以该声明的类型为准。各章的“解”与“注”仍是讲解，不把一条小恒等式的通过扩展为整节的通过。
 

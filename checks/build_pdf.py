@@ -7,7 +7,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGETS = {"book": "book.tex", "blueprint": "plan/blueprint.tex", "studies": "studies.tex"}
+TARGETS = {"lecture": "lecture.tex", "book": "book.tex", "blueprint": "plan/blueprint.tex", "studies": "studies.tex"}
 BAD = ("Overfull", "Missing character", "There were undefined references",
        "There were undefined citations", "There were multiply-defined labels",
        "Label(s) may have changed", "LaTeX Font Warning:", "destination with the same identifier",
@@ -44,7 +44,7 @@ def build(job, publish=True):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("jobs", nargs="*", default=["book", "blueprint", "studies"])
+    parser.add_argument("jobs", nargs="*", default=list(TARGETS))
     parser.add_argument("--preview", action="store_true", help="Leave PDFs in tmp/pdfs")
     args = parser.parse_args()
     for target in args.jobs:
