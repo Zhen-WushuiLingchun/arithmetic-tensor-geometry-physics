@@ -1,0 +1,307 @@
+\chapter{听从哪一只钟的刻度}\label{ch:wt}
+\candidate{加权模流回归与取样}
+
+三种二能级系统的布居比分别为 $2,3,6$。各取 $8,64,4096$ 只。令它们同时演化，看所有观测量什么时候第一次都回到给定的误差内。若从无量纲时刻一开始连续观察，第一次约在 $480.42$。若习惯于每当第一类走满一周才观察，第一次竟要等到约 $141418.70$。同一块样品，换一下读表习惯，能把一次回归错过这么远？
+
+\section{同一个体系的两种回归}
+有固定的有限种二能级系统，每种的布居比为 $r_i>1$，数目为 $m_i$。记
+\[
+ \rho_i=\frac{\diag(r_i,1)}{1+r_i},\qquad
+ p_i=\frac{r_i}{1+r_i},\qquad \rho=\bigotimes_i \rho_i^{\otimes m_i}.
+\]
+模流为 $\sigma_t(A)=\rho^{\ii t}A\rho^{-\ii t}$。若 $\rho$ 是温度倒数为 $\beta$ 的热态，采用 $\hbar=1$，这个约定对应通常 Heisenberg 演化的物理时刻 $-\beta t$。单个非对角矩阵元得到因子 $\exp(\pm\ii t\ln r_i)$。以下角度用周计，记
+\[
+     f_i=\frac{\ln r_i}{2\pi},\qquad
+     x_i=\distZ{tf_i}=\min_{n\in\Z}|tf_i-n|\ \in[0,1/2].
+\]
+
+\stephead{读法一，检验一份纯化态}
+在矩阵空间中，把 $\sqrt\rho$ 当作单位向量，内积为 $\tr(A^\dagger B)$。只在左边乘 $\rho^{\ii t}$，再投影回原向量。若两边都按模流作用，$\sqrt\rho$ 时时刻刻固定，就没有可测的回归。单边演化的返回概率是
+\begin{equation}\label{eq:wt-prob}
+ P(t)=|\tr\rho^{1+\ii t}|^2
+     =\prod_i(1-u_i)^{m_i},\qquad
+ u_i=4p_i(1-p_i)\sin^2(\pi x_i).
+\end{equation}
+因为对一只钟，消去整体相位后只剩 $p_i e^{2\pi\ii t f_i}+1-p_i$，而不同钟的内积相乘。
+
+固定 $0<c<1$，要求 $P\ge c$。对 $0\le x\le1/2$，正弦图线在弦之上、切线之下，故 $2x\le\sin(\pi x)\le\pi x$。记 $S=\sum_i m_i u_i$，则
+\[
+    1-S\le P\le\frac1{1+S},\qquad
+    16p_i(1-p_i)x_i^2\le u_i\le\pi^2 x_i^2.
+\]
+左边的下界可以每加入一只钟用一次 $(1-a)(1-b)\ge1-a-b$，或用 $1-(1-u)P=(1-P)+uP\le(1-P)+u$。上界用 $(1-u)(1+u)\le1$ 再把各 $1+u$ 相乘，至少保留常数项和一次项。于是
+\begin{equation}\label{eq:wt-echo}
+ S\le 1-c\ \Longrightarrow\ P\ge c\ \Longrightarrow\ S\le1/c-1.
+\end{equation}
+各类单钟的布居比固定，种数也固定。因此每个 $x_i$ 至多是常数乘 $m_i^{-1/2}$。反过来，把这个常数取小到能让所有类的贡献总和不超过 $1-c$，就一定通过。
+
+\stephead{读法二，要求所有观测量同时回归}
+取算子范数，逐次测量整个单位球上最坏的变化，
+\[
+                    D(t)=\sup_{\|A\|\le1}\|\sigma_t(A)-A\|.
+\]
+理论上允许所有矩阵，下面给出的最坏方向也可以选为自伴矩阵。这是一种统一误差要求，实验上无需真的逐个测遍整个球面。
+
+\begin{prop}\label{prop:wt-window}
+有精确判据
+\begin{equation}\label{eq:wt-unit}
+         D(t)\le1\quad\Longleftrightarrow\quad
+                     \sum_i m_i x_i\le1/6 .
+\end{equation}
+若 $u=\sum_i m_i x_i\le1/6$，则 $D(t)=2\sin(\pi u)$。
+\end{prop}
+
+\begin{proof}
+若某个 $x_i>1/6$，只看一只钟的非对角矩阵单位，变化量 $2\sin(\pi x_i)>1$。否则所有 $x_i\le1/6$。在每只钟上可以取任一相干方向或对角方向，产生的相位增量分别为 $+x_i,-x_i,0$ 周。把非负的 $x_i$ 按重复次数依次相加。若总和超过 $1/6$，第一次越界的部分和必在 $(1/6,1/3]$ 内。取相应矩阵单位的张量积，弦长大于一。只看最后的总和取模会漏掉这一步。
+
+反过来，设 $u\le1/6$。消去每只钟的公共相位后，它的两个本征相位为 $\pm\pi x_i$ 弧度。全体本征相位就在 $[-\pi u,\pi u]$ 内，并且两端都出现。将调整过相位的幺正矩阵记为 $U$。圆上任一点 $e^{\ii\theta}$ 到实数 $\cos(\pi u)$ 的距离平方为
+\[
+       1+\cos^2(\pi u)-2\cos(\pi u)\cos\theta\le\sin^2(\pi u).
+\]
+对易子中可以从 $U$ 减去标量矩阵，故
+\[
+ \|UAU^\dagger-A\|=\|[U,A]\|
+        \le 2\|U-\cos(\pi u)I\|\,\|A\|\le2\sin(\pi u).
+\]
+连接两端本征态的矩阵单位令弦长取等。将它与其共轭转置相加，在这个二维子空间上得到范数为一的自伴矩阵，变化量仍取等。$u=0$ 时模流就是恒等。
+\end{proof}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=.92,font=\small\sffamily]
+  \coordinate (pt) at (2.165,0);
+  \draw[Light] (-2.65,0)--(3.05,0);
+  \draw[Light] (0,0) circle (2.5);
+  \draw[wire] (2.5,0) arc (0:30:2.5) (2.5,0) arc (0:-30:2.5);
+  \draw[Ink] (0,0)--(30:2.5) (0,0)--(-30:2.5);
+  \draw[densely dashed,Rust] (pt) circle (1.25);
+  \draw[hot] (30:2.5)--(-30:2.5);
+  \node[dot] at (pt) {};
+  \node[dot] at (0,0) {};
+  \draw[Ink] (.84,0) arc (0:30:.84);
+  \node[Ink] at (1.35,.30) {$\pi u$};
+  \node[Rust,anchor=west] at (3.72,.99) {两端弦长 $2\sin(\pi u)$};
+  \node[anchor=west] at (3.72,0) {圆心沿实轴移到 $\cos(\pi u)$};
+  \node[Sea,anchor=west] at (3.72,-.99) {本征值都在青色弧上};
+\end{tikzpicture}
+\illust{画在 $u=1/6$ 的边界上。红色小圆包含整段本征值，它的半径给出对易子上界的一半。}
+\end{minipage}\end{center}
+
+两种实验的区别现在已写进了误差窗口。许多只钟的单边回声累加平方误差，最坏相干方向可以把相位误差同向相加。统一记前者 $\lambda=1/2$，后者 $\lambda=1$。两者都有一对固定常数 $0<b\le B$，满足
+\begin{equation}\label{eq:wt-box}
+  \big(\forall i,\ x_i\le b m_i^{-\lambda}\big)
+  \ \Longrightarrow\ \text{通过}\
+  \Longrightarrow\ \big(\forall i,\ x_i\le B m_i^{-\lambda}\big).
+\end{equation}
+
+\section{什么决定等待时间的幂次}
+让 $N$ 增大，各类钟的数目为 $m_i=\lceil N^{a_i}\rceil$，$a_i>0$ 固定。种数、$r_i$ 和回声阈值 $c$ 都保持不变。式~\eqref{eq:wt-box} 中的 $m_i^{-\lambda}$ 可以换成 $N^{-\lambda a_i}$，因为夹在 $N^{a_i}$ 和 $2N^{a_i}$ 之间的向上取整只会改变常数。
+
+取实数 $\ell_i=\ln r_i$，把它们当作有理数域上的向量。这里的线性无关问的是有没有不全为零的整数 $n_i$ 使 $\prod_i r_i^{n_i}=1$。在这些数中挑一组基，基的下标集记为 $B$。定义
+\[
+         W=\max_B\sum_{i\in B}a_i,\qquad
+         W_j=\max_{B\ni j}\sum_{i\in B\setminus\{j\}}a_i .
+\]
+$W_j$ 指明必须选第 $j$ 类作参考钟，算权时却要去掉它，因为那一相位已精确归零。
+
+\begin{inputthm}[所用的乘积下界]\label{in:wt-prod}
+采用 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodSubspace.lean\#L84-L94}{OpenAI 曲线周期子空间定理的整数版本}。若 $r_i>1$ 为固定代数数，$B$ 为上述基且含 $j$，$|B|\ge2$，令 $\alpha_i=\ell_i/\ell_j$。则给定 $\xi>0$，对充分大的正整数 $q$ 和各自最近的整数 $p_i$ 有
+\begin{equation}\label{eq:wt-prod}
+                 q\prod_{i\in B\setminus\{j\}}
+                         |q\alpha_i-p_i|>q^{-\xi}.
+\end{equation}
+\end{inputthm}
+
+为看清怎样从上游结论得到这一形式，在整数向量 $(q,(p_i))$ 上取线性型 $q$ 与 $q\alpha_i-p_i$。系数矩阵的行列式为正负一。$\ell_i$ 是在曲线 $xy=1$ 上，沿代数端点 $1$ 到 $r_i$ 积分 $y\,\dd x$ 的结果，故这些比值在允许的曲线周期生成域里。最近整数的条件使向量的最大模长为 $O(q)$。若式~\eqref{eq:wt-prod} 有无穷多个反例，用指数 $\xi/2$ 调用子空间定理，它们除有限个外都落在有限多个有理真子空间的并里。取一个有无穷多反例的子空间，它至少给出一个固定的非零有理线性方程。将方程除以 $q$ 再取极限，得到 $1$ 与各 $\alpha_i$ 之间的有理关系，乘回 $\ell_j$ 与选基矛盾。
+
+\begin{prop}[条件性]\label{prop:wt-main}
+在引用定理~\ref{in:wt-prod} 的输入下，若只允许 $t=q/f_j$，首次通过的正整数 $q_j(N)$ 满足
+\begin{equation}\label{eq:wt-fixed}
+                q_j(N)=N^{\lambda W_j+o(1)}.
+\end{equation}
+若允许任意实数 $t\ge t_0$，$t_0>0$ 固定，首次通过的时间满足
+\begin{equation}\label{eq:wt-free}
+                t(N)=N^{\lambda(W-\max_i a_i)+o(1)}.
+\end{equation}
+这两式说的是对数除以 $\ln N$ 的极限，没有给出幂函数前面的常数。
+\end{prop}
+
+\begin{proof}
+\textbf{第一步，哪些种类需要单独对准。}
+先选 $j$，再按 $a_i$ 从大到小扫一遍，只有不能用已选行作有理线性组合的行才选。若跳过 $i$，它可以用 $j$ 和若干个权不低于 $a_i$ 的已选行表示。任取高度 $h>0$，扫过所有 $a_i\ge h$ 的行时，已选的行连同 $j$ 张成了这一整层。因此除 $j$ 外已选的数目恰为
+\[
+     \dim_{\Q}\Span_{\Q}\big(\{\ell_j\}\cup\{\ell_i:a_i\ge h\}\big)-1.
+\]
+任何含 $j$ 的基在这层的额外行数都不可能更多。将每层的数目从 $h=0$ 积到最大权，每行恰贡献自己的 $a_i$，故这个选法给 $W_j$。若 $j$ 本身是最重的一行，扫描从整体最高处开始，就得到 $W_j=W-\max_i a_i$。
+
+\textbf{第二步，总能等到。}
+固定参考钟，记 $I=B\setminus\{j\}$。对每个未选的 $\alpha_i$，都已有
+\[
+          \alpha_i=c_{i0}+\sum_{\substack{k\in I\\a_k\ge a_i}}c_{ik}\alpha_k,
+                   \qquad c_{ik}\in\Q .
+\]
+用一个正整数 $K$ 同时清除有限多个分母。对 $k\in I$，把 $[0,1)$ 等分为 $\lceil C N^{\lambda a_k}\rceil$ 段。让 $M$ 为各段数的乘积，考察从 $n=0$ 到 $M$ 的 $M+1$ 个点 $(\{n\alpha_k\})_{k\in I}$。总共只有 $M$ 个小长方体，故有两点同处一格。编号的正差 $q'$ 满足
+\[
+           1\le q'\le M,\qquad
+           \distZ{q'\alpha_k}\le C^{-1}N^{-\lambda a_k}.
+\]
+取 $q=Kq'$。对于未选的行，将 $q'\alpha_k$ 分成最近整数与误差。所有整数部分乘上 $Kc_{ik}$ 仍是整数，误差部分总模长至多为固定常数乘 $C^{-1}N^{-\lambda a_i}$，因为参与的每个 $a_k\ge a_i$。选 $C$ 足够大，所有类同时落入式~\eqref{eq:wt-box} 左侧的小窗口。故 $q_j(N)=O(N^{\lambda W_j})$。若 $I$ 为空，取公分母就能精确复位，等待时间有界。
+
+\textbf{第三步，不能系统性地更早到达。}
+若 $I$ 非空，每个固定正整数 $q$ 都有一项 $\distZ{q\alpha_k}>0$，故 $q_j(N)\to\infty$。在第一次通过时将式~\eqref{eq:wt-box} 的必要条件代入式~\eqref{eq:wt-prod}，
+\[
+       q^{-\xi}<q\prod_{k\in I}|q\alpha_k-p_k|
+                   \le q\,B_0^{|I|}N^{-\lambda W_j}
+\]
+其中 $B_0$ 为某个与 $N$ 无关的正数。取对数再除以 $\ln N$，得下极限至少为 $\lambda W_j/(1+\xi)$。让 $\xi$ 趋于零，与上界相合。这里保留了每一个误差再相乘。若先取最大的误差再乘方，较重的种类就会被掩盖。
+
+\textbf{第四步，解除参考钟的限制。}
+选一只权最大的钟作 $j$。只在它精确归零时取样已给出连续观察的上界。若所有频率可公度，取一个超过 $t_0$ 的固定公共周期倍数即可。否则上一步给出的整数最终超过 $t_0f_j$。
+
+反过来，将任意通过的 $t\ge t_0$ 移到最近的参考钟刻度 $q/f_j$，移动距离不超过常数乘 $N^{-\lambda a_j}$。$t_0>0$ 保证 $q$ 最终为正。每一类的相位误差至多增加 $f_i|t-q/f_j|$，因 $a_j\ge a_i$，仍在固定倍数放宽的必要窗口内。第三步的下界适用于这个放宽的窗口，故连续观察也无法再降低幂次。这里无需平移后的时刻真的通过原来的检验。
+\end{proof}
+
+\aside{\textbf{为什么要排除刚开始的一段？} 若条件只写 $t>0$，连续性保证在零右侧有任意小的合格时刻，下确界就成了零。另一个要保留的条件是布居比固定。如果它们随 $N$ 趋向一，频率与单钟损失都会变，前面的常数便不能统一。}
+
+\section{把开头的两个时刻算出来}
+取 $r=(2,3,6)$，$a=(1,2,4)$。素因子分解的唯一性保证 $\ln2,\ln3$ 在有理数域上线性无关。$\ln6=\ln2+\ln3$，故选最重的两行给出 $W=6$。若参考钟选比值二，$W_1=4$，连续观察却只用 $6-4=2$。把第三个比值从六改为五，三行都会独立。
+\tighttable{\begin{tabular}{llcc}
+\toprule
+各类的比值 & 观察规则 & 纯化回声指数 & 整个代数的指数\\
+\midrule
+$2,3,6$ & 连续 & 1 & 2\\
+$2,3,6$ & 锁住比值二 & 2 & 4\\
+$2,3,5$ & 连续 & $3/2$ & 3\\
+$2,3,5$ & 锁住比值二 & 3 & 6\\
+\bottomrule
+\end{tabular}}
+最重的那一类若作参考钟，它本身的精度要求就由选择时刻来满足，省下的正是最重的一项。若锁在较轻的一类，它的时刻刻度再密，也可能屡次跨过另外一类很窄的允许区间。
+
+下面只用式~\eqref{eq:wt-unit}，无须假定子空间定理。取前三种比值 $2,3,6$，$t_0=1$。写
+\[
+ x=\frac{t\ln6}{2\pi},\qquad \alpha=\frac{\ln2}{\ln6},\qquad
+ m=N^2,\quad k=N^4,\qquad d(y)=\distZ y .
+\]
+要找最早满足下式的实数 $x$，
+\begin{equation}\label{eq:wt-H}
+           H(x)=N d(\alpha x)+m d((1-\alpha)x)+k d(x)\le1/6 .
+\end{equation}
+令 $q$ 为离 $x$ 最近的整数。$d(y)$ 的斜率模长不超过一，故
+\[
+ H(x)-H(q)\ge[k-N\alpha-m(1-\alpha)]|x-q|\ge0 .
+\]
+所以每个以整数为中心、长度为一的区间，只查中心就知道里面有没有合格点。前提 $t\ge1$ 与 $|x-q|\le1/(6k)$ 排除了 $q=0$。在中心有 $H(q)=(N+m)d(q\alpha)$。
+
+\stephead{从第一次合格的中心退回左端点}
+当 $N=8$ 时，依次检验正整数，第一次合格的是 $q=137$。这时 $q\alpha=53-d_*$，$d_*\approx0.001165409$。向左退 $u$，若 $u>1/(6k)$，仅最后一项就超标了。在 $0\le u\le1/(6k)$ 上，
+\[
+ d_*>\frac{1-\alpha}{6k},\qquad d_*+\frac{\alpha}{6k}<\frac12,
+\]
+所以两个有符号误差 $-d_*-\alpha u,\ d_*-(1-\alpha)u$ 不换号，也没有跨过半周。由式~\eqref{eq:wt-H} 得
+\[
+   H(q-u)=(N+m)d_*+[k-m+(N+m)\alpha]u .
+\]
+把右边等于 $1/6$ 解出 $u$，首次通过时刻便为
+\begin{equation}\label{eq:wt-first}
+  t=\frac{2\pi}{\ln6}
+      \left(q-\frac{1/6-(N+m)d_*}{k-m+(N+m)\alpha}\right).
+\end{equation}
+锁住比值二时，令 $t=2\pi q_2/\ln2$。比值三、六两类的角度差正好是整数周。因此只需检查
+\[
+                  (m+k)d(q_2\ln3/\ln2)\le1/6 .
+\]
+
+\tighttable{\begin{tabular}{rrrrr}
+\toprule
+$N$ & 首个合格的 $q$ & 首个 $q_2$ & 连续观察的 $t$ & 锁住二的 $t$\\
+\midrule
+2 & 31 & 53 & 108.67838799 & 480.43017503\\
+3 & 31 & 306 & 108.70461389 & 2773.80440679\\
+4 & 31 & 665 & 108.70786905 & 6028.03898863\\
+5 & 137 & 665 & 480.41885578 & 6028.03898863\\
+6 & 137 & 665 & 480.41928747 & 6028.03898863\\
+8 & 137 & 15601 & 480.41953944 & 141418.70114529\\
+\bottomrule
+\end{tabular}}
+\illust{每个小数都是下端点，向上加 $10^{-8}$ 得到上端点。离散观察与连续观察使用同一误差及时间单位。}
+
+\stephead{怎样确认第一次没有漏掉}
+用正项级数
+\[
+       \ln\frac{1+x}{1-x}=2\sum_{i=0}^{n-1}\frac{x^{2i+1}}{2i+1}+R_n,
+ \qquad 0\le R_n\le\frac{2x^{2n+1}}{(2n+1)(1-x^2)}
+\]
+在 $x=1/3,1/5$ 处求 $\ln2,\ln(3/2)$。尾界把以后各项的分母都换成首个遗漏项的分母。取 $n=42$，上下界已足够把待检验的两个比值分别夹到 $[A/S,(A+1)/S]$，其中 $S=2^{96}$，$A$ 随比值取整。令 $v$ 是 $qA$ 除以 $S$ 的余数，$h=\min(v,S-v)$。对任意被夹住的比值 $\gamma$，有
+\[
+                  \frac{h-q}S\le d(q\gamma)\le\frac{h+q}S.
+\]
+用左端点逐一排除所有更早的正整数，用右端点确认这一次通过。最后把 $\pi=16\arctan(1/5)-4\arctan(1/239)$ 的两个交错级数各取 32 项，以首个遗漏项夹住余项，就能用有理数求出表内的时间。此恒等式可对 $4\arctan(1/5)-\arctan(1/239)$ 连用两次倍角公式和一次差角公式，所得正切为一，且角在零与 $\pi/2$ 之间。
+
+\section{当钟的种数也增长}
+每种钟只取一只，布居比依次为 $2,3,\ldots,N$。再次检验单边纯化回声。这里关心的是 $t=0$ 附近的峰多宽。种数已经改变，不能用命题~\ref{prop:wt-main} 的指数。
+
+\begin{prop}\label{prop:wt-peak}
+设 $L=\ln N$。对每个固定的 $t\ne0$，存在与 $N$ 无关的 $C(t)$ 使
+\begin{equation}\label{eq:wt-away}
+     \ln P_N(t)=-2L+\frac{2\sin(tL)}{t}+C(t)+O_t(N^{-1}).
+\end{equation}
+对每个固定的实数 $v$，有
+\begin{equation}\label{eq:wt-near}
+                    P_N(vL^{-3/2})\longrightarrow e^{-v^2/3}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+将式~\eqref{eq:wt-prob} 中每一项的损失写成
+\[
+                u_n=\frac{2n(1-\cos(t\ln n))}{(n+1)^2}\le8/9.
+\]
+对 $0\le u\le8/9$，积分 $\int_0^u z/(1-z)\,\dd z$ 给出 $0\le-\ln(1-u)-u\le 9u^2/2$。又 $u_n\le4/n$，且 $n/(n+1)^2=1/n+O(1/n^2)$，故把 $\ln(1-u_n)$ 换成 $-2(1-\cos(t\ln n))/n$ 的误差绝对可和，尾巴为 $O(1/N)$。后一个函数对实变量 $n$ 的导数为 $O_t(1/n^2)$。在每个 $[n-1,n]$ 上将末端值换成积分，误差也有收敛的和及同阶尾巴。直接积分给出
+\[
+         -2\int_1^N (1-\cos(t\ln x))\frac{\dd x}{x}
+               =-2L+\frac{2\sin(tL)}t.
+\]
+两次替换的收敛常数合成 $C(t)$。这证明了第一式。
+
+第二式中的 $t$ 会随 $N$ 改变。重新从乘积出发，此时 $\max_{n\le N}|t\ln n|\le |v|/\sqrt L\to0$。展开余弦，再使用刚才的对数误差界，
+\[
+ \ln P_N(t)=-t^2\sum_{n=2}^N\frac{n(\ln n)^2}{(n+1)^2}
+       +O\left(t^4\sum_{n=2}^N\frac{(\ln n)^4}{n}\right).
+\]
+对 $j=2,4$，$(\ln x)^j/x$ 的导数绝对可积，所以和与积分相差有界。将 $n/(n+1)^2$ 换成 $1/n$ 的代价同样有界。两个和分别为 $L^3/3+O(1)$ 和 $L^5/5+O(1)$。将 $t=v L^{-3/2}$ 代回，主项趋于 $-v^2/3$，余项为 $O_v(1/L)$，取指数即得。
+\end{proof}
+
+\clearpage
+\stephead{第一次掉到一半}
+在 $0<t<\pi/L$ 上，每个 $t\ln n$ 都在 $(0,\pi)$ 内，所以 $P_N(t)$ 严格递减。令 $v_*=\sqrt{3\ln2}$，取 $0<\epsilon<v_*$。当 $N$ 足够大时，$(v_*\pm\epsilon)L^{-3/2}$ 都在这段里，而式~\eqref{eq:wt-near} 使两处的回声分别在一半的两侧。令 $\epsilon\downarrow0$，得到正半轴上第一次降到一半的时刻为 $(v_*+o(1))L^{-3/2}$。由偶性，半高全宽为它的两倍。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=3.05cm,y=4.6cm,font=\small\sffamily]
+  \foreach \y in {0,.25,.5,.75,1}{
+    \draw[Light] (0,\y)--(3,\y);
+    \node[Ink,left] at (0,\y) {$\y$};
+  }
+  \foreach \x in {0,1,2,3}{
+    \draw[Light] (\x,0)--(\x,1);
+    \node[Ink,below] at (\x,0) {$\x$};
+  }
+  \draw[Ink,->] (0,0)--(3.22,0) node[right] {$v$};
+  \draw[Ink,->] (0,0)--(0,1.12) node[above] {$P_N$};
+  \draw[Muted,densely dotted] (1.442027,0)--(1.442027,.5);
+  \input{notes/pending/weighted-paths}
+  \foreach \x in {0,.25,...,3} \fill[Ink] (\x,{exp(-\x*\x/3)}) circle (1.3pt);
+  \node[Rust,anchor=west] at (2.1,.92) {$N=8$};
+  \node[Ink,anchor=west] at (2.1,.8) {$N=64$（虚线）};
+  \node[Sea,anchor=west] at (2.1,.68) {$N=4096$};
+  \node[Ink,anchor=west] at (.05,.25) {黑点为极限};
+  \node[Muted,below] at (1.442027,0) {$v_*$};
+\end{tikzpicture}
+\illust{横轴用 $v=t(\ln N)^{3/2}$。每条线由原始乘积直接求得，黑点独立取 $e^{-v^2/3}$。}
+\end{minipage}\end{center}
+
+举例说，取 $v=2$，上述三种截断分别给出 $0.38262,\ 0.31716,\ 0.27841$，极限为 $0.26360$。图中的曲线已经靠得很近，离极限值还看得见一截。这里增长缓慢的是 $\ln N$，把 $N$ 加倍并不能使余项自动减半。
+
+\aside{\textbf{三个不同的时间问题。} 固定一个不为零的时刻，回声按 $N^{-2}$ 量级下降。只观察初始峰，半高宽在 $(\ln N)^{-3/2}$ 的尺度上。另一个问题是等很久后第一次重返峰顶附近。这两个极限都没有给出该等待时间。}
+
+\readingnote{\textbf{物理约定。} 单边纯化回声参见 \href{https://arxiv.org/abs/1709.10105}{del Campo 等，式 (4)–(5)}。有限量子体系回归的 Dirichlet 逼近方法可比较 \href{https://arxiv.org/abs/2604.14995}{Gupta–Short}。这里分别规定哪一个读数应当返回，还规定了允许的观察时刻。}
+
+\verifytext{\texttt{Weighted.threshold} 和 \texttt{echo} 核查子集弦长及乘积窗口，\texttt{greedy} 从分层张成证明最优性，\texttt{product\_exponent} 在乘积下界给定后作加权估计，\texttt{central} 和 \texttt{leading8} 核查首次通过的局部不等式。算子范数的几何估计、外部子空间定理和变尺度极限用纸面推导。\texttt{checks/check\_weighted.py} 用有理区间验证六组首次时刻，另对小系统枚举相干方向，并对至 $2^{22}$ 的乘积作浮点检查。}
