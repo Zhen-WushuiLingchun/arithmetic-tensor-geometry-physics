@@ -1,0 +1,72 @@
+\section{改一项边界条件，能量挪动多少}\label{sec:transmon}
+
+两块超导体由一个 Josephson 结耦合。一对电子称为一个 Cooper 对，用整数 $n$ 记相对于参考态转移了多少对。若偏置相当于 $n_g$ 对，电容上多出的电荷就是 $2e(n-n_g)$，$e$ 表示元电荷的大小。用总电容 $C_\Sigma$ 写充电能 $Q^2/(2C_\Sigma)$，并令 $E_C=e^2/(2C_\Sigma)$，便得到 $4E_C(n-n_g)^2$。
+
+我们只保留一个相位自由度，忽略耗散与其他模式。取相邻电荷态之间的跃迁矩阵元为 $-E_J/2$。这是本章采用的电路模型\cite[式 (2.1)]{Transmon}。从电荷表象看，电子对能沿下面的链在相邻格点间移动。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.4cm,y=.66cm,>=stealth]
+ \draw[Muted,->](-3.4,0)--(3.7,0)node[right]{$n$};
+ \draw[Sea,thick,domain=-3:3.37,samples=70]plot(\x,{.42*(\x-.32)^2+.35});
+ \foreach \n in {-3,-2,-1,0,1,2,3}{
+    \draw[cut](\n,0)--(\n,{.42*(\n-.32)^2+.35});
+    \node[below]at(\n,0){$\n$};
+    \node[dot]at(\n,{.42*(\n-.32)^2+.35}){};
+ }
+ \draw[hot,<->](-.95,1.28)..controls(-.7,2.28)and(-.34,2.09)..(-.03,.71);
+ \node[above,Rust]at(-.54,1.98){$-E_J/2$};
+ \draw[Rust,->](.72,2.02)node[right]{$n_g$}--(.32,.55);
+ \node[above right,Sea]at(.54,3.05){$4E_C(n-n_g)^2$};
+\end{tikzpicture}
+\illust{横轴是电荷数。抛物线帮助标出每个格点的能量，粒子只在整数位置间跃迁。}
+\end{minipage}\end{center}
+
+\stephead{从一条链走到一个角}
+设各电荷态的振幅为 $c_n$。把它们排成一个周期函数
+\[
+          \psi(\theta)=\frac1{\sqrt{2\pi}}\sum_{n\in\Z}c_n e^{\ii n\theta}.
+\]
+对有限和，$n$ 正好由 $-\ii\partial_\theta$ 实现，左移与右移给出 $e^{-\ii\theta}$ 和 $e^{\ii\theta}$。由 Fourier 正交性，系数模方和就是波函数的模方积分。这组规则由截断极限延拓到平方可积波函数，求两次导数时要求 $\sum n^4|c_n|^2<\infty$。于是
+\begin{equation}\label{eq:transmon}
+ \left[4E_C(-\ii\partial_\theta-n_g)^2-E_J\cos\theta\right]\psi
+                   =\mathcal E\psi,\qquad
+ \psi(\theta+2\pi)=\psi(\theta).
+\end{equation}
+相位 $\theta$ 是结两侧的规范不变相位差。$E_J/E_C$ 较大时，这个模型给出通常所说的 transmon 超导量子比特的能级。一个寄存器用其中最低的两个能级，计算中还要保留其余能级。
+
+把 $\psi=e^{\ii n_g\theta}\chi$ 代回去。一次求导时，指数的导数恰消去 $n_g$，第二次也一样。代价落在区间两端。记
+\[
+      R=\frac{E_J}{E_C},\qquad h=\sqrt{8/R},\qquad
+      u=\frac{\mathcal E}{E_J},\qquad e_*=u+1.
+\]
+$h$ 是可调的无量纲半经典参数，$e_*$ 是从势阱底量起的能量。以后写出半经典级数的地方，$h$ 对应文献~\cite{DUMathieu} 的 $\hbar$，与实验中作单位换算的普朗克常数分开。此时
+\begin{equation}\label{eq:twist}
+ \begin{aligned}
+      -\frac{h^2}2\chi''-\cos\theta\,\chi&=u\chi,\\
+      \chi(\theta+2\pi)&=e^{-2\pi\ii n_g}\chi(\theta).
+ \end{aligned}
+\end{equation}
+一阶导数也要遵守第二行。$\chi$ 可以沿实轴延拓，每走一格 $2\pi$ 乘同一个相位，称为 \term{Bloch 条件}。$n_g$ 加一个整数时相位不变，这也可以从电荷链上将 $n$ 一起平移看出。
+
+\begin{ex}[电荷有没有被消去]
+$n_g=0$ 要求波函数周期，$n_g=1/2$ 要求反周期。若 $E_J=0$，从式~\eqref{eq:transmon} 看，最小能量依次为零和 $E_C$，后者由 $n=0,1$ 共同达到。这个极限要在除以 $E_J$ 以前取。若解完微分方程后一律接成周期，连这个极限都过不了。
+\end{ex}
+
+\stephead{沿一周怎样读出能带}
+取在零点有初值 $(1,0)$ 与 $(0,1)$ 的两个实解，把解和一阶导数组成的两列排成 $F(\theta)$。微分方程没有一阶导数项，因此
+\[
+    \frac{\dd}{\dd\theta}\det F(\theta)
+       =\chi_1\chi_2''-\chi_2\chi_1''=0 .
+\]
+故 $T=F(2\pi)$ 的行列式为一。要有式~\eqref{eq:twist} 的非零解，$T$ 必须有本征值 $\rho=e^{-2\pi\ii n_g}$，另一个便为 $\rho^{-1}$。反过来若迹等于 $\rho+\rho^{-1}$，二次特征多项式就有根 $\rho$，取对应本征向量作初值即可。由系数的周期性和初值问题的唯一性，这个关系会沿整条实轴重复。因此
+\begin{equation}\label{eq:floquet-trace}
+                   \tr T(u,h)=2\cos(2\pi n_g).
+\end{equation}
+固定 $h$ 让 $n_g$ 扫过半个单位，能取到的 $u$ 正是 $|\tr T|\le2$ 的部分。这些成段的能量构成能带。两个实验端点对应迹为 $+2,-2$，记最低能量间的差为
+\begin{equation}\label{eq:charge-width}
+          W_0=\frac{\mathcal E_0(1/2)-\mathcal E_0(0)}{E_J}.
+\end{equation}
+电路实验常读出能级之差。例如最低跃迁的频率变化还需要第一激发态的移动。式~\eqref{eq:charge-width} 是每一能级电荷色散定义中的第一项\cite[式 (2.4)]{Transmon}。
+
+\stephead{一台只看阱底的仪器会怎么判断}
+若以 $-1+\theta^2/2$ 代替 $-\cos\theta$，在实线上解谐振子，低能谱为 $-1+h(N+1/2)$。看不到 $n_g$。继续添加 $\theta^4,\theta^6,\ldots$ 的局域微扰时，这套计算仍未提出绕一周后的条件，任一有限阶都不能让两个端点分开。那究竟是间距为零，还是我们使用的刻度太粗？

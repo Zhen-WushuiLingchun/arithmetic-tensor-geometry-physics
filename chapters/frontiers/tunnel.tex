@@ -1,0 +1,125 @@
+\section{从实时间到虚时间，再到作用量}
+
+把方程两边都加上 $\chi$，势能就变成第五章的 $1-\cos\theta$，能量为 $e_*=2m$。先取 $-1<u<1$，即 $0<m<1$。在 $\theta_0=2\arcsin\sqrt m$ 处动量为零，跨过此处，实动量换成纯虚动量。我们把两个实的正平方根分别写成
+\[
+   p=\sqrt{2(u+\cos\theta)},\qquad
+   \kappa=\sqrt{-2(u+\cos\theta)} .
+\]
+第一式只在允许区用，第二式只在禁阻区用。取两项正的作用量
+\begin{equation}\label{eq:wkb-actions}
+     J_A=2\int_{-\theta_0}^{\theta_0}p\,\dd\theta,\qquad
+     J_B=2\int_{\theta_0}^{2\pi-\theta_0}\kappa\,\dd\theta .
+\end{equation}
+$A$ 计来回一次，$B$ 也按来回计。穿过一个势垒一次只花 $J_B/2$。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.06cm,y=1.07cm,>=stealth]
+ \draw[Muted,->](-2.9,0)--(8.4,0)node[right]{$\theta$};
+ \draw[Muted,->](0,-1.7)--(0,1.94)node[above]{$p$};
+ \fill[Cloud]plot[domain=-1.57:1.57,samples=121](\x,{sqrt(2*cos(57.29578*\x))})--
+      plot[domain=1.57:-1.57,samples=121](\x,{-sqrt(2*cos(57.29578*\x))})--cycle;
+ \draw[wire]plot[domain=-90:270,samples=145]({1.5707963*sin(\x)},
+       {sign(cos(\x))*sqrt(abs(2*cos(90*sin(\x))))});
+ \draw[hot]plot[domain=-90:270,samples=145]({3.14159265+1.5707963*sin(\x)},
+       {sign(cos(\x))*sqrt(abs(2*cos(90*sin(\x))))});
+ \draw[wire]plot[domain=-90:270,samples=145]({6.2831853+1.5707963*sin(\x)},
+       {sign(cos(\x))*sqrt(abs(2*cos(90*sin(\x))))});
+ \foreach \x in {-1.5708,1.5708,4.7124,7.854}{\node[dot]at(\x,0){};}
+ \node[Sea]at(0,.65){$J_A$};
+ \node[Rust]at(3.14,.66){$J_B$};
+ \node[Sea]at(6.28,.65){$J_A$};
+ \node[Rust,above]at(3.14,1.48){纵轴改读 $\kappa$};
+ \draw[->,Ink,thick](.06,-1.8)--(6.26,-1.8)node[midway,below]{$2\pi$};
+\end{tikzpicture}
+\illust{把转向点上下两支连起来，面积就是作用量。图取 $u=0$，两块面积恰好相等。红圈的纵轴画的是虚动量的大小及其负值。}
+\end{minipage}\end{center}
+
+\stephead{先求面积}
+在允许区用 $\sin(\theta/2)=\sqrt m\sin v$。从零往右走，$p=2\sqrt m\cos v$，$\dd\theta=2\sqrt m\cos v\,\dd v/\sqrt{1-m\sin^2v}$。四倍的这一段给
+\[
+ J_A=16\int_0^{\pi/2}\frac{m\cos^2v}{\sqrt{1-m\sin^2v}}\,\dd v.
+\]
+分子等于 $(1-m\sin^2v)-(1-m)$。禁阻区以 $\pi$ 为中心，把 $\theta$ 换成 $\theta-\pi$，余弦反号，便相当于 $u$ 换成 $-u$。得到
+\begin{equation}\label{eq:wkb-period}
+ \begin{aligned}
+ J_A(u)&=16\big[E(m)-(1-m)K(m)\big],\\
+ J_B(u)&=16\big[E(1-m)-mK(1-m)\big]=J_A(-u).
+ \end{aligned}
+\end{equation}
+和文献~\cite[式 (71)、(72)]{DUMathieu} 对照，先平移一个 $\pi$ 把势换成 $+\cos\theta$，其 $a_0=J_A/(4\pi)$，$a_0^D=-\ii J_B/(4\pi)$。
+
+\stephead{再对能量求导}
+第一编式~(\fromfirst{eq:elliptic-deriv}{5.5}) 给出
+\[
+ \frac{\dd}{\dd m}\big[E-(1-m)K\big]
+    =\frac{E-K}{2m}+K-\frac{E}{2m}+\frac{(1-m)K}{2m}
+    =\frac K2 .
+\]
+因 $\dd m/\dd u=1/2$，
+\begin{equation}\label{eq:wkb-time}
+                 J_A'=4K(m),\qquad J_B'=-4K(1-m).
+\end{equation}
+第二个负号有直接的物理意义。能量抬高，同一位置的虚动量变小，禁阻区间也缩短。式~\eqref{eq:forbidden-period} 的单程虚时间就是 $-J_B'/2$。时间是面积随能量的变化率，不能把时间直接放进隧穿指数。
+
+两式各再求一次导数。以 $A$ 为例，$J_A''=2K'(m)=\big[E-(1-m)K\big]/[m(1-m)]$。用 $4m(1-m)=1-u^2$，再代入 Legendre 关系，得
+\begin{equation}\label{eq:wkb-pf}
+      4(1-u^2)J''=J,\quad J=J_A,J_B,\qquad
+             J_A J_B'-J_A' J_B=-32\pi .
+\end{equation}
+行列式的计算是把式~\eqref{eq:wkb-period} 与~\eqref{eq:wkb-time} 交叉相乘。提出 $-64$ 后，剩下的正是 $EK_c+KE_c-KK_c=\pi/2$。这就是文献~\cite[式 (73)、(74)]{DUMathieu} 的二阶方程和 Wronskian 在本书的写法。
+
+\begin{ex}[用一只真摆标定两段时间]
+若 $m=1/3$，$u=-1/3$，从积分直接算得
+\[
+    J_A\simeq4.389931,\quad J_B\simeq9.357860,\quad
+    J_A'\simeq6.935668,\quad -J_B'\simeq8.115836 .
+\]
+测振幅 $\theta_0$ 与 $\pi-\theta_0$ 的两只摆，周期分别给出后两个数。还要改变振幅或作一次能量积分才能拿到面积。比如 $J_B(1)=0$，所以 $J_B(u)=4\int_u^1 K((1-v)/2)\dd v$。这里 $J_B(1)$ 用连续极限。
+\end{ex}
+
+\stephead{算术工具在哪一行起作用}
+式~\eqref{eq:wkb-period} 和~\eqref{eq:wkb-time} 把四个读数与 $K,E,K_c,E_c$ 作可逆线性换元。若 $m$ 是代数数，换元系数也是代数数。例如上例在第一编中已经排除复乘。故在命题~\fromfirst{prop:ellind}{5.4} 的条件下，任何企图用三个数和代数常数解代数方程得到整张四项表的算法都不可能成功。若把 $\pi$ 当作已知，行列式给出一条关系，独立数目减为三。把同一个表对能量求十次导数，还要另存多少数？式~\eqref{eq:wkb-pf} 说明不必另存。这里上界来自微分方程，下界才需要算术输入。
+
+\subsection{以指数衰减的量是什么}
+
+在小段允许区内将动量看成常数，解是 $e^{\pm\ii p\theta/h}$。在禁阻区令 $p=\ii\kappa$，两支变为 $e^{\mp\kappa\theta/h}$。将邻近小段相接，衰减指数相加。若只保留这一步，对一个势垒的振幅给
+\[
+           \exp\!\left[-\frac1h
+                 \int_{\theta_0}^{2\pi-\theta_0}\kappa\,\dd\theta\right]
+                      =\exp\!\left[-\frac{J_B}{2h}\right].
+\]
+这个直观推理在转向点附近出了问题。刚才把动量当常数，若波函数相位走过一弧度，位置要走约 $h/|p|$，动量的相对变化约为 $h|p'|/|p|^2$，在 $p=0$ 处失控。下面说明怎样把两边的解接起来。
+
+\stephead{转向点的放大镜}
+取一处上升的转向点 $\theta=a$，势 $V=-\cos\theta$ 满足 $V(a)=u,\ V'(a)=v>0$。将 $V-u$ 以 $v(\theta-a)$ 替代，令 $z=(2v/h^2)^{1/3}(\theta-a)$。因二阶导数带出 $(2v/h^2)^{2/3}$，方程变成 $y''(z)=zy(z)$，称为 Airy 方程。远离零时它的两个标准解有以下首项\cite{WKBMatch}。写 $\xi=2|z|^{3/2}/3$，先从表中提去共同因子 $1/(\sqrt\pi |z|^{1/4})$。
+\tighttable{\begin{tabular}{@{}lll@{}}
+\toprule
+ & $z<0$ & $z>0$\\
+\midrule
+$\operatorname{Ai}$ & $\sin(\xi+\pi/4)$ & $e^{-\xi}/2$\\
+$\operatorname{Bi}$ & $\cos(\xi+\pi/4)$ & $e^{\xi}$\\
+\bottomrule
+\end{tabular}}
+
+对于线性势，$\xi$ 就是从转向点到所考察处的 $|p|$ 积分除以 $h$。因 $|z|^{-1/4}$ 和 $|p|^{-1/2}$ 只差一个与位置无关的因子，在两边便可用 $p^{-1/2},\kappa^{-1/2}$ 作振幅。一般光滑势的二次余项使相位积分产生 $O(|\theta-a|^{5/2}/h)$ 误差。取 $|\theta-a|=h^{1/2}$，该误差为 $O(h^{1/4})$，而 $|z|$ 已有 $h^{-1/6}$ 量级。这解释了为什么两个近似可以在同一段上接合。完整的一致渐近定理在这里作外部输入。转向点下降时反转坐标。
+
+试把势垒两端以外的势接成两片宽阔的允许区，做一次从左入射的散射实验。右方只有出射波。记势垒两端为 $a,b$，把右方的出射振幅取一，略去各区的 $1/\sqrt{|p|}$。右边写成
+$\exp[\ii(\int_b^\theta p\,\dd\theta/h+\pi/4)]$，按表中余弦加 $\ii$ 倍正弦，移到禁阻区成为
+\[
+       e^{Y}+\tfrac{\ii}2 e^{-Y},\qquad
+       Y=\frac1h\int_{\theta}^{b}\kappa\,\dd\theta .
+\]
+再记 $X=h^{-1}\int_a^\theta\kappa\,\dd\theta$，$I=X+Y=J_B/(2h)$。于是禁阻区的波函数为 $e^I e^{-X}+(\ii/2)e^{-I}e^X$。回到左方得到
+\[
+  2e^I\sin\alpha+\tfrac{\ii}2e^{-I}\cos\alpha,\qquad
+           \alpha=\frac1h\int_\theta^a p\,\dd\theta+\frac\pi4 .
+\]
+左方沿正方向走的波为 $e^{-\ii\alpha}$，其系数的主项为 $\ii e^I$。振幅中 $1/\sqrt p$ 的平方抵消流中的速度因子 $p$，故透射与入射概率流之比的主指数为
+\begin{equation}\label{eq:wkb-tunnel}
+              \mathcal T_{\rm WKB}\simeq e^{-2I}=e^{-J_B/h}
+                      \qquad (I\gg1).
+\end{equation}
+用首项接合公式不能保证次指数精度，不应把上式前面的推算当作精确散射矩阵。这一结果与文献~\cite[式 (3.5.10)]{WKBMatch} 一致。
+
+\lead{注}
+在原来的周期电路中，相邻阱的振幅要\emph{相加}。若保留每阱一个局域态，取相邻跃迁为 $-t_0$，则在第 $j$ 个阱放振幅 $\rho^j$，能量为 $u_{\rm loc}-t_0(\rho+\rho^{-1})$。两个带边相隔 $4|t_0|$，因此带宽反映振幅的一次方。误用单个势垒的透射概率，会把指数扩大一倍。这个近邻模型只解释量级，定量的前因子要从原方程求。

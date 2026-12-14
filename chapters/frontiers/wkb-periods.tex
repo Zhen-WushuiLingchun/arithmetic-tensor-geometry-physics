@@ -1,0 +1,156 @@
+\section{高阶积分怎样回到同一张表}\label{sec:even-wkb}
+
+想改进上节的结果，把动量也展开。先在波函数不为零的小区域里写
+\[
+          \chi(\theta)=\exp\!\left(\frac{\ii}h
+                      \int^\theta P(v,h)\dd v\right).
+\]
+一次求导给 $\chi'/\chi=\ii P/h$，再求一次得 $\chi''/\chi=\ii\partial_\theta P/h-P^2/h^2$。代回方程，写 $\lambda=h/\ii=-\ii h$，得
+\begin{equation}\label{eq:riccati}
+        P^2+\lambda\partial_\theta P=p^2,\qquad
+        P=\sum_{j\ge0}\lambda^j P_j,\quad P_0=p .
+\end{equation}
+这就是 WKB 展开的 Riccati 方程。右边的 $p$ 从现在起可以取复值。作为\term{形式幂级数}，它的意思只是每一阶的系数必须相同，计算时只作有限次乘加。要用这一级数近似一个函数，还须另给误差估计。
+
+\subsection{第一次校正为什么不能沿实轴直接积}
+
+比较 $\lambda^j$ 的系数，出现在乘积两端的 $pP_j,P_jp$ 提到左边，其余项移到右边，得到
+\begin{equation}\label{eq:ric-rec}
+       P_j=-\frac1{2p}
+            \left(\partial_\theta P_{j-1}
+                        +\sum_{a=1}^{j-1}P_aP_{j-a}\right).
+\end{equation}
+例如
+\[
+        P_1=-\frac{p'}{2p},\qquad
+        P_2=\frac{p''}{4p^2}-\frac{3(p')^2}{8p^3}.
+\]
+本小节写在 $p,V$ 上的撇指对 $\theta$ 求导。因 $\ii\lambda/h=1$，$P_1$ 进入波函数给出 $\exp(-\half\log p)=1/\sqrt p$，即上节的振幅。$P_2$ 的第一项来自 $P_1'$，第二项把 $P_1'$ 的另一部分与 $P_1^2$ 合并了。由于 $\lambda^2=-h^2$，真正乘 $h^2$ 的是 $-P_2$。
+
+若 $a$ 是简单转向点，$p$ 在附近像 $C(\theta-a)^{1/2}$，$P_2$ 便像常数乘 $(\theta-a)^{-5/2}$。在实轴上直接积分到 $a$ 会发散。回想第五章，实积分可由一条绕开两个分支点的闭路给出。我们对高阶项沿\emph{保持距离的闭路}积分。
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+ \draw[->,Muted](-.3,0)--(12.2,0)node[right]{$\theta$};
+ \draw[wire,line width=2pt](1,0)--(5.15,0);
+ \draw[hot,line width=2pt](5.15,0)--(10.25,0);
+ \draw[wire,->](3.075,.71) arc[start angle=90,end angle=438,x radius=2.61,y radius=.71];
+ \draw[hot,<-](7.7,1.06) arc[start angle=90,end angle=438,x radius=3.08,y radius=1.06];
+ \foreach \x/\t in {1/{-\theta_0},5.15/{\theta_0},10.25/{2\pi-\theta_0}}{
+    \node[dot]at(\x,0){};\node[below,inner sep=.85pt]at(\x,-.105){$\t$};}
+ \node[above,Sea]at(3.1,.83){$A$};\node[above,Rust]at(7.7,1.14){$B$};
+\end{tikzpicture}
+\illust{在复 $\theta$ 平面投影出两条闭路，各围住两个转向点。起始支的符号与方向合在一起选，使式~\eqref{eq:wkb-actions} 的两个数为正。}
+\end{minipage}\end{center}
+
+每围绕一个简单零点，根号换一次支。围绕两个就回到原支。对 $p\,\dd\theta$，把路收紧，绕两端的小弧贡献趋零，往返两支相加正好是式~\eqref{eq:wkb-actions}。对 $P_2\,\dd\theta$，两头小弧再也不能随手扔掉。沿固定闭路却可以对 $u$ 逐次求导，因为稍改能量仍可让整条路远离零点。
+
+用下列归一化记住这条规则，
+\begin{equation}\label{eq:cycle-operators}
+ \mathcal I_A(f)=\oint_A f\,\dd\theta,\quad
+ \mathcal I_B(f)=\ii\oint_B f\,\dd\theta,\quad
+ J_{\gamma,n}=(-1)^n\mathcal I_\gamma(P_{2n})\ (\gamma=A,B).
+\end{equation}
+按选定的支，$J_{\gamma,0}=J_\gamma$。后一项下标 $n$ 对应 $h^{2n}$。复曲线上用全微分时，原函数必须在所走的路上绕一周仍单值。正因如此，下面不能对 $\log p$ 和对 $1/p$ 作相同处理。
+
+\stephead{为什么只给偶项另编序号}
+将式~\eqref{eq:riccati} 的解分成 $\lambda$ 的偶部 $P_{\mathrm e}$ 和奇部 $P_{\mathrm o}$。方程奇部给 $2P_{\mathrm e}P_{\mathrm o}+\lambda\partial_\theta P_{\mathrm e}=0$。因此
+\[
+ P_{\mathrm o}=-\frac{\lambda}2\partial_\theta\log p
+               -\frac{\lambda}2\partial_\theta\log(P_{\mathrm e}/p).
+\]
+第二个对数的真数为 $1+O(\lambda^2)$，按 $\log(1+x)$ 展开后，每个系数都是有限个单值函数的和与积。它们的全微分在闭路上积分为零。第一项的 $\log p$ 却可能在绕行后多出 $2\pi\ii$ 的整数倍。绕两个简单零点，$p^2$ 的辐角共变化 $\pm4\pi$，故 $1/\sqrt p$ 变号。这和两个转向点的相位修正相符，不能抹去。
+
+\subsection{先把二阶项算到底}
+
+由 $p^2=2(u-V)$，有 $p'=-V'/p$。用两次乘积法则，
+\begin{align*}
+ P_2&=\frac{\dd}{\dd\theta}\frac{p'}{4p^2}
+                        +\frac{(V')^2}{8p^5},\\
+ \frac{\dd}{\dd\theta}\frac{V'}{24p^3}
+          &=\frac{V''}{24p^3}+\frac{(V')^2}{8p^5}.
+\end{align*}
+故 $-P_2$ 与 $V''/(24p^3)$ 相差一项全导数，其原函数沿闭路单值。在余弦势下，$V''=\cos\theta=p^2/2-u$，又 $\partial_u p=1/p,\ \partial_u^2 p=-1/p^3$。于是对两条路，取 $J=J_{\gamma,0}$ 都得到
+\begin{equation}\label{eq:wkb-one}
+              J_{\gamma,1}=
+                \frac{2u J''+J'}{48}
+                =\frac{u J}{96(1-u^2)}+\frac{J'}{48}.
+\end{equation}
+从这里起写在 $J$ 上的导数均按 $u$ 取。请留意这一步省掉的操作。求一个在转向点发散的高阶积分，结果只需原来的面积和时间，连极点附近的小弧也不用单算。闭路的选择已经把各段的相消包含进去了。
+
+\subsection{逐阶找极点和留数}
+
+现在说明上面的办法能走多远。对余弦势令 $c=\cos\theta,\ s=\sin\theta$，将 $P_j$ 写成 $Q_j/p^{3j-1}$，所以 $Q_0=1$。把 $p'=-s/p$ 代入式~\eqref{eq:ric-rec}，得
+\begin{equation}\label{eq:q-polynomials}
+ Q_j=-\frac12\left[2(u+c)\partial_\theta Q_{j-1}
+        +(3j-4)sQ_{j-1}+\sum_{a=1}^{j-1}Q_a Q_{j-a}\right].
+\end{equation}
+例如对分母 $p^{3j-4}$ 求导带下 $-(3j-4)$，又乘 $-s/p$，于是括号内第二项为正号。式中导数用 $\partial_\theta c=-s,\ \partial_\theta s=c$ 就可计算。
+
+\begin{prop}[为什么这张表能继续用]\label{prop:wkb-reduction}
+对每个 $n\ge1$，$J_{\gamma,n}$ 可以用 $J_\gamma,J_\gamma'$ 的线性组合表达。系数为有理数系数的 $u$ 的有理函数，可能的有限极点只有 $\pm1$。两条路用同样的系数。这个约化见文献~\cite[式 (2.13)–(2.15)]{FGMathieu}，另见文献~\cite[式 (2.8)–(2.11)]{BDU}。
+\end{prop}
+\begin{proof}
+$Q_j$ 作为 $c,s$ 的多项式，次数至多 $j$，关于 $\theta$ 的奇偶性与 $j$ 相同。这两件事同时归纳。求导把 $c$ 换成 $-s$ 或把 $s$ 换成 $c$，次数不增加而奇偶性翻转。乘 $u+c$ 至多多一次，乘 $s$ 也多一次且翻转奇偶性。乘积项的两个下标加起来是 $j$，因此也符合要求。
+
+所以 $Q_{2n}$ 中 $s$ 都是偶次。用 $s^2=1-c^2$ 再用 $c=p^2/2-u$，得到关于 $p^2$ 的次数至多 $2n$ 的多项式。除以 $p^{6n-1}$，每项是 $p^{1-2j}$ 的倍数，其中 $n\le j\le3n$。另一方面，
+\[
+   \partial_u^j p=(1)(-1)(-3)\cdots(3-2j)\,p^{1-2j}.
+\]
+因为每次对 $p^\alpha$ 求导都给 $\alpha p^{\alpha-2}$，乘数没有一个为零。故都可用 $J$ 的第 $j$ 阶导数来算。对式~\eqref{eq:wkb-pf} 的第一式求 $k$ 次导数，乘积中仅保留二次多项式的零、一、二阶导数，移项得
+\begin{equation}\label{eq:jet-reduction}
+ 4(1-u^2)J^{(k+2)}
+       =8ku J^{(k+1)}+\big[4k(k-1)+1\big]J^{(k)} .
+\end{equation}
+从高到低代回，最后只剩 $J,J'$。整套运算对闭路的选择没有要求，除数除常数外只有 $1-u^2$。
+\end{proof}
+
+\stephead{留数都去哪儿了}
+可以在曲线上再看一遍。令 $z=e^{\ii\theta}$，则
+\[
+         p^2=z+z^{-1}+2u,\qquad \dd\theta=\frac{\dd z}{\ii z}.
+\]
+除两个转向点外还要检查 $0,\infty$。在转向点附近以 $p$ 为坐标，$z$ 是 $p^2$ 的解析函数，因为右端对 $z$ 的导数 $1-1/z^2$ 不为零。所以 $\dd\theta$ 等于 $p\,\dd p$ 乘 $p^2$ 的解析函数。每一项 $p^{1-2j}\dd\theta$ 展开后只见 $p$ 的偶次幂乘 $\dd p$。小圈积分只会读到 $\dd p/p$ 的系数，称为留数，这里它等于零。
+
+在 $z=0$ 附近用 $z=v^2$，$p$ 为 $v^{-1}$ 乘 $v^2$ 的解析非零函数，$\dd\theta=2\dd v/(\ii v)$。所以 $p^{1-2j}\dd\theta$ 从 $v^{2j-2}\dd v$ 起。$j\ge1$ 时没有极点，$j=0$ 时有二阶极点也没有留数。在无穷远换 $z=v^{-2}$ 给同一结论。零留数排除了小圈的新贡献。能否把剩下的积分化成两项，则由刚才的逐阶构造保证。
+
+\subsection{再算一阶，留下可复查的中间量}
+
+为了算到三圈的例子，需要 $h^4$。以下把式~\eqref{eq:q-polynomials} 实作一次。记 $Q_1=s/2,\ Q_3=s q_3$。用 $s^2=1-c^2$ 有
+\begin{align*}
+ Q_2&=-\tfrac12\big((u+c)c+(1+\tfrac14)(1-c^2)\big)
+       =\tfrac18(c^2-4cu-5),\\
+ q_3&=-\tfrac12\big(-2(u+c)\partial_c Q_2+6Q_2\big)
+       =\tfrac18(-c^2+10cu-4u^2+15),\\
+ -2Q_4&=2(u+c)\big(cq_3-(1-c^2)\partial_c q_3\big)
+                          +9(1-c^2)q_3+Q_2^2 .
+\end{align*}
+其中九来自 $3\cdot4-4$ 与两次 $Q_1Q_3$ 的合并。将最后一行按 $c$ 收集，
+\[
+ \begin{split}
+ 128Q_4={}&-25c^4+456uc^3+(890-560u^2)c^2\\
+            &+(64u^3-872u)c+448u^2-1105 .
+ \end{split}
+\]
+令 $d=1-u^2$。以 $c=p^2/2-u$ 代入 $Q_4/p^{11}$，按上面求导的乘数换成 $J^{(j)}$。为便于逐项复算，将乘数和所得系数并列。
+\tighttable{\begin{tabular}{@{}crl@{}}
+\toprule
+$j$ & $\partial_u^j p\,/\,p^{1-2j}$ & $J^{(j)}$ 前的系数\\
+\midrule
+2 & $-1$   & $25/2048$\\
+3 & $3$    & $139u/768$\\
+4 & $-15$  & $(1039u^2-445)/3840$\\
+5 & $105$  & $-221u d/2240$\\
+6 & $-945$ & $221d^2/24192$\\
+\bottomrule
+\end{tabular}}
+例如 $c^4$ 的最高项给 $-25p^8/(128\cdot16)$，除以 $p^{11}$ 得 $-25/(2048p^3)$，第一行的正号由此而来。依次用式~\eqref{eq:jet-reduction} 消去六、五阶。若将该式左边减右边记为 $D_k$，从表中五项之和减去
+\[
+       \frac{221d}{96768}D_4-\frac{221u}{34560}D_3-\frac{55}{55296}D_2 ,
+\]
+各项值都不变，得到
+\begin{equation}\label{eq:wkb-two}
+          J_{\gamma,2}=
+         \frac{28u^2 J^{(4)}+120u J^{(3)}+75 J''}{23040}.
+\end{equation}
+这就推回了文献~\cite[式 (65)、(66)]{DUMathieu} 的两个算符。最后保留四阶导数是有意的。下一步要走近 $u=-1$，此处若先除以 $1-u^2$，许多本来有限的量都要经过相消才能求值。

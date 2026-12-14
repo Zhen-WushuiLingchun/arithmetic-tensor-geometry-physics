@@ -1,0 +1,75 @@
+\section{一口阱里能看到多少}\label{sec:wkb-bottom}
+
+把纸上的一口阱放大。两边都只取衰减解，去掉共同振幅，允许区内从左、从右接过来的波形各为
+\[
+ \sin(X+\pi/4),\qquad
+ \sin(I_A-X+\pi/4),\qquad
+ X=\frac1h\int_{-\theta_0}^{\theta}p\,\dd\theta,\quad
+ I_A=\frac{J_A}{2h}.
+\]
+将第二个正弦写成 $\sin[I_A+\pi/2-(X+\pi/4)]$。要使两式成比例，$\cos(X+\pi/4)$ 的系数 $\sin(I_A+\pi/2)$ 必须为零。因 $I_A>0$，得到 $I_A=(N+1/2)\pi$，$N=0,1,\ldots$。这就是两个转向点各移 $\pi/4$ 在能级上留下的半个单位。
+
+\stephead{两种极限要分开}
+上节的转向点分析固定 $u$，$h$ 越小，一口阱里装的波越多。现在要看最低几个能级，固定的是 $N$。靠近底部 $p^2\simeq2e_*-\theta^2$，所以 $J_A\simeq 2\pi e_*$，从首项看 $e_*$ 已是 $h$ 的量级。两个转向点间距与 $\sqrt h$ 同阶，不能在它们之间原封不动地塞入上节的接合区。若直接令 $\theta=\sqrt h\,x$，方程变成
+\[
+ \left[-\frac12\partial_x^2+\frac{x^2}2
+              -h\frac{x^4}{24}+h^2\frac{x^6}{720}+\cdots\right]\chi
+       =\frac{e_*}{h}\chi .
+\]
+零阶问题有整个谐振子波函数可用。这是了解阱底应如何放大的一个办法。
+
+\lead{本节采用的半经典结果}
+固定 $N$，令 $\nu=N+\half$，两端能量共有的形式微扰级数由下式反解\cite[式 (11)、(63)–(67) 及阱底展开]{DUMathieu}，
+\begin{equation}\label{eq:bohr}
+       \sum_{n\ge0} h^{2n} F_n(e_*)=h\nu,\qquad
+       F_n(e_*)=\frac{J_{A,n}(-1+e_*)}{2\pi}.
+\end{equation}
+文献中 $a_n=J_{A,n}/(4\pi)$，故量子化条件取 $2a$。奇部给出的符号已经计入 $\nu$。这里把高阶量子化与固定 $N$ 的阱底展开一致这件事作为输入。前面推出了首项的相位条件和各阶周期的计算方法，还没有证明这种一致性。式~\eqref{eq:bohr} 不含 $n_g$，它给两边\emph{相同}的部分。两边还能怎样分开，留待下节回答。
+
+\subsection{先展面积，再反解能量}
+
+由式~\eqref{eq:wkb-time}，$F_0'(e_*)=2K(e_*/2)/\pi$。把根号倒数按二项式展开，$(1-y)^{-1/2}$ 的 $y^j$ 系数为 $\binom{2j}{j}/4^j$。对 $|e_*|\le r<2$，取 $y=(e_*/2)\sin^2 v$，各项绝对值受 $(r/2)^j$ 控制，可以逐项积分。记 $I_j=\int_0^{\pi/2}\sin^{2j}v\,\dd v$。分出一个 $\sin v$ 来积分，端点项为零，得
+\[
+        I_j=(2j-1)(I_{j-1}-I_j),\qquad
+        I_0=\pi/2,\qquad
+        \frac{I_j}{I_0}=\frac{\binom{2j}{j}}{4^j}.
+\]
+最后一项来自 $(1\cdot3\cdots(2j-1))/(2\cdot4\cdots2j)$。因此
+\[
+       F_0'=\sum_{j\ge0}\frac{\binom{2j}{j}^{\!2}}{32^j}e_*^j .
+\]
+$F_0(0)=0$，积分后得第一行。把 $u=e_*-1$ 代入式~\eqref{eq:wkb-one}、\eqref{eq:wkb-two} 的微分算符，依次作用在第一行，得其余两行。
+\begin{equation}\label{eq:bottom-periods}
+\begin{aligned}
+ F_0&=e_*+\frac{e_*^2}{16}+\frac{3e_*^3}{256}
+                              +\frac{25e_*^4}{8192}+O(e_*^5),\\
+ F_1&=\frac1{64}+\frac{5e_*}{1024}
+                         +\frac{35e_*^2}{16384}+O(e_*^3),\\
+ F_2&=\frac{17}{131072}+O(e_*).
+\end{aligned}
+\end{equation}
+例如 $F_1(0)=(1-2/8)/48$，$23040F_2(0)=28\cdot75/1024-120\cdot18/256+75/8$。$F_n$ 乘着 $h^{2n}$，$e_*$ 从 $h$ 开始。因此要算到 $h^4$，三行分辨到四次、二次、常数项就够了。更高的 $F_n$ 也在原点正则，命题~\ref{prop:wkb-reduction} 证明中用 $J$ 的诸阶导数表示的那一步还没有除以 $1-u^2$。
+
+写 $e_*=\nu h+ah^2+bh^3+ch^4+O(h^5)$。$F_0$ 的首项系数为一，每一阶都恰有一个新未知数，且系数为一。比较 $h^2,h^3,h^4$，得到
+\[
+\begin{aligned}
+ 0&=a+\nu^2/16+1/64,\\
+ 0&=b+\nu a/8+3\nu^3/256+5\nu/1024,\\
+ 0&=c+(a^2+2\nu b)/16+9\nu^2a/256+25\nu^4/8192\\
+  &\hspace{21mm}+5a/1024+35\nu^2/16384+17/131072 .
+\end{aligned}
+\]
+例如第三行中 $9\nu^2 a$ 来自三次方里挑一个 $ah^2$ 和两个 $\nu h$，有三种挑法，再乘原来的三。按行解得
+\begin{equation}\label{eq:well-pert}
+ \begin{aligned}
+ a&=-\frac{\nu^2+1/4}{16},\qquad
+ b=-\frac{\nu^3+3\nu/4}{256},\\
+ c&=-\frac{5\nu^4/2+17\nu^2/4+9/32}{4096}.
+ \end{aligned}
+\end{equation}
+
+\begin{ex}[回到谐振子作一次检查]
+基态 $\nu=1/2$，式~\eqref{eq:well-pert} 给 $a=-1/32$。另一方面，放大后谐振子的基态密度为 $e^{-x^2}/\sqrt\pi$。用 $x e^{-x^2}=-(e^{-x^2})'/2$ 两次分部积分，$\langle x^4\rangle=3\langle x^2\rangle/2=3/4$。势的首项修正给 $e_*/h$ 的变化为 $-h(3/4)/24=-h/32$，正好一致。负号反映了余弦势在最低点附近比抛物线软。
+\end{ex}
+
+还有一个可以直接读的量。相邻能级的间距作差，$u_2-2u_1+u_0$ 的常数项与一次项都消掉，二次项为 $-h^2/8$，还原量纲就是 $-E_C$。这一\term{非谐性}使驱动最低跃迁的微波可以和下一次跃迁错开。若能在保持这种差别的同时把电荷敏感性降下去，才有做量子比特的好处。

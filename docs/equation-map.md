@@ -101,3 +101,10 @@
 | 15.14–15.19 微分方程与边界 | `Sunrise.divergence` 对实复有理函数证明含导数的散度，`bottom`、`two_ends` 验证边与两个峰。`flux_limit` 只在分项极限给定以后作合并 | BV (4.13)、(5.1) 的重推。换元、扇区划分、积分号下微分和竖边估计在正文。脚本分开核对系数、截断值与 $t$ 导数 |
 | 15.20–15.24 立方和及 Apéry 极限 | `Franel.telescope`、`recurrence_f` 独立证明组合递推，`regular_relation`、`apery_error`、`apery_limit` 以 `Regular` 的两项初值、递推和正积分界为假设 | Tonien (2)、(3)、(7)。常数项提取、两级数的收敛、微分方程给 `Regular` 的推导在纸面。有理数核到 $n=90$。分母练习为引理 5.11 的一维应用 |
 | 15.25–15.27 色散式 | 第十章的 Källén 多项式恒等式。色散核、边值、旋转射线与高能渐近未做 Lean | Laporta–Remiddi (10.8)、(10.10)、(10.14) 的十六倍归一化。`checks/check_sunrise.py` 独立比较扇区、色散积分与上半平面 Taylor 延拓 |
+| 16.1–16.4 周期与反周期 | `Transmon.diagonal` 实例化电荷矩阵 | Fourier 换基、相位边界和传递矩阵行列式为纸面。电路模型与色散定义来自 Koch (2.1)–(2.5) |
+| 16.5–16.9 作用量 | `Pendulum.slope`、`curvature`、`wronskian` 以 K、E 的导数和 Legendre 关系为假设 | 时间、面积、穿越与透射概率的区别由正文推导。引用 Airy 渐近及一致接合结果。`checks/check_mathieu.py` 对三组振幅独立求积 |
+| 16.10–16.16 闭路 WKB | `Pendulum.exact_term`、`numerators`、`coeff₁`、`coeff₂`、`wkb₁`、`wkb₂` 分别检查二阶全微分的代数部分、分子、表与给定导数递推下的约化 | 奇部、留数、一般约化在纸面。`checks/wkb_mathieu.py` 从 Riccati 递推生成有理算符 |
+| 16.17–16.19 阱底 | `Pendulum.invert_bottom` 代回三条反演方程 | Dunne–Ünsal (63)–(67) 的量子化作为输入，二项式、固定 N 和谐振子核对见正文。符号计算另由通用递推生成 |
+| 16.20–16.24 带宽 | `Transmon.test_iff`、`first_test` 证明有限三对角正定判据，`tail_square`、`integer_certificate`、`endpoint_scaling`、`subtract` 核验端点配方和两组三十三阶整数检验 | DLMF 28.8.2 决定全宽，DU (60) 只取相对量。两条无限尾巴与变分界在纸面。八个 R 各用 57 阶矩阵和有理区间复算 |
+| 16.25–16.29 三圈 | `Pendulum.differentiate`、`fluctuation`、`ground`，`Instanton.group`、`unique`、`remaining`。后两条以 `OddInput` 为条件，所求系数在有理线性组合内 | DU (58)–(59)、Escobar-Ruiz 等 (7)–(14) 给出输入。仅合并已发表的小数，未逐幅积分。已知解析部分、总值与合计另有分数运算核验 |
+| 16.30–16.32 求和 | 无本地 Lean | 简单极点例由留数公式。Mathieu 跳跃与积分方程引用 Imaizumi (2.13)–(2.16)、(3.1)–(3.6) 并换元，不将它们认作 Bloch 带边差 |
