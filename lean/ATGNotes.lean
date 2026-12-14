@@ -28,6 +28,9 @@ public import ATGNotes.Matching
 public import ATGNotes.Parameters
 public import ATGNotes.PeriodTable
 public import ATGNotes.Impurity
+public import ATGNotes.PositiveMoments
+public import ATGNotes.MathieuPairs
+public import ATGNotes.ThermalKernel
 public import ATGNotes.Moments
 public import ATGNotes.ZetaBox
 public import ATGNotes.Resolution
