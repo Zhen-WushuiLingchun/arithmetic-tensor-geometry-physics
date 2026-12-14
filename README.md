@@ -107,7 +107,7 @@ python checks/verify_all.py
 
 ## 许可
 
-- **讲义的文字、插图和 PDF**：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。可以转载和改编，但要署名、不得用于商业目的，改编后的作品须用同样的协议发布。
-- **checks/ 下的脚本和 lean/ 下的 Lean 工程**：[Apache License 2.0](LICENSES/Apache-2.0.txt)，与 Lean、Mathlib 以及所取材的 openai/math 仓库相同。
+- **讲义的文字、插图和 PDF**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。注明出处即可自由转载、改编和使用，包括商业用途。
+- **checks/ 下的脚本和 lean/ 下的 Lean 工程**：MIT 许可证。
 
-两部分的具体范围见 [LICENSE](LICENSE)。
+两部分的具体范围和 MIT 许可证全文见 [LICENSE](LICENSE)。
